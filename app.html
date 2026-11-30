@@ -1054,6 +1054,12 @@ body.scrolled .topbar{box-shadow:0 1px 0 var(--line)}
 .wres-n{margin:0;font-size:13.5px;line-height:1.4;color:var(--muted)}
 .wfind input:focus{border-color:var(--moss)}
 .wfind-0{margin:8px 2px 0;font-size:14px;color:var(--muted)}
+/* v191: lupa alargada (resultados de outras secções e bloco realçado ao chegar) */
+.lpres{margin-top:14px}
+.lpres .hit span{overflow-wrap:anywhere}
+.lpres .lp-ask{cursor:default}
+.lp-flash{animation:lpFlash 2.6s ease-out;border-radius:6px}
+@keyframes lpFlash{0%,40%{background:var(--chip);box-shadow:0 0 0 6px var(--chip)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
 .chips.fold1.finding .wchip.hid{display:inline-flex}
 .chips.fold1 .wchip.nomatch{display:none!important}
 .chips.fold1 .wmore[hidden],.wfind[hidden],.wfind-0[hidden]{display:none}
@@ -2027,7 +2033,15 @@ const TERMS = [
   {e:"🦶", g:"ferm", t:P("Pisa a pé e lagar","Foot treading and lagar"), d:P("Esmagar a uva com os pés num lagar: extração suave, porque o pé não quebra as sementes, que são amargas. No Douro ainda é bastante comum, sobretudo no Porto.","Crushing grapes by foot in a lagar: gentle extraction, because feet don’t crack the bitter pips. In the Douro it’s still quite common, especially for Port."), s:P("“Foi pisado a pé, em lagar.”","“It was foot-trodden in a lagar.”"), w:["curt","ciste","baga","picotes","fine-tawny","rosa-t20"]},
   {e:"🫗", g:"ferm", t:P("Gota e prensa","Free-run and press wine"), d:P("O vinho que escorre sozinho (gota) é mais fino; o da prensa tem mais tanino e cor. O enólogo decide quanto junta.","The wine that runs off by itself (free-run) is finer; press wine has more tannin and colour. The winemaker decides how much to blend in."), s:P("","" ), w:[]},
   {e:"🧪", g:"garr", t:P("Colagem e filtração","Fining and filtering"), d:P("Na colagem, um agente (bentonite, proteína vegetal, clara de ovo ou caseína) “agarra” as partículas em suspensão e desce com elas para o fundo do tanque. Em seguida, na filtração, o vinho passa por um filtro para ficar totalmente cristalino. Quando a enóloga dispensa essas etapas, o vinho ganha um estilo mais natural e pode criar depósitos na garrafa.","In fining, an agent (bentonite, plant protein, egg white or casein) ‘grabs’ the particles in suspension and sinks with them to the bottom of the tank. Then, in filtering, the wine passes through a filter to become completely clear. When the winemaker skips these steps, the wine takes on a more natural style and may throw sediment in the bottle."), s:P("“Sem colagem nem filtração: pode ter um pouco de depósito (sedimentos).”","“Unfined and unfiltered: there may be a little sediment.”"), w:["ciste","gamine-enc","3b-rose"]},
-  {e:"🌿", g:"vinha", t:P("Orgânico e biodinâmica","Organic and biodynamic"), d:P("Orgânico: sem químicos de síntese na vinha. Biodinâmica: vai mais longe, com preparados naturais e um calendário que segue os ciclos da lua. Só aparecem no rótulo com certificação.","Organic: no synthetic chemicals in the vineyard. Biodynamic goes further, with natural preparations and a calendar following lunar cycles. They only appear on the label with certification."), s:P("“A vinha é trabalhada em sistema biodinâmico.”","“The vineyard is farmed biodynamically.”"), w:["3b","morgado"]},
+  /* v191 (30 nov, Pri): a diferença entre sustentável, orgânico, biodinâmico, natural e vegano.
+     Fontes (2+ por facto): WSET "What is natural wine?" (2023) e "Busting wine industry jargon" (2022); Decanter "Organic vs natural wine" e
+     "Sustainability in wine explained"; Irish Times (10 nov 2024 e 26 mar 2023); Jancis Robinson "Organic wine, defined"; Reg. (UE) 203/2012;
+     WineMaker "Vegan winemaking products"; Wines of Portugal e Kiwa (Referencial Nacional de Sustentabilidade). */
+  {e:"🌍", g:"vinha", t:P("Sustentável","Sustainable"), d:P("É o conceito mais amplo: cuidar da saúde da vinha e reduzir o impacto no ambiente, às vezes também na adega e no resto da cadeia. É uma palavra muito usada, e nem sempre com o mesmo sentido; o que vale é o selo de um programa certificado. Cada país tem o seu: em Portugal, o Referencial Nacional de Certificação de Sustentabilidade do setor vitivinícola.","The broadest idea: looking after the vineyard’s health and cutting the environmental impact, sometimes in the winery and the wider supply chain too. The word is used a lot, and not always in the same sense; what counts is a certified programme’s seal. Each country has its own: in Portugal, the National Sustainability Certification Standard for the wine sector."), s:P("“Sustentável é o conceito mais amplo: cuidar da vinha e do ambiente a longo prazo.”","“Sustainable is the broadest idea: caring for the vineyard and the environment in the long run.”"), w:[]},
+  {e:"🌿", g:"vinha", t:P("Orgânico (biológico)","Organic"), d:P("Sem herbicidas, pesticidas nem adubos de síntese na vinha; o cobre é permitido contra o míldio. Na União Europeia, desde 2012, as regras valem também na adega, e o vinho orgânico leva menos sulfitos: no máximo 100 mg/L nos tintos e 150 mg/L nos brancos e rosés (nos convencionais, 150 e 200). É certificado e leva o selo europeu.","No synthetic herbicides, pesticides or fertilisers in the vineyard; copper is allowed against mildew. In the EU, since 2012, the rules also cover the winery, and organic wine has less sulphite: at most 100 mg/L in reds and 150 mg/L in whites and rosés (150 and 200 in conventional wine). It is certified and carries the EU logo."), s:P("“Orgânico é certificado: as uvas crescem sem químicos de síntese, e na adega também há regras.”","“Organic is certified: the grapes grow without synthetic chemicals, and there are rules in the winery too.”"), w:["raposinha"]},
+  {e:"🌙", g:"vinha", t:P("Biodinâmico","Biodynamic"), d:P("Parte das ideias de Rudolf Steiner e vai além do orgânico: usa preparados naturais na vinha e segue um calendário com as fases da lua. A certificação é privada, de entidades como a Demeter e a Biodyvin, e não do Estado.","Based on Rudolf Steiner’s ideas, it goes beyond organic: natural preparations in the vineyard and a calendar that follows the phases of the moon. Certification is private, by bodies such as Demeter and Biodyvin, not by the state."), s:P("“A vinha é trabalhada em sistema biodinâmico.”","“The vineyard is farmed biodynamically.”"), w:["3b","morgado"]},
+  {e:"🍇", g:"vinha", t:P("Natural (baixa intervenção)","Natural (low intervention)"), d:P("Não tem definição legal: é mais uma filosofia do que um estilo. A ideia é levar a uva ao copo com o mínimo possível acrescentado ou tirado: leveduras indígenas, pouco ou nenhum sulfito, pouca ou nenhuma colagem e filtração. Por isso pode ser um pouco turvo e variar de garrafa para garrafa.","It has no legal definition: more an ethos than a style. The idea is to take the grape to the glass with as little added or removed as possible: wild yeasts, little or no sulphite, little or no fining and filtering. So it can be a little hazy and vary from bottle to bottle."), s:P("“É um vinho de mínima intervenção: leveduras indígenas e quase nada acrescentado.”","“It’s a minimal-intervention wine: wild yeasts and almost nothing added.”"), w:["ciste"]},
+  {e:"🌱", g:"vinha", t:P("Vegano","Vegan"), d:P("Tem a ver com a colagem, não com a vinha. Para clarear o vinho, alguns produtores usam clara de ovo, caseína (do leite), gelatina ou cola de peixe; o vegano usa alternativas como a bentonite, uma argila. Orgânico não quer dizer vegano, e nem sempre o rótulo indica.","It’s about fining, not the vineyard. To clear the wine, some producers use egg white, casein (from milk), gelatine or isinglass (from fish); vegan wine uses alternatives such as bentonite, a clay. Organic doesn’t mean vegan, and the label doesn’t always say."), s:P("“Vegano é sobre como o vinho é clarificado: sem ovo, leite ou peixe.”","“Vegan is about how the wine is cleared: no egg, milk or fish.”"), w:[]},
   {e:"🫧", g:"esp", t:P("Autólise","Autolysis"), d:P("No espumante, as leveduras mortas dentro da garrafa vão se desfazendo e dão brioche, tostado e bolha mais fina. Mínimos sobre borras: Champagne não datado 12 meses; Cava e Crémant 9.","In sparkling wine, dead yeast cells inside the bottle slowly break down, giving brioche, toast and finer bubbles. Minimum time on lees: non-vintage Champagne 12 months; Cava and Crémant 9."), s:P("“Dois anos sobre as borras: por isso a bolha é tão fina.”","“Two years on the lees: that’s why the bubbles are so fine.”"), w:["3b","rapo5","3b-rose"]},
   {e:"🍬", g:"esp", t:P("Dosagem","Dosage"), d:P("O pouco de vinho e açúcar que se acrescenta depois do dégorgement. Decide o estilo: Brut Nature (sem açúcar adicionado), Extra Bruto, Bruto, Meio Seco…","The splash of wine and sugar added after disgorging. It sets the style: Brut Nature (no added sugar), Extra Brut, Brut, Demi-Sec…"), s:P("“Brut Nature: zero açúcar adicionado.”","“Brut Nature: zero added sugar.”"), w:["3b","rapo5"]},
   {e:"🔥", g:"por", t:P("Fortificação","Fortification"), d:P("A uva madura é muito doce. Na fermentação, as leveduras vão comendo esse açúcar e transformando tudo em álcool. No Porto, depois de poucos dias, quando só cerca de metade do açúcar virou álcool (o vinho tem uns 5–6%), entra aguardente vínica a 77%. Com tanto álcool, as leveduras param. O açúcar que ainda não tinham comido, o da própria uva, fica no vinho: por isso o Porto é doce e tem 19–22% de álcool.","Ripe grapes are very sweet. During fermentation, yeasts eat that sugar and turn it into alcohol. For Port, after a few days, when only about half the sugar has become alcohol (the wine is around 5–6%), grape spirit at 77% is added. With that much alcohol the yeasts stop. The sugar they hadn’t eaten yet, the grape’s own, stays in the wine: that’s why Port is sweet and 19–22% alcohol."), s:P("“A fermentação foi parada no meio: o doce que sente é o açúcar da própria uva, que as leveduras não chegaram a comer. Nenhum açúcar foi adicionado.”","“Fermentation was stopped halfway: the sweetness is the grape’s own sugar, which the yeasts never got to eat. No sugar was added.”"), w:["ruby","tedo10","baga","fine-tawny","rosa-t10","rosa-t20"]},
@@ -2113,7 +2127,7 @@ const TESTE = [
    Tudo o que é específico do Mito: identidade da edição, a casa, fontes, guia de alergénios,
    guiões de venda e propostas de gestos. Para outra casa: copiar este arquivo e trocar o conteúdo.
    Os vinhos e as produtoras desta edição estão em data.json (+ en.json). */
-const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v190", data:"2026-11-30"};
+const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v191", data:"2026-11-30"};
 /* 🔒 Próxima carta (Pri, 9 nov 2026): produtoras que só entram na carta de inverno.
    Ficam escondidas enquanto houver carta atual (data.json → atual). Desbloqueiam sozinhas quando se tira "atual" em dezembro;
    para desbloquear antes, apagar o id daqui. */
@@ -4077,7 +4091,7 @@ function art(k){
 }
 
 let vStep="vinha", vStyle="branco";
-const TERM_G=()=>[["vinha",L("Vinha","Vineyard")],["ferm",L("Uva e fermentação","Grapes and fermentation")],["est",L("Estágio","Ageing")],["garr",L("Antes da garrafa","Before bottling")],["esp",L("Espumante","Sparkling")],["por",L("Porto e generosos","Port and fortified")]];
+const TERM_G=()=>[["vinha",L("Orgânico, biodinâmico, natural: qual a diferença?","Organic, biodynamic, natural: what’s the difference?")],["ferm",L("Uva e fermentação","Grapes and fermentation")],["est",L("Estágio","Ageing")],["garr",L("Antes da garrafa","Before bottling")],["esp",L("Espumante","Sparkling")],["por",L("Porto e generosos","Port and fortified")]];
 function pComo(){
   const st = STEPS.find(s=>s.id===vStep), sy = STYLES.find(s=>s.id===vStyle);
   const chips = ids => ids.filter(id=>byId[id]).map(wchip).join("");
@@ -4113,7 +4127,7 @@ function pComo(){
     <div class="sec-h"><h2>${L("Palavras das fichas","Words on the sheets")}</h2><p>${L("Toque numa palavra: o que é, a frase para a mesa e os vinhos.","Tap a word: what it is, the line for the table and the wines.")}</p></div>
     <div class="tgrps">${TERM_G().map(([g,h])=>{ const ts=TERMS.filter(t=>t.g===g); return `<div class="tgrp"><h3 class="lbl">${h}</h3><div class="tlist">${ts.map(t=>{ const n=t.w.filter(id=>byId[id]).length; return `<details class="tterm"><summary><b>${tx(t.t)}</b>${n?`<small>${n} ${L("na carta","on the list")}</small>`:""}</summary><div class="tbody"><p>${tx(t.d)}</p>${tx(t.s)?`<p class="tsay">${tx(t.s)}</p>`:""}${n?`<div class="chips">${chips(t.w)}</div>`:""}</div></details>`; }).join("")}</div></div>`; }).join("")}</div>
 
-    <p class="note">${L("Base técnica: princípios do WSET Nível 3 em Vinhos, explicados por palavras nossas; definição de idade dos Tawny: regulamento do IVDP. Exemplos tirados das fichas de cada vinho.","Technical base: WSET Level 3 principles, explained in our own words; Tawny age definition: IVDP regulation. Examples from each wine’s sheet.")}</p>
+    <p class="note">${L("Base técnica: princípios do WSET Nível 3 em Vinhos, explicados por palavras nossas; definição de idade dos Tawny: regulamento do IVDP; sustentável, orgânico, biodinâmico, natural e vegano: WSET, Decanter, Irish Times e regras da UE. Exemplos tirados das fichas de cada vinho.","Technical base: WSET Level 3 principles, explained in our own words; Tawny age definition: IVDP regulation; sustainable, organic, biodynamic, natural and vegan: WSET, Decanter, Irish Times and EU rules. Examples from each wine’s sheet.")}</p>
   </section>`;
 }
 
@@ -4298,7 +4312,7 @@ function pInicio(){
   const pool=(typeof DICAS!=="undefined"?DICAS:[]); if(factI<0){ const d=new Date(); factI=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5); }
   const dica=pool.length?tx(pool[factI%pool.length]):"";
   const copo=W.filter(w=>w.copo&&!isDose(w)), doses=W.filter(isDose), garr=W.filter(w=>!isDose(w)&&w.garrafa!=null);
-  const wrow1=(lab,ws,outros,find)=>ws.length?`<div class="wsr"><div class="wsr-h"><div class="eyebrow">${lab}</div></div>${find?`<div class="wfind"><label class="wfind-in"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="text" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${L("Nome, região ou estilo","Name, region or style")}" aria-label="${L("Procurar garrafa por nome, região ou estilo","Find a bottle by name, region or style")}"></label><p class="wfind-0" hidden>${L("Nenhuma garrafa com esse nome.","No bottle by that name.")}</p><div class="wres" hidden></div></div>`:""}<div class="chips fold1">${ws.map((w,i)=>wchip(w.id).replace('class="wchip"',`${i?'class="wchip hid"':'class="wchip"'} data-k="${esc(fold([wf(w,"nome"),w.nome,w.produtor||"",w.regiao||"",reg(w.regiao),w.sub||"",w.castas||"",wf(w,"castas")||""].join(" ")))}"`)).join("")}${ws.length>1?`<button type="button" class="wmore" data-wmore aria-expanded="false">+${ws.length-1} ${outros}</button>`:""}</div></div>`:"";
+  const wrow1=(lab,ws,outros,find)=>ws.length?`<div class="wsr"><div class="wsr-h"><div class="eyebrow">${lab}</div></div>${find?`<div class="wfind"><label class="wfind-in"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="text" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${L("Vinho, casta, técnica, prato…","Wine, grape, technique, dish…")}" aria-label="${L("Procurar na Salva: vinhos, castas, técnicas, pratos","Search Salva: wines, grapes, techniques, dishes")}"></label><p class="wfind-0" hidden>${L("Nada com essa palavra na Salva. Tente outra, mais curta.","Nothing with that word in Salva. Try another, shorter one.")}</p><div class="wres" hidden></div><div class="wres lpres" hidden></div></div>`:""}<div class="chips fold1">${ws.map((w,i)=>wchip(w.id).replace('class="wchip"',`${i?'class="wchip hid"':'class="wchip"'} data-k="${esc(fold([wf(w,"nome"),w.nome,w.produtor||"",w.regiao||"",reg(w.regiao),w.sub||"",w.castas||"",wf(w,"castas")||""].join(" ")))}"`)).join("")}${ws.length>1?`<button type="button" class="wmore" data-wmore aria-expanded="false">+${ws.length-1} ${outros}</button>`:""}</div></div>`:"";
   return `<section class="panel home">
     <h1 class="vh">Salva · ${tx(EDICAO.ed)}</h1>
     <div class="hero hero-s">
@@ -5215,19 +5229,167 @@ function styleFind(raw,curto,sem){
   return body+`<p class="wres-n">${L("Só com o que está nas fichas. Se a ficha não tem o dado, o vinho não entra.","Only what’s on the sheets. If a sheet lacks it, the wine is left out.")}${ign.length?` ${L("Não usei","Not used")}: ${esc(ign.join(", "))}.`:""}</p>`;
 }
 function wfilter(row,q){ const box=row.querySelector(".chips.fold1"), more=box.querySelector(".wmore"), nz=x=>" "+String(x).replace(/[^a-z0-9]+/g," ").trim(), k=nz(fold(q)).trim(); let n=0;
-  const res=row.querySelector(".wres"), st=k?styleFind(q):null;
-  if(res){ res.hidden=!st; res.innerHTML=st||""; box.hidden=!!st; if(st){ row.querySelector(".wfind-0").hidden=true; return; } }
+  const res=row.querySelector(".wres:not(.lpres)"), lp=row.querySelector(".lpres"), st=k?styleFind(q):null;
+  /* v191: depois dos vinhos, o que a Salva tem sobre a palavra (Aprender, Pratos, Cocktails…) */
+  const lpShow=(skip,max,sv)=>{ if(!lp) return false; const h=k.length>=3?lpFind(q,skip,max,sv):""; lp.hidden=!h; lp.innerHTML=h; return !!h; };
+  if(res){ res.hidden=!st; res.innerHTML=st||""; box.hidden=!!st; if(st){ row.querySelector(".wfind-0").hidden=true; lpShow([],4,true); return; } }
   box.classList.toggle("finding",!!k);
-  box.querySelectorAll(".wchip").forEach(c=>{ const ck=nz(c.dataset.k||""), hit=!k||ck.includes(" "+k)||k.split(" ").every(t=>ck.includes(" "+t)); c.classList.toggle("nomatch",!hit); if(hit) n++; });
-  if(more) more.hidden=!!k; row.querySelector(".wfind-0").hidden=!(k&&!n); }
+  const ids=[];
+  box.querySelectorAll(".wchip").forEach(c=>{ const ck=nz(c.dataset.k||""), hit=!k||ck.includes(" "+k)||k.split(" ").every(t=>ck.includes(" "+t)); c.classList.toggle("nomatch",!hit); if(hit){ n++; ids.push(c.dataset.wine); } });
+  const has=k?lpShow(ids,n?4:8):lpShow([],0);
+  if(more) more.hidden=!!k; row.querySelector(".wfind-0").hidden=!(k&&!n&&!has); }
 document.addEventListener("input",e=>{ const i=e.target.closest(".wfind input"); if(i) wfilter(i.closest(".wsr"),i.value); });
+/* ---------- v191 (30 nov, Pri): a lupa do Início procura também no resto da Salva ----------
+   Aprender (Como se faz, Castas, Rainhas do Terroir, Aprender a harmonizar), Pratos, Cocktails, Harmonizações,
+   A carta, O Mito e Alergénios, mais o que está escrito nas fichas dos vinhos.
+   Regras fixas, sem IA: a lupa só encontra o texto que já está em cada secção e leva lá. Não escreve respostas.
+   Abas fechadas (ABAS_FECHADAS) não entram. Sinónimos curtos, escritos à mão (PT e EN). */
+/* LP_VENDER: as respostas prontas de "Vender à mesa" (ASKS) aparecem na lupa, por extenso, mesmo com a aba fechada */
+const LP_VENDER=true;
+const LP_TABS=["como","castas","mulheres","harmaprender","harmonias","comida","cocktails","descobrir","conceito","mito","alergenios"];
+const LP_SEL="h2,h3,h4,p,li,dt,dd,summary,blockquote,figcaption";
+const LP_STOP=new Set([...SF_STOP].concat("qual quais quanto quando onde porque porque como e sao era foi isto isso esse essa este esta aquilo diz dizer explicar explica significa sobre saber what which how why when where who does do it this that mean means explain tell about".split(" ")));
+const LP_SYN=[
+  /* "natural" sozinho apanha "açúcar natural" e "Brut Nature": só contam estas expressões */
+  "=natural|vinho natural|vinhos naturais|natural wine|natural wines|tinto natural|branco natural|mais natural|os naturais|natural e o mesmo|natural quer dizer|baixa intervencao|minima intervencao|minimo de intervencao|pouca intervencao|low intervention|sem sulfitos adicionados|no added sulphites",
+  "organico|organica|biologico|biologica|organic",
+  "biodinamica|biodinamico|biodynamic",
+  "espumante|bolha|borbulha|sparkling|pet nat|petnat|metodo classico|traditional method",
+  "laranja|curtimenta|orange wine|skin contact",
+  "sulfito|sulphite|sulfite",
+  "tanino|tannin",
+  "barrica|carvalho|oak|barrel",
+  "levedura|yeast",
+  "casta|grape",
+  "harmoniza|harmonizacao|harmonizar|pairing|pair",
+  "prato|dish",
+  "cocktail|coquetel|mixolog",
+  "sobremesa|dessert",
+  "rose|rosado|rosados",
+  "porto|port",
+  "decantar|decanter|decant",
+  "alergenio|alergia|allergen|allergy|intolerancia|intolerance",
+  "vegano|vegan","vegetariano|vegetarian","gluten|celiac|celiaco",
+  "malolatica|malolactic",
+  "fermentacao|fermentar|fermentation|ferment",
+  "estagio|envelhecimento|ageing|aging",
+  "colagem|fining","filtracao|filtrado|filtragem|filtering|filtered|unfiltered",
+  "enologa|enologo|winemaker",
+  "mineral|salino|salinidade|saline",
+  "acidez|acidity",
+  "tecnica|technique",
+  "consomme|consome|consomes"
+].map(g=>g.replace(/^=/,"").split("|").map((a,i)=>g[0]==="="&&!i?"="+a:a));
+const lpN=s=>" "+fold(s).replace(/[^a-z0-9]+/g," ").trim()+" ";
+/* mesma palavra com outra terminação (plural, feminino, verbo): natural/naturais, orgânico/organic, leve/leves; nunca leve/levedura nem negro/negroni */
+const LP_SUF=new Set(",s,es,is,l,ls,a,o,e,as,os,ais,al,cao,coes,ar,er,ir,r,da,do,das,dos,ado,ada,ados,adas,ic,ico,ica,icos,icas,tion,tions,ing,ed,y,ies".split(","));
+const lpW=(t,w)=>{ if(t===w) return true; if(t.length<4||w.length<4) return false; let i=0; const m=Math.min(t.length,w.length); while(i<m&&t[i]===w[i]) i++; return i>=4&&LP_SUF.has(t.slice(i))&&LP_SUF.has(w.slice(i)); };
+const lpO=t=>{ const n=lpN(t); return {n,w:[...new Set(n.trim().split(" "))]}; };
+/* uma alternativa bate no texto: a expressão inteira, ou uma palavra igual a menos da terminação */
+const lpHit=(o,a)=>a.includes(" ")?o.n.includes(" "+a+" "):o.w.some(w=>lpW(a,w));
+function lpQuery(raw){
+  const toks=lpN(raw).trim().split(" ").filter(t=>t.length>2&&!/^\d+$/.test(t)&&!LP_STOP.has(t));
+  /* cada palavra vira um grupo de alternativas; "=palavra" no início do grupo: a palavra sozinha não conta, só as expressões */
+  return [...new Set(toks)].map(t=>{ const g=LP_SYN.find(g=>g.some(a=>{ a=a.replace(/^=/,""); return !a.includes(" ")&&lpW(t,a); }));
+    if(!g) return [t]; return g[0][0]==="="?g.slice(1):[...new Set([t].concat(g))]; }).filter(g=>g.length);
+}
+let LP=null, LPB=null, lpLast=[];
+/* o índice faz-se aos bocadinhos (uma secção de cada vez), para o iPad antigo não congelar; a lupa usa o que já estiver pronto e atualiza no fim */
+function lpIndex(){
+  if(LP&&LP.lang===LANG) return LP;
+  if(LPB&&LPB.lang===LANG) return LPB;
+  const items=[], tpl=document.createElement("template"), lang=LANG;
+  const page=t=>t==="como"?pComo():t==="castas"?pCastas():t==="mulheres"?pMulheres():t==="harmaprender"?pHarm(true):t==="harmonias"?pHarm():t==="comida"?(typeof PRATOS!=="undefined"?pPratos():""):t==="cocktails"?pCocktails():t==="descobrir"?pDescobrir():t==="conceito"?pConceito():t==="mito"?pMito():t==="alergenios"?pAlerg():"";
+  /* título de cada bloco: o nome da casta, do prato, do cocktail, da pessoa, do passo; senão o título mais próximo */
+  const BOX=".cst,.pr-it,.tterm,.ck,.woman,.wpair,.hcard,.mbox,.step-detail,.mfold,.vfold";
+  const head=el=>{ const b=el.closest(BOX); if(b){ for(const q of [".nmt","h3","summary b",".hq",".yes","b"]){ const h=b.querySelector(q); if(h===el) return null; if(h) return h.textContent; } }
+    const d=el.closest("details"); if(d){ const s=d.querySelector("summary"); const h=s&&(s.querySelector("b")||s); if(h) return h.textContent; } return ""; };
+  const scan=(tab,st,html,only,skip,tt0)=>{ tpl.innerHTML=html; const all=[...tpl.content.querySelectorAll(LP_SEL)], seen={}; let lastH="";
+    all.forEach(el=>{ const txt=el.textContent.replace(/\s+/g," ").trim(); const occ=seen[txt]=(seen[txt]||0); seen[txt]++;
+      if(/^H[234]$/.test(el.tagName)) lastH=txt;
+      if(!txt||txt.length<3||el.tagName==="SUMMARY"||el.querySelector(LP_SEL)) return;
+      if(only&&!el.closest(only)) return; if(skip&&el.closest(skip)) return;
+      if(el.closest(".qfoot,.dsrc,.msrc,.note,.vh,.src")) return;
+      const h=tt0||head(el); if(h===null) return;
+      const tt=(h||lastH||txt).replace(/\s+/g," ").trim();
+      const dtx=[...el.childNodes].filter(n=>!(n.nodeType===1&&/^\d+$/.test(n.textContent.trim()))).map(n=>n.textContent).join(" ").replace(/\s+/g," ").trim()||txt;
+      items.push({tab,st,txt,dtx,occ,title:tt,all:lpO(tt+" "+txt),ot:lpO(tt),ox:lpO(txt),p:/^(P|DD|BLOCKQUOTE)$/.test(el.tagName)}); }); };
+  const U=[];
+  LP_TABS.filter(t=>!isLocked(t)).forEach(t=>{
+    if(t==="como"){ STEPS.forEach(s=>U.push(()=>{ vStep=s.id; scan(t,{vStep:s.id},pComo(),".step-detail"); }));
+      STYLES.forEach(s=>U.push(()=>{ vStyle=s.id; scan(t,{vStyle:s.id},pComo(),".style-card",null,tx(s.t)); }));
+      U.push(()=>scan(t,{},pComo(),null,".step-detail,.style-card")); return; }
+    if(t==="castas") return U.push(()=>{ cFil="todas"; cOpen=null; scan(t,{cFil:"todas"},page(t)); });
+    if(t==="mulheres") return U.push(()=>{ wFilter=""; scan(t,{wFilter:""},page(t)); });
+    if(t==="harmonias") return ["mesa","prato"].forEach(v=>U.push(()=>{ hrV=v; scan(t,{hrV:v},page(t)); }));
+    if(t==="harmaprender") return U.push(()=>{ if(typeof hq!=="undefined") hq=null; scan(t,{},page(t)); });
+    U.push(()=>scan(t,{},page(t)));
+  });
+  const B=LPB={lang,items};
+  const run=()=>{ if(LPB!==B) return; const t0=Date.now();
+    while(U.length&&Date.now()-t0<40){ const f=U.shift(); if(LANG!==lang){ LPB=null; return; }
+      const keep={vStep,vStyle,cFil,cOpen,wFilter,hrV,hq:typeof hq!=="undefined"?hq:null};
+      try{ f(); }catch(e){ console.warn("lupa",e); }
+      ({vStep,vStyle,cFil,cOpen,wFilter,hrV}=keep); if(typeof hq!=="undefined") hq=keep.hq; }
+    if(U.length) return setTimeout(run,30);
+    LP=B; LPB=null;
+    document.querySelectorAll(".wfind input").forEach(i=>{ if(i.value.trim().length>=3) wfilter(i.closest(".wsr"),i.value); }); };
+  setTimeout(run,0);
+  return B;
+}
+const lpSnip=(txt,alts)=>{ const ss=txt.replace(/([.;!?])\s+/g,"$1\n").split("\n").map(x=>x.trim()).filter(Boolean); const s=ss.find(x=>{const o=lpO(x); return alts.some(g=>g.some(a=>lpHit(o,a)));})||ss[0]||""; return s.length>170?s.slice(0,167).replace(/\s+\S*$/,"")+"…":s; };
+const lpTab=id=>{ const t=TABS.find(x=>x.id===id); return t?t.n[LANG==="en"?1:0]:id; };
+/* resultados: blocos de texto das secções e frases das fichas dos vinhos que não apareceram nos chips */
+function lpFind(raw,skipIds,max,semVinhos){
+  const Q=lpQuery(raw); if(!Q.length) return "";
+  const nQ=Q.length, score=o=>Q.filter(g=>g.some(a=>lpHit(o,a))).length;
+  const best=new Map();
+  const IX=lpIndex();
+  IX.items.forEach(it=>{ const m=score(it.all); if(m<nQ) return; const s=m*10+(score(it.ot)===nQ?6:0)+(score(it.ox)===nQ?3:0)+(it.p?1:0);
+    const k=it.tab+"|"+it.title; const o=best.get(k); if(!o||s>o.s) best.set(k,{it,s}); });
+  const wtxt=w=>[wf(w,"tipo"),sfFE(w,"vinif"),sfFE(w,"nota"),sfBad(w)?"":sfFE(w,"boca"),sfFE(w,"satb"),sfFE(w,"satn"),sfBad(w)?"":wf(w,"aromas")].filter(Boolean).join("\n");
+  const ws=semVinhos?[]:W.filter(w=>!w.light&&["2","1","div"].includes(w.estado)&&!(skipIds||[]).includes(w.id)).filter(w=>score(lpO(wtxt(w)))===nQ);
+  const groups=[]; const byTab={};
+  [...best.values()].sort((a,b)=>b.s-a.s||LP_TABS.indexOf(a.it.tab)-LP_TABS.indexOf(b.it.tab)).forEach(({it})=>{ (byTab[it.tab]=byTab[it.tab]||[]).push(it); });
+  let left=max||8;
+  const lpI=[];
+  const order=Object.keys(byTab);
+  const out=[];
+  if(ws.length){ const take=ws.slice(0,Math.min(4,left)); left-=take.length;
+    out.push([L("Nas fichas dos vinhos","On the wine sheets"),take.map(w=>`<button class="hit" data-wine="${w.id}" style="--c:var(${SEC[w.sec].c})"><b>${esc(wf(w,"nome"))}${w.ano?` <small>${esc(w.ano)}</small>`:""}</b><span>${esc(lpSnip(wtxt(w),Q))}</span></button>`)]); }
+  if(LP_VENDER&&typeof ASKS!=="undefined"&&left>0){ const strip=x=>String(x||"").replace(/<br\s*\/?>/g," ").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
+    const as=ASKS.filter(a=>score(lpO(tx(a.q)+" "+strip(tx(a.say))+" "+strip(tx(a.tip))))===nQ).sort((a,b)=>score(lpO(tx(b.q)))-score(lpO(tx(a.q)))).slice(0,Math.min(3,left)); left-=as.length;
+    if(as.length) out.push([L("O cliente diz…","The guest says…"),as.map(a=>`<div class="hit lp-ask"><b>${esc(strip(tx(a.q)))}</b>${a.say?`<span>${esc(strip(tx(a.say)))}</span>`:""}${a.tip?`<span>${esc(strip(tx(a.tip)))}</span>`:""}</div>`)]); }
+  order.forEach(t=>{ if(left<=0) return; const vis=new Set(); const its=byTab[t].filter(it=>!vis.has(it.txt)&&vis.add(it.txt)).slice(0,Math.min(3,left)); left-=its.length;
+    out.push([lpTab(t),its.map(it=>{ lpI.push(it); return `<button class="hit" data-lgo="${lpI.length-1}"><b>${esc(it.title.length>90?it.title.slice(0,87)+"…":it.title)}</b>${it.txt!==it.title?`<span>${esc(lpSnip(it.dtx,Q))}</span>`:""}</button>`; })]); });
+  lpLast=lpI;
+  if(!out.length) return "";
+  return `<p class="wres-h"><b>${L("Na Salva","In Salva")}</b> · “${esc(raw.trim())}”</p>`+out.map(([h,items])=>`<div class="hgroup"><div class="eyebrow">${esc(h)}</div><div class="hits">${items.join("")}</div></div>`).join("");
+}
+/* levar ao sítio: repõe o estado em que o texto foi encontrado, abre a secção, abre o que estiver fechado e realça o bloco */
+function lpGo(it){
+  const s=it.st||{}; if(s.vStep) vStep=s.vStep; if(s.vStyle) vStyle=s.vStyle; if(s.cFil){ cFil=s.cFil; cOpen=null; } if("wFilter" in s) wFilter=s.wFilter; if(s.hrV) hrV=s.hrV; if(it.tab==="harmaprender"&&typeof hq!=="undefined") hq=null;
+  const same=cur===it.tab; if(same) render(); else go(it.tab);
+  let n=0; const tryIt=()=>{ const main=$("#main"); if(cur!==it.tab||!main.querySelector("section.panel")){ if(n++<20) return setTimeout(tryIt,60); return; }
+    const els=[...main.querySelectorAll(LP_SEL)].filter(e=>e.textContent.replace(/\s+/g," ").trim()===it.txt); const el=els[it.occ]||els[0];
+    if(!el){ scrollTo(0,0); return; }
+    for(let d=el.closest("details");d;d=d.parentElement&&d.parentElement.closest("details")) d.open=true;
+    const tb=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tbh"))||64;
+    scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-tb-Math.min(120,innerHeight*0.2)),behavior:"smooth"});
+    el.classList.remove("lp-flash"); void el.offsetWidth; el.classList.add("lp-flash"); setTimeout(()=>el.classList.remove("lp-flash"),2600); };
+  setTimeout(tryIt,same?0:80);
+}
+/* o índice faz-se uma vez por língua: logo depois de abrir a app, ou ao tocar na lupa */
+setTimeout(()=>{ try{ lpIndex(); }catch(_){} },2500);
+document.addEventListener("focusin",e=>{ if(e.target.closest&&e.target.closest(".wfind input")&&!(LP&&LP.lang===LANG)) setTimeout(()=>{ try{ lpIndex(); }catch(_){} },50); });
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-lgo]"); if(!b) return; const it=lpLast[+b.dataset.lgo]; if(it) lpGo(it); });
 /* v145: no iPad, tocar na caixa (ou na lupa) põe o cursor no campo; a tecla Pesquisar/Enter fecha o teclado e mostra os resultados; Esc limpa */
 /* v146: iPad antigo (iPadOS 15, ex.: iPad Air 2 do Mito) não dá foco à caixa; se o foco não chegar, abre uma janela simples para escrever a pesquisa */
 const OLDIOS=(()=>{ try{ const ua=navigator.userAgent, apple=/iP(hone|ad|od)/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1); return apple&&!(window.CSS&&CSS.supports&&CSS.supports("color","color-mix(in srgb, red, blue)")); }catch(_){ return false; } })();
 let wAsk=0;
 function wfocus(e){ const l=e.target.closest&&e.target.closest(".wfind-in"); if(!l) return; const i=l.querySelector("input"); if(!i) return;
   if(document.activeElement!==i){ try{i.focus({preventScroll:true})}catch(_){i.focus()} }
-  if(OLDIOS&&Date.now()-wAsk>1500){ wAsk=Date.now(); setTimeout(()=>{ if(document.activeElement===i) return; const v=prompt(L("Procurar garrafa: nome, região ou estilo","Find a bottle: name, region or style"),i.value); wAsk=Date.now(); if(v!==null){ i.value=v; wfilter(i.closest(".wsr"),v); i.closest(".wsr").scrollIntoView({block:"start",behavior:"smooth"}); } },400); } }
+  if(OLDIOS&&Date.now()-wAsk>1500){ wAsk=Date.now(); setTimeout(()=>{ if(document.activeElement===i) return; const v=prompt(L("Procurar na Salva: vinho, casta, técnica, prato…","Search Salva: wine, grape, technique, dish…"),i.value); wAsk=Date.now(); if(v!==null){ i.value=v; wfilter(i.closest(".wsr"),v); i.closest(".wsr").scrollIntoView({block:"start",behavior:"smooth"}); } },400); } }
 document.addEventListener("touchend",wfocus,{passive:true});
 document.addEventListener("click",wfocus);
 document.addEventListener("focusin",e=>{ const i=e.target.closest&&e.target.closest(".wfind input"); if(!i||!matchMedia("(pointer:coarse)").matches) return; setTimeout(()=>{ const r=i.getBoundingClientRect(), top=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tbh"))||64; if(r.top>innerHeight*0.35||r.top<top) scrollTo({top:Math.max(0,r.top+scrollY-top-16),behavior:"smooth"}); },300); });
