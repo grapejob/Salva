@@ -1399,6 +1399,33 @@ html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .pillar{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 14px}
 }
 /* == fim LARGO == */
+/* == PRATOS VIVOS (animação da aba Pratos, 30 nov 2026) ==
+   Só transform e opacity (fluidez; iPad Air 2 / Safari 15). Ativo só com a classe .pr-vivo, que o JS põe
+   quando há IntersectionObserver e o movimento não está reduzido. Sem backdrop-filter nem fixed. */
+.pr-fio{position:absolute;left:-19px;top:20px;bottom:2px;width:1.5px;background:var(--moss);transform-origin:50% 0;transform:scaleY(0);pointer-events:none}
+@media (min-width:1101px){.pr-fio{left:7px;top:26px}}
+.pr-vivo .pr-m::before{transition:background-color .5s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.pr-vivo .pr-m:not(.in)::before{transform:scale(.4)}
+.pr-vivo .pr-m.in::before{background:var(--moss)}
+.pr-vivo .pr-mt,.pr-vivo .pr-tip{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.pr-vivo .pr-m:not(.in) .pr-mt,.pr-vivo .pr-m:not(.in) .pr-tip{opacity:0;transform:translateY(14px)}
+.pr-vivo .pr-it{transition:opacity .55s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.pr-vivo .pr-it:not(.in){opacity:0;transform:translateY(22px)}
+.pr-vivo .pr-th img{transition:transform .8s cubic-bezier(.2,.8,.25,1.12)}
+.pr-vivo .pr-it:not(.in) .pr-cut img{transform:rotate(-70deg) scale(.55)}
+.pr-vivo .pr-it:not(.in) .pr-th:not(.pr-cut){transform:scale(.6)}
+.pr-vivo .pr-th{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+@media (hover:hover) and (pointer:fine){
+  .pr-vivo .pr-it.in>summary:hover .pr-cut img{transform:rotate(24deg) scale(1.08)}
+  .pr-vivo .pr-it>summary:hover .pr-tx b{color:var(--moss)}
+}
+.pr-vivo .pr-it[open] .pr-cut img{transform:rotate(-14deg) scale(.92)}
+.pr-vivo .pr-tx b{transition:color .25s ease}
+/* o prato grande: entra "pousado na mesa" (3D) e roda devagar com a rolagem */
+.pr-vivo .pr-recorte{perspective:900px}
+.pr-vivo .pr-recorte img{will-change:transform;transform-origin:50% 60%}
+.pr-vivo .pr-recorte.pr-tilt img{transition:transform .25s ease-out}
+/* == fim PRATOS VIVOS == */
 </style>
 
 <header class="topbar"><div class="wrap tb-in"><button class="brand disp" data-tab="inicio" aria-label="Salva, início (em teste)"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="61" cy="41" r="9.5" fill="var(--red)"/></svg><span class="wm">Salva<em>.</em></span><span class="tag" id="tb-tag" aria-hidden="true">em teste</span></button><span class="tb-ed" id="tb-ed"></span><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button></div></div></header>
@@ -1949,7 +1976,7 @@ const TESTE = [
    Tudo o que é específico do Mito: identidade da edição, a casa, fontes, guia de alergénios,
    guiões de venda e propostas de gestos. Para outra casa: copiar este arquivo e trocar o conteúdo.
    Os vinhos e as produtoras desta edição estão em data.json (+ en.json). */
-const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v184", data:"2026-11-30"};
+const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v185", data:"2026-11-30"};
 /* 🔒 Próxima carta (Pri, 9 nov 2026): produtoras que só entram na carta de inverno.
    Ficam escondidas enquanto houver carta atual (data.json → atual). Desbloqueiam sozinhas quando se tira "atual" em dezembro;
    para desbloquear antes, apagar o id daqui. */
@@ -4410,6 +4437,58 @@ function pPratos(){
   </section>`;
 }
 
+/* == PRATOS VIVOS (30 nov 2026): pratos que entram ao rolar, fio do percurso que se preenche,
+   info que sobe ao tocar, prato em 3D. Só transform/opacity; desligado com movimento reduzido. == */
+const prCalm=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+let prIO=null, prRaf=0;
+function prVivo(){
+  const sec=document.querySelector(".prp"); if(prIO){prIO.disconnect();prIO=null;}
+  if(!sec||prCalm()||!("IntersectionObserver" in window)) return;
+  sec.classList.add("pr-vivo");
+  sec.querySelectorAll(".pr-m").forEach(m=>m.insertAdjacentHTML("afterbegin",'<i class="pr-fio" aria-hidden="true"></i>'));
+  prIO=new IntersectionObserver(es=>{ let k=0; es.forEach(e=>{ if(!e.isIntersecting) return; const el=e.target;
+      el.style.transitionDelay=(Math.min(k++,6)*70)+"ms"; el.classList.add("in"); prIO.unobserve(el);
+      setTimeout(()=>{el.style.transitionDelay="";},1200); }); },{rootMargin:"0px 0px -8% 0px",threshold:0.01});
+  sec.querySelectorAll(".pr-m,.pr-it").forEach(el=>prIO.observe(el));
+  prRoll();
+}
+function prRoll(){ prRaf=0; if(cur!=="comida"||prCalm()) return; const vh=innerHeight;
+  document.querySelectorAll(".pr-vivo .pr-m:not(.in),.pr-vivo .pr-it:not(.in)").forEach(el=>{ if(el.getBoundingClientRect().top<vh){ el.classList.add("in"); if(prIO) prIO.unobserve(el); } });
+  document.querySelectorAll(".pr-vivo .pr-m").forEach(m=>{ const r=m.getBoundingClientRect(), f=m.firstElementChild; if(!f||!f.classList.contains("pr-fio")) return;
+    if(r.bottom<-50||r.top>vh+50){ f.style.transform=r.top>vh?"scaleY(0)":"scaleY(1)"; return; }
+    const p=Math.max(0,Math.min(1,(vh*0.62-r.top)/Math.max(1,r.height))); f.style.transform="scaleY("+p.toFixed(3)+")"; });
+  document.querySelectorAll(".pr-vivo .pr-it[open] .pr-recorte:not(.pr-tilt):not(.pr-anim) img").forEach(im=>{ const r=im.getBoundingClientRect(); if(r.bottom<0||r.top>vh) return;
+    const c=(r.top+r.height/2-vh/2)/vh; im.style.transform="rotate("+(c*-16).toFixed(2)+"deg)"; });
+}
+addEventListener("scroll",()=>{ if(cur==="comida"&&!prRaf) prRaf=requestAnimationFrame(prRoll); },{passive:true});
+addEventListener("resize",()=>{ if(cur==="comida"&&!prRaf) prRaf=requestAnimationFrame(prRoll); });
+document.addEventListener("click",e=>{
+  const s=e.target.closest&&e.target.closest(".pr-vivo .pr-it>summary"); if(!s) return;
+  const d=s.parentNode, box=d.querySelector(".pr-open"); if(!box||!box.animate) return;
+  e.preventDefault();
+  const cs=getComputedStyle(box), fecha={height:"0px",paddingTop:"0px",paddingBottom:"0px",marginBottom:"0px",opacity:0}, abre=()=>({height:box.offsetHeight+"px",paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom,marginBottom:cs.marginBottom,opacity:1});
+  if(d.open){ box.style.overflow="hidden"; const a=box.animate([abre(),fecha],{duration:260,easing:"cubic-bezier(.4,0,.6,1)"}); a.onfinish=()=>{d.open=false;box.style.overflow="";}; return; }
+  d.open=true; const ease="cubic-bezier(.2,.75,.2,1)";
+  box.style.overflow="hidden"; const ab=box.animate([fecha,abre()],{duration:440,easing:ease}); ab.onfinish=()=>{box.style.overflow="";};
+  [...box.children].forEach((c,i)=>{ if(c.classList.contains("pr-recorte")){ const im=c.querySelector("img"); if(!im) return; c.classList.add("pr-anim");
+      const a=im.animate([{transform:"rotateX(62deg) rotate(-40deg) translateY(-30px) scale(.7)",opacity:0},{transform:"rotateX(0deg) rotate(0deg) translateY(0) scale(1)",opacity:1}],{duration:820,easing:"cubic-bezier(.2,.85,.25,1.08)"});
+      a.onfinish=()=>{c.classList.remove("pr-anim"); prRoll();}; return; }
+    c.animate([{opacity:0,transform:"translateY(18px)"},{opacity:1,transform:"none"}],{duration:520,delay:90+Math.min(i,8)*55,easing:ease,fill:"backwards"}); });
+  requestAnimationFrame(()=>{ const tb=Math.round((document.querySelector(".topbar")||document.body).getBoundingClientRect().bottom||64), y=s.getBoundingClientRect().top;
+    if(y>innerHeight*0.45) scrollTo({top:Math.max(0,y+scrollY-tb-12),behavior:"smooth"}); });
+});
+/* rato no computador: o prato grande inclina-se em 3D atrás do cursor */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+  let tRaf=0, tEv=null;
+  document.addEventListener("pointermove",e=>{ const f=e.target.closest&&e.target.closest(".pr-vivo .pr-recorte"); if(!f||prCalm()) return; tEv=[f,e.clientX,e.clientY];
+    if(!tRaf) tRaf=requestAnimationFrame(()=>{ tRaf=0; const [g,x,y]=tEv, im=g.querySelector("img"); if(!im||g.classList.contains("pr-anim")) return; const r=im.getBoundingClientRect();
+      const dx=(x-r.left-r.width/2)/(r.width/2), dy=(y-r.top-r.height/2)/(r.height/2); g.classList.add("pr-tilt");
+      im.style.transform="rotateX("+(-dy*12).toFixed(1)+"deg) rotateY("+(dx*14).toFixed(1)+"deg) scale(1.03)"; }); });
+  document.addEventListener("pointerout",e=>{ const f=e.target.closest&&e.target.closest(".pr-vivo .pr-recorte"); if(!f||f.contains(e.relatedTarget)) return;
+    const im=f.querySelector("img"); if(im) im.style.transform=""; setTimeout(()=>{f.classList.remove("pr-tilt"); prRoll();},260); });
+}
+/* == fim PRATOS VIVOS == */
+
 /* ---------- barra em baixo e menu “Mais” ---------- */
 const more=$("#more");
 function renderBnav(){
@@ -4461,6 +4540,7 @@ function render(){ if(typeof atPar==='function') requestAnimationFrame(atPar);
   if(!m.querySelector("h1")){ const t=TABS.find(x=>x.id===cur); m.insertAdjacentHTML("afterbegin",`<h1 class="vh">Salva · ${t?t.n[LANG==="en"?1:0]:""}</h1>`); }
   renderBnav();
   fitFolds();
+  if(cur==="comida") prVivo();
   const tb=document.querySelector(".topbar"); const h=tb?tb.getBoundingClientRect().height:64;
   document.documentElement.style.setProperty("--tbh",Math.round(h||64)+"px");
 }
