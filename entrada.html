@@ -59,10 +59,10 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-weight:300;font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 /* textura de linho (grão), como na app */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--grain-op);mix-blend-mode:multiply;
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--grain-op);transform:translateZ(0);will-change:transform;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .16 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body::before{mix-blend-mode:screen}}
-:root[data-theme="dark"] body::before{mix-blend-mode:screen}
+
+
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:var(--f-disp);font-weight:400;letter-spacing:-.005em;line-height:1.1;margin:0;font-variation-settings:"opsz" 144}
@@ -87,12 +87,12 @@ section{position:relative}
 .btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 /* ===== Barra de topo ===== */
-.top{position:fixed;top:0;left:0;right:0;z-index:50;padding:calc(10px + env(safe-area-inset-top)) 0 10px;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+.top{position:fixed;top:0;left:0;right:0;z-index:50;padding:calc(10px + env(safe-area-inset-top)) 0 10px;transition:background .3s,box-shadow .3s}
 .top:not(.scrolled) .brand{color:var(--band-ink)}
 .top:not(.scrolled) .btn-p{background:var(--band-ink);color:var(--band);border-color:var(--band-ink)}
-.top.scrolled{background:rgba(243,238,227,.82);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 var(--line)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .top.scrolled{background:rgba(26,27,21,.82)}}
-:root[data-theme="dark"] .top.scrolled{background:rgba(26,27,21,.82)}
+.top.scrolled{background:rgba(243,238,227,.97);box-shadow:0 1px 0 var(--line)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .top.scrolled{background:rgba(26,27,21,.97)}}
+:root[data-theme="dark"] .top.scrolled{background:rgba(26,27,21,.97)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-logo);font-size:19px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--ink);line-height:1}
 .brand svg{width:26px;height:26px;flex:none}
@@ -1346,7 +1346,7 @@ $$("[data-count]").forEach(el=>{
   const to=+el.dataset.count;
   if(!M||reduced){ el.textContent=to; return; }
   el.textContent="0";
-  M.inView(el,()=>{ M.animate(0,to,{duration:1.6,ease:[.2,.8,.2,1],onUpdate:v=>el.textContent=Math.round(v)}); },{amount:.6});
+  M.inView(el,()=>{ const hero=el.closest(".h9"); M.animate(0,to,{duration:3.2,delay:hero?1.5:.2,ease:[.25,.6,.3,1],onUpdate:v=>el.textContent=Math.round(v)}); },{amount:.6});
 });
 
 /* ---------- parallax dos ramos ---------- */
@@ -1566,7 +1566,7 @@ function calc(ids){
   if(!T||!gl){ document.body.classList.add("no-webgl"); canvas.remove(); fireDrop(); return; }
   const small=innerWidth<760; var poseReady=false;
   const renderer=new T.WebGLRenderer({canvas,context:gl,antialias:true,alpha:true,powerPreference:"high-performance"});
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1, small?1.75:1.5));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1, small?1.75:1.25));
   renderer.outputColorSpace=T.SRGBColorSpace;
   const scene=new T.Scene();
   const camera=new T.PerspectiveCamera(30,1,.1,100);
@@ -1750,7 +1750,8 @@ function calc(ids){
   /* ===== interação: o rato vira a cabeça; um toque dá um pulinho ===== */
   let px=0,py=0,tx=0,ty=0, scrollP=0, hop=0, hopV=0;
   addEventListener("pointermove",e=>{ if(e.pointerType==="mouse"){ tx=e.clientX/innerWidth-.5; ty=e.clientY/innerHeight-.5; } },{passive:true});
-  addEventListener("scroll",()=>{ scrollP=clamp(scrollY/innerHeight,0,1.5); },{passive:true});
+  let rolando=0, par=0;
+  addEventListener("scroll",()=>{ scrollP=clamp(scrollY/innerHeight,0,1.5); rolando=performance.now(); },{passive:true});
   canvas.addEventListener("pointerdown",()=>{ if(hop<.01) hopV=3.2; });
 
   let visible=true, last=performance.now(), t=0, ph=reduced?.9:0, enter=reduced?1:0;
@@ -1801,7 +1802,7 @@ function calc(ids){
   function loop(now){
     if(!visible||document.hidden||reduced) return;
     const dt=Math.min(.05,(now-last)/1000); last=now;
-    update(dt); draw();
+    update(dt); if(now-rolando>180 || (par^=1)) draw();
     requestAnimationFrame(loop);
   }
   if(reduced){ update(.016); draw(); fireDrop(); }
