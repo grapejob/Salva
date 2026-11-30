@@ -1560,6 +1560,9 @@ html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .hq-op:disabled{padding-right:30px}
 .hr-lnk{align-self:flex-start;border:0;background:none;padding:6px 0;min-height:44px;font:600 15px var(--display);color:var(--moss);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .hrp-apr .hq-ini{margin-top:0}
+/* == Barra dos filtros (Vinhos, Mulheres…): tinha fundo liso, sem a textura de linho, e via-se um retângulo mais escuro
+   (sobretudo no escuro). Agora usa a mesma textura do fundo e ocupa a largura toda, sem borda à vista. 30 nov 2026 == */
+.ltools{background-color:var(--bg);background-image:var(--grain);background-size:220px 220px;background-attachment:fixed;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
 </style>
 
 <header class="topbar"><div class="wrap tb-in"><button class="brand disp" data-tab="inicio" aria-label="Salva, início (em teste)"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="61" cy="41" r="9.5" fill="var(--red)"/></svg><span class="wm">Salva<em>.</em></span><span class="tag" id="tb-tag" aria-hidden="true">em teste</span></button><span class="tb-ed" id="tb-ed"></span><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button></div></div></header>
@@ -2110,7 +2113,7 @@ const TESTE = [
    Tudo o que é específico do Mito: identidade da edição, a casa, fontes, guia de alergénios,
    guiões de venda e propostas de gestos. Para outra casa: copiar este arquivo e trocar o conteúdo.
    Os vinhos e as produtoras desta edição estão em data.json (+ en.json). */
-const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v188", data:"2026-11-30"};
+const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v189", data:"2026-11-30"};
 /* 🔒 Próxima carta (Pri, 9 nov 2026): produtoras que só entram na carta de inverno.
    Ficam escondidas enquanto houver carta atual (data.json → atual). Desbloqueiam sozinhas quando se tira "atual" em dezembro;
    para desbloquear antes, apagar o id daqui. */
