@@ -1719,7 +1719,7 @@ const REG_ORDER = [
 ];
 const BODY = {"Leve":"Light","Médio":"Medium","Encorpado":"Full-bodied"};
 const TABS = [
-  {id:"inicio",n:["Início","Home"]},{id:"mito",n:["O Mito","Mito"]},{id:"vinhos",n:["Vinhos","Wines"]},{id:"descobrir",n:["Com sotaque português","With a Portuguese accent"],hide:true},{id:"vender",n:["Vender à mesa","Selling"]},{id:"alergenios",n:["Alergénios","Allergens"]},{id:"comida",n:["Pratos","Dishes"]},{id:"harmonias",n:["Harmonizações","Pairings"],hide:true},{id:"cocktails",n:["Cocktails","Cocktails"]},{id:"mulheres",n:["Da vinha à garrafa","From vine to bottle"]},{id:"como",n:["Como se faz","How it’s made"]},{id:"harmaprender",n:["Aprender a harmonizar","Learn to pair"],hide:true},{id:"aromas",n:["Aromas","Aromas"]},{id:"conceito",n:["A carta","The list"],hide:true},{id:"stock",n:["Estoque","Estoque"],hide:true},{id:"fontes",n:["Fontes","Sources"],hide:true},
+  {id:"inicio",n:["Início","Home"]},{id:"mito",n:["O Mito","Mito"]},{id:"vinhos",n:["Vinhos","Wines"]},{id:"descobrir",n:["Com sotaque português","With a Portuguese accent"],hide:true},{id:"vender",n:["Vender à mesa","Selling"]},{id:"alergenios",n:["Alergénios","Allergens"]},{id:"comida",n:["Pratos","Dishes"]},{id:"harmonias",n:["Harmonizações","Pairings"],hide:true},{id:"cocktails",n:["Cocktails","Cocktails"]},{id:"mulheres",n:["Quem faz","Who makes it"]},{id:"como",n:["Como se faz","How it’s made"]},{id:"harmaprender",n:["Aprender a harmonizar","Learn to pair"],hide:true},{id:"aromas",n:["Aromas","Aromas"]},{id:"conceito",n:["A carta","The list"],hide:true},{id:"stock",n:["Estoque","Estoque"],hide:true},{id:"fontes",n:["Fontes","Sources"],hide:true},
   {sep:true},{id:"jogo",n:["Jogo","Game"],soon:true}
 ];
 /* translated field getters: fall back to Portuguese when no English text exists */
@@ -1842,6 +1842,9 @@ function pConceito(){
 
 let wFilter = "";
 const regKey = m=>m.regiao.split(" (")[0];
+/* v197 (4 dez, Pri): "Da vinha à garrafa" e "Como se faz" numa só secção, com duas abas (como em Pratos) */
+const QC_T=()=>L("Quem faz e como se faz","Who makes it, how it’s made");
+const qcSeg=on=>`<div class="cartas hr-vs" role="group" aria-label="${QC_T()}">${[["mulheres",L("Quem faz","Who makes it")],["como",L("Como se faz","How it’s made")]].map(([k,t])=>`<button type="button" data-tab="${k}" aria-pressed="${on===k}">${t}</button>`).join("")}</div>`;
 function pMulheres(){
   const regs=[...new Set(M.map(regKey))];
   const order = REG_ORDER.map(r=>r[0]).concat("Dão e Douro");
@@ -1850,7 +1853,8 @@ function pMulheres(){
   const regFull = m=>{ const k=regKey(m); const rest=m.regiao.slice(k.length); return regLabel(k)+rest; };
   const list = M.filter(m=>!wFilter||regKey(m)===wFilter);
   return `<section class="panel">
-    <div class="sec-h vhead"><h2>${L("Da vinha à garrafa","From vine to bottle")}</h2><p>${L("As produtoras e enólogas da carta, quem faz os vinhos que servimos.","The producers and winemakers on our list, the people who make the wines we pour.")}</p>${M_LOCK?`<div class="cartas" role="group" aria-label="${L("Carta","List")}"><button type="button" aria-pressed="true">${L("Carta atual","Current list")}</button><button type="button" disabled title="${L("Entram na próxima carta","Join the next list")}">🔒 ${L("Próxima carta","Next list")}</button></div>`:""}</div>
+    <div class="sec-h vhead"><h2>${QC_T()}</h2><p>${L("As produtoras e enólogas da carta, quem faz os vinhos que servimos.","The producers and winemakers on our list, the people who make the wines we pour.")}</p>${M_LOCK?`<div class="cartas" role="group" aria-label="${L("Carta","List")}"><button type="button" aria-pressed="true">${L("Carta atual","Current list")}</button><button type="button" disabled title="${L("Entram na próxima carta","Join the next list")}">🔒 ${L("Próxima carta","Next list")}</button></div>`:""}</div>
+    ${qcSeg("mulheres")}
     <div class="ltools"><div class="wfilter" role="group" aria-label="${L("Filtrar por região","Filter by region")}"><button class="pill" data-wf="" aria-pressed="${!wFilter}">${L("Todas","All")}</button>${regs.map(r=>`<button class="pill" data-wf="${esc(r)}" aria-pressed="${wFilter===r}">${esc(regLabel(r))}</button>`).join("")}</div><label class="wsel"><span class="vh">${L("Região","Region")}</span><select data-wsel="wf"><option value="">${L("Todas as regiões","All regions")}</option>${regs.map(r=>`<option value="${esc(r)}"${wFilter===r?" selected":""}>${esc(regLabel(r))}</option>`).join("")}</select></label></div>
     <div class="wgrid">${list.map(m=>{
       const i=M.indexOf(m); const wines=W.filter(w=>w.mulheres.includes(m.id));
@@ -2195,7 +2199,7 @@ const TESTE = [
    Tudo o que é específico do Mito: identidade da edição, a casa, fontes, guia de alergénios,
    guiões de venda e propostas de gestos. Para outra casa: copiar este arquivo e trocar o conteúdo.
    Os vinhos e as produtoras desta edição estão em data.json (+ en.json). */
-const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v196", data:"2026-12-04"};
+const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v197", data:"2026-12-04"};
 /* 🔒 Próxima carta (Pri, 9 nov 2026): produtoras que só entram na carta de inverno.
    Ficam escondidas enquanto houver carta atual (data.json → atual). Desbloqueiam sozinhas quando se tira "atual" em dezembro;
    para desbloquear antes, apagar o id daqui. */
@@ -2326,7 +2330,7 @@ const CASA = {
     [P("Conheça a chef Mirna","Meet chef Mirna"),P("Mirna Gomes é a chef de cozinha responsável pela operação culinária do restaurante. Assume a liderança criativa e a execução dos menus sazonais da casa.","Mirna Gomes is the head chef, in charge of the restaurant’s kitchen operation. She leads the creative work and the execution of the house’s seasonal menus.")],
     [P("“O Mito tem alguma distinção?”","“Does Mito have any awards?”"),P("“Sim: em 2025 entramos no Guia Michelin, como restaurante recomendado, e recebemos 1 Sol do Guia Repsol. Em 2026, os dois voltaram a nos destacar.” Arrasamos!","“Yes: in 2025 we entered the Michelin Guide as a listed restaurant and got 1 Sol from the Repsol Guide. In 2026 both recognised us again.” We nailed it!")],
     [P("“Têm opções sem glúten, vegetarianas…?”","“Do you have gluten-free, vegetarian options…?”"),P("“Temos, sim. Posso lhe indicar os pratos.” Quanto mais você estuda a carta e os alergénios, mais fácil fica o trabalho do dia a dia: as perguntas e as respostas são quase sempre as mesmas. Os pratos estão em <button type=\"button\" class=\"lnk\" data-tab=\"alergenios\">Alergénios</button>: toque em Glúten ou Vegetariano. E lembre-se: avise e confirme sempre com a cozinha.","“Yes, we do. Let me point out the dishes.” The more you study the menu and the allergens, the easier the day-to-day work gets: the questions and answers are almost always the same. The dishes are in <button type=\"button\" class=\"lnk\" data-tab=\"alergenios\">Allergens</button>: tap Gluten or Vegetarian. And remember: always tell the kitchen and check with them.")],
-    [P("“Por que há tantas mulheres na carta de vinhos?”","“Why so many women on the wine list?”"),P("“É a assinatura da nossa carta: quase todos os vinhos têm uma mulher na equipa que os faz, sejam enólogas, viticultoras, produtoras ou donas das quintas.” Leia mais em Da vinha à garrafa.","“It’s the signature of our list: almost every wine has a woman on the team that makes it, whether winemakers, viticulturists, producers or estate owners.” Read more in From vine to bottle.")]
+    [P("“Por que há tantas mulheres na carta de vinhos?”","“Why so many women on the wine list?”"),P("“É a assinatura da nossa carta: quase todos os vinhos têm uma mulher na equipa que os faz, sejam enólogas, viticultoras, produtoras ou donas das quintas.” Leia mais em Quem faz (Mais › Aprender).","“It’s the signature of our list: almost every wine has a woman on the team that makes it, whether winemakers, viticulturists, producers or estate owners.” Read more in Who makes it (More › Learn).")]
   ],
   falta:[P("Número de lugares hoje, área externa e regras para animais","Seats today, terrace and pet rules"),P("A equipa: quem é quem na cozinha e na sala","The team: who’s who in kitchen and floor"),P("Rituais da casa: como se recebe, o que se oferece, como se despede","House rituals: how we greet, what we offer, how we say goodbye"),P("Carta de comida de inverno, para confirmar os clássicos","Winter food menu, to confirm the classics")]
 };
@@ -4197,8 +4201,9 @@ function pComo(){
   const st = STEPS.find(s=>s.id===vStep), sy = STYLES.find(s=>s.id===vStyle);
   const chips = ids => ids.filter(id=>byId[id]).map(wchip).join("");
   return `<section class="panel como">${ROUGH}
-    <div class="sec-h vhead"><h2>${L("Da vinha ao copo, como faz!?","From vine to glass: how’s it made?!")}</h2>
-      <p>${L("Talvez isso possa te ajudar a compreender um pouco mais desse vasto universo!","Maybe this helps you understand a little more of this vast world!")}</p></div>
+    <div class="sec-h vhead"><h2>${QC_T()}</h2>
+      <p>${L("Da vinha ao copo, como faz!? Talvez isso possa te ajudar a compreender um pouco mais desse vasto universo!","From vine to glass: how’s it made?! Maybe this helps you understand a little more of this vast world!")}</p></div>
+    ${qcSeg("como")}
 
     <ol class="steps" aria-label="${L("Passos","Steps")}">${STEPS.map((s,i)=>`<li><button type="button" class="step" data-step="${s.id}" aria-pressed="${s.id===vStep}"><span class="sn">${i+1}</span>${art(s.art)}<span class="st">${tx(s.t)}</span></button></li>`).join("")}</ol>
 
@@ -4296,7 +4301,7 @@ function sheet(w){
         ${satH&&nota?`<details class="more-note"><summary>${L("Nota completa","Full note")}</summary><p>${esc(nota)}</p></details>`:""}</div>
       ${rel.length?`<div class="block"><h4>${L("Aromas parecidos na carta","Similar aromas on the list")}</h4><div class="rel">${rel.map(x=>wchip(x.id)).join("")}</div></div>`:""}
       <p class="note">${L("Estas descrições são orientativas e podem variar com a safra.","These descriptions are a guide and may vary with the vintage.")}</p>`,
-    quem:`${women.length?women.map(m=>`<div class="block"><h4>${esc(m.nome)} · ${esc(mf(m,"papel"))}</h4><p>${esc(mf(m,"historia"))}</p><button class="pill" data-woman="${m.id}" style="align-self:flex-start">${L("Ver em Da vinha à garrafa","See in From vine to bottle")}</button></div>`).join(""):`<p class="todo">${L("Este vinho não tem uma mulher identificada na equipa. Está na carta pelo papel que cumpre.","This wine has no woman identified on its team. It is on the list for the role it plays.")}</p>`}`
+    quem:`${women.length?women.map(m=>`<div class="block"><h4>${esc(m.nome)} · ${esc(mf(m,"papel"))}</h4><p>${esc(mf(m,"historia"))}</p><button class="pill" data-woman="${m.id}" style="align-self:flex-start">${L("Ver em Quem faz","See in Who makes it")}</button></div>`).join(""):`<p class="todo">${L("Este vinho não tem uma mulher identificada na equipa. Está na carta pelo papel que cumpre.","This wine has no woman identified on its team. It is on the list for the role it plays.")}</p>`}`
   };
   const cap = w.img&&IMGS[w.img] ? (w.imgTipo==="marca"?L("Símbolo da marca (material do produtor)","Brand symbol (producer material)"):L("Imagem do material do produtor","Image from producer material")) : "";
   return `<button class="close" data-close aria-label="${L("Fechar","Close")}">×</button>
@@ -4380,7 +4385,7 @@ const TILES = {
   descobrir:["vinhos",P("Com sotaque português","With a Portuguese accent"),P("Do Chardonnay ao Arinto","From Chardonnay to Arinto")],
   vender:["vender",P("Perguntas à mesa","Questions at the table"),P("As dúvidas que mais aparecem","What guests ask most")],
   alergenios:["alergenios",P("Alergénios","Allergens"),P("Pode comer isto? Quadro da cozinha","Can they eat this? Kitchen chart")],
-  mulheres:["mulheres",P("Da vinha à garrafa","From vine to bottle"),P(`${M.length} mulheres, ${M.length} histórias`,`${M.length} women, ${M.length} stories`)],
+  mulheres:["mulheres",P("Quem faz e como se faz","Who makes it, how it’s made"),P(`${M.length} produtoras da carta e como nasce cada estilo`,`${M.length} producers on our list and how each style is born`)],
   mapa:["mapa",P("Mapa da carta","Wine map"),P("De onde vem cada vinho","Where each wine comes from")],
   sobre:["sobre",P("Sobre o Salva","About Salva"),P("O que é e de onde veio a ideia","What it is and where the idea came from")],
   fontes:["fontes",P("Fontes","Sources"),P("De onde vem cada informação dos vinhos e das produtoras","Where each fact on the wines and producers comes from")],
@@ -4820,7 +4825,7 @@ const HR_TX = {
   pic:{e:P("Álcool moderado e pouco tanino: não acende o picante.","Moderate alcohol and little tannin: it doesn’t fan the heat."), c:P("é fresco e não realça o picante","it is fresh and doesn’t heighten the spice")},
   creme:{e:P("Tem textura para acompanhar a manteiga ou a nata.","It has the texture to match butter or cream."), c:P("tem textura para acompanhar o molho","it has the texture to match the sauce")},
   brasa:{e:P("A passagem por barrica conversa com as notas da brasa.","Time in barrel talks to the charcoal notes."), c:P("o estágio em barrica acompanha as notas da brasa","its time in barrel echoes the charcoal")},
-  terra:{e:P("O lado terroso do vinho encontra os cogumelos e a terra do prato.","The wine’s earthy side meets the mushrooms and earthiness of the dish."), c:P("o perfil terroso combina com os cogumelos","its earthy profile suits the mushrooms")},
+  terra:{e:P("O lado terroso do vinho encontra o lado terroso do prato.","The wine’s earthy side meets the earthiness of the dish."), c:P("o perfil terroso acompanha o lado terroso do prato","its earthy profile matches the earthiness of the dish")},
   doce:{e:P("É pelo menos tão doce quanto a sobremesa.","It is at least as sweet as the dessert."), c:P("é tão doce quanto a sobremesa","it is as sweet as the dessert")},
   porto:{e:P("Tawny com doces de ovos e amêndoa: é a recomendação do IVDP.","Tawny with egg sweets and almond: the IVDP’s own recommendation."), c:P("o Tawny acompanha muito bem doces de ovos e amêndoa","Tawny goes beautifully with egg sweets and almond")},
   boal:{e:P("Boal com frutos secos (1 fonte).","Boal with nuts (1 source)."), c:P("combina com frutos secos","it suits nuts")}
@@ -5050,7 +5055,10 @@ function pHarm(apr){
     /* Pri, 4 dez 13h58: "tudo o que está no app é indicação da casa": sem etiqueta nem "provado e aprovado"; fica só a razão quando a ficha a dá */
     const wn=cs.filter(c=>!c.ck&&c.porque&&c.porque!==HR_CASA_OK), ok=null;
     return `<div class="hr-op hr-casa">${cs.map(c=>c.ck?ckbtn(ckOf(c.ck)):wbtn(byId[c.id],modo==="copo"&&!isDose(byId[c.id])?L("a copo","by the glass"):"")+(ds.length>1?`<p class="hr-bar-p">${para(c)}</p>`:"")+(c.porque&&c.porque!==HR_CASA_OK?`<p class="hr-bar-p">${esc(tx(c.porque))}</p>`:"")).join("")}${ok?`<p class="hr-bar-p">${esc(tx(ok))}</p>`:""}</div>`; };
-  const frase=(b,p)=>{ const r=b.why.slice(0,2).map(id=>tx(HR_TX[id].c)); if(!r.length) return "";
+  /* v197 (4 dez, Pri): "terroso" diz o ingrediente que o prato tem mesmo (a Couve não leva cogumelos) */
+  const terraC=p=>{ const t=fold([tx(p.d||""),...(p.leva||[]).map(x=>tx(x))].join(" ")+" "+fold(p.d&&p.d.pt||""));
+    return /cogumel/.test(t)?L("o perfil terroso combina com os cogumelos","its earthy profile suits the mushrooms"):/castanha|chestnut/.test(t)?L("o perfil terroso combina com a castanha","its earthy profile suits the chestnut"):tx(HR_TX.terra.c); };
+  const frase=(b,p)=>{ const r=b.why.slice(0,2).map(id=>id==="terra"?terraC(p):tx(HR_TX[id].c)); if(!r.length) return "";
     const um=isDose(b.w)?L("uma dose do ","a pour of the "):b.w.copo?L("um copo do ","a glass of the "):L("o ","the ");
     return `<p class="pr-say">“${L(`Para acompanhar ${tx(p.h.al||p.n)}, sugiro ${um}${wf(b.w,"nome")}: ${r.join(" e ")}.`,`With ${tx(p.h.al||p.n)}, I’d suggest ${um}${wf(b.w,"nome")}: ${r.join(" and ")}.`)}”</p>`; };
   /* ---- 1. A mesa real (v193c): o empregado toca nos pratos pedidos; garrafa para os salgados ou um copo por prato ---- */
@@ -5219,7 +5227,7 @@ function renderBnav(){
   $("#bnav").setAttribute("aria-label",L("Navegação principal","Main navigation"));
 }
 function openMore(){
-  more.innerHTML=`<div class="more-in"><div class="more-h"><b class="disp">${L("Todas as seções","All sections")}</b><button class="close" data-more-close aria-label="${L("Fechar","Close")}" style="position:static">×</button></div>${[[L("Em serviço","On service"),["vender"].concat(ckHas()?["cocktails"]:[],STK?["stock"]:[])],[L("Aprender","Learn"),["mapa","aromas","como","mulheres"]],[L("A casa","The house"),["mito","sobre","fontes"]]].map(g=>[g[0],g[1].filter(id=>!isLocked(id))]).filter(g=>g[1].length).map(([h,ids])=>`<div class="eyebrow mgrp">${h}</div><div class="tiles">${ids.map(tile).join("")}</div>`).join("")}</div>`;
+  more.innerHTML=`<div class="more-in"><div class="more-h"><b class="disp">${L("Todas as seções","All sections")}</b><button class="close" data-more-close aria-label="${L("Fechar","Close")}" style="position:static">×</button></div>${[[L("Em serviço","On service"),["vender"].concat(ckHas()?["cocktails"]:[],STK?["stock"]:[])],[L("Aprender","Learn"),["mapa","aromas","mulheres"]],[L("A casa","The house"),["mito","sobre","fontes"]]].map(g=>[g[0],g[1].filter(id=>!isLocked(id))]).filter(g=>g[1].length).map(([h,ids])=>`<div class="eyebrow mgrp">${h}</div><div class="tiles">${ids.map(tile).join("")}</div>`).join("")}</div>`;
   if(!more.open) more.showModal();
 }
 more.addEventListener("click",e=>{ if(e.target===more||e.target.closest("[data-more-close]")) more.close(); else if(e.target.closest("[data-tab]")) more.close(); });
