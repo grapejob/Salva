@@ -1060,6 +1060,17 @@ body.scrolled .topbar{box-shadow:0 1px 0 var(--line)}
 .lpres{margin-top:14px}
 .lpres .hit span{overflow-wrap:anywhere}
 .lpres .lp-ask{cursor:default}
+/* v195: resposta primeiro */
+.lp-ans{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:var(--bg);border-left:4px solid var(--sage)}
+.lp-ans>b{font-family:var(--serif,inherit);font-size:17px}
+.lp-vin .hv-mais,.lp-vin .pr-h{margin-top:6px}
+.lp-ans .lp-say{font-style:italic;border-left:2px solid var(--sage);padding-left:10px;color:var(--ink)}
+.lpres .ans.lp-ans h3{margin:0}.lpres .ans.lp-ans{border:0;border-left:4px solid var(--alert-ink)}
+.lp-ans p,.lp-ans span{margin:0;font-size:15.5px;line-height:1.5}
+.lp-ans span+span{color:var(--muted);font-size:14.5px}
+.lp-mais-b{all:unset;cursor:pointer;align-self:flex-start;font-weight:600;color:var(--accent);padding:6px 0;min-height:32px}
+.lp-more{margin-top:12px}.lp-more>summary{cursor:pointer;font-size:14px;color:var(--muted);padding:8px 0;list-style:none}.lp-more>summary::-webkit-details-marker{display:none}
+.lp-more[open]>summary{margin-bottom:6px}.lp-more .hgroup{margin-top:10px}
 .lp-flash{animation:lpFlash 2.6s ease-out;border-radius:6px}
 @keyframes lpFlash{0%,40%{background:var(--chip);box-shadow:0 0 0 6px var(--chip)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
 .chips.fold1.finding .wchip.hid{display:inline-flex}
@@ -2176,7 +2187,7 @@ const TESTE = [
    Tudo o que é específico do Mito: identidade da edição, a casa, fontes, guia de alergénios,
    guiões de venda e propostas de gestos. Para outra casa: copiar este arquivo e trocar o conteúdo.
    Os vinhos e as produtoras desta edição estão em data.json (+ en.json). */
-const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v194", data:"2026-12-04"};
+const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v195", data:"2026-12-04"};
 /* 🔒 Próxima carta (Pri, 9 nov 2026): produtoras que só entram na carta de inverno.
    Ficam escondidas enquanto houver carta atual (data.json → atual). Desbloqueiam sozinhas quando se tira "atual" em dezembro;
    para desbloquear antes, apagar o id daqui. */
@@ -2483,6 +2494,40 @@ const ASKS = [
   {atual:1, g:"duvida", q:P("“Natural é o mesmo que orgânico?”","“Is natural the same as organic?”"), say:P("“Não exatamente. Orgânico é certificado; natural quer dizer o mínimo de intervenção na adega.”","“Not exactly. Organic is certified; natural means as little intervention as possible in the cellar.”"), w:["ciste","rosaduck"], tip:P("Orgânico tem regras e certificação na UE, na vinha e na adega. Natural não tem definição legal em Portugal (França criou o selo “Vin Méthode Nature” em 2020). Na prática: leveduras indígenas, sem colagem nem filtração, pouco ou nenhum sulfito.","Organic has EU rules and certification, in the vineyard and the cellar. Natural has no legal definition in Portugal (France created the “Vin Méthode Nature” label in 2020). In practice: native yeasts, no fining or filtering, little or no sulphite.")},
   {g:"duvida", q:P("“Vinho laranja é feito com laranjas?”","“Is orange wine made from oranges?”"), say:P("“Não, é de uvas brancas. Fica em contato com as películas, como um tinto, e ganha esta cor e textura.”","“No, it’s from white grapes. It stays on the skins, like a red, and gets this colour and texture.”"), w:["curt","pocas-or"], tip:P("A Curtimenta passa 25 dias com as películas. É a porta de entrada mais fácil, porque é a copo.","Curtimenta spends 25 days on its skins. It’s the easiest way in, because it’s by the glass.")},
   /* Na mesa: regras da casa dadas pela Pri e ficha de pratos (DICAS); lei: DECO PROteste e Montepio (água, couvert). */
+];
+
+/* LP_QA (4 dez 2026, pedido da Pri): perguntas que aparecem na sala, com a resposta no tom dela, só com o que já está na app
+   (ficha de pratos, quadro da cozinha, DICAS, CASA, indicações aprovadas). A lupa mostra a resposta primeiro e "Saiba mais".
+   m = expressão sobre a pergunta sem acentos; go = aba, ou prato:"nome" para abrir o prato. */
+const LP_QA = [
+  {m:"couvert|\\bpao\\b|bread", t:P("O que vem no couvert","What comes with the couvert"),
+   a:P("Pão de massa mãe da Garfa, com pickles e manteiga. Para quem é vegano, dá para servir sem a manteiga: é só avisar a cozinha.","Garfa sourdough bread, with pickles and butter. For vegan guests it can come without the butter: just tell the kitchen."), go:{prato:"Couvert"}},
+  {m:"croquete.*(quant|porc|unidad|pessoa|vem|cada)|(quant|porc|unidad).*croquete", t:P("Quantos croquetes vêm","How many croquettes come"),
+   a:P("Vêm 2 por porção. Sugira meia porção por pessoa: numa mesa de 3, uma porção e meia; numa de 5, duas e meia. Assim todo mundo prova.","They come 2 per portion. Suggest half a portion per person: for a table of 3, one and a half portions; for 5, two and a half. That way everyone gets a taste."), go:{prato:"Croquetes de boi"}},
+  {m:"entrecote|ponto da carne|maturad|dry aged|\\bvazia\\b", t:P("Entrecôte: tamanho e ponto","Entrecôte: size and doneness"),
+   a:P("São 450 g de entrecôte com 45 dias de maturação, grelhado no forno a carvão. Dá para 2 pessoas, ou para 1 com muita fome. Pergunte sempre o ponto: quanto mais tempo no fogo, mais a carne endurece e perde o suco que a maturação guardou. Vem com 2 acompanhamentos à escolha: batata frita, salada de legumes grelhados ou polenta.","It’s 450 g of entrecôte aged 45 days, grilled in the charcoal oven. It serves 2, or 1 very hungry guest. Always ask how they like it: the longer it cooks, the firmer it gets and the more juice it loses. It comes with 2 sides of choice: fries, grilled vegetable salad or polenta."),
+   say:P("“Recomendamos médio mal; mais passado, fica mais firme e menos suculento.”","“We recommend medium rare; cooked further, it gets firmer and less juicy.”"), go:{prato:"Entrecôte"}},
+  {m:"acompanhament|guarnic|\\bsides?\\b", t:P("Acompanhamentos","Sides"),
+   a:P("As carnes vêm com 2 acompanhamentos à escolha: batata frita, salada de legumes grelhados ou polenta. Pedidos à parte, entram como extra no sistema.","Meat dishes come with 2 sides of choice: fries, grilled vegetable salad or polenta. Ordered on their own, they go through as an extra in the system."), go:{prato:"Entrecôte"}},
+  {m:"tamboril.*(pessoa|sozinh|um so|para 1|para um|dividir|quant|individual)|(pessoa|sozinh|individual).*tamboril", t:P("Arroz de tamboril para uma pessoa?","Monkfish rice for one?"),
+   a:P("O arroz de tamboril e camarão é para 2 pessoas. Se só uma pessoa quiser, avise antes de anotar, para não haver surpresas na conta.","The monkfish and prawn rice is for 2. If only one guest wants it, say so before you write it down, so there are no surprises on the bill."), go:{prato:"Arroz de tamboril e camarão"}},
+  {m:"paleta|cordeiro|\\blamb\\b", t:P("Como é feita a paleta","How the lamb shoulder is made"),
+   a:P("A paleta de cordeiro de leite fica 12 horas a 85 °C em sous-vide e só depois vai ao forno a carvão, a uns 250 °C. Conte o processo à mesa: ajuda o cliente a entender o prato.","The milk-fed lamb shoulder spends 12 hours at 85 °C sous-vide, then goes into the charcoal oven at about 250 °C. Tell the table how it’s made: it helps the guest understand the dish."), go:{prato:"Paleta de cordeiro de leite assada"}},
+  {m:"peixe do dia|fish of the day", t:P("Peixe do dia","Fish of the day"),
+   a:P("É anunciado no briefing, no início do serviço. Confirme qual é antes de abrir a sala, para dizer sem hesitar.","It’s announced at the briefing, at the start of service. Check what it is before the doors open, so you can say it without hesitating.")},
+  {m:"sobremesa.*(vinho|porto|beber|copo)|(vinho|porto|beber).*(sobremesa|doce)|digestiv|dessert wine", t:P("Vinho para a sobremesa","Wine with dessert"),
+   a:P("Com a rabanada de alfarroba, recomendamos o Espírito de Baga. Com doces de ovos e amêndoa, o Porto Tawny 10 anos é a recomendação do próprio IVDP. Servimos em dose de 60 ml, só para fechar bem.","With the carob rabanada, we recommend Espírito de Baga. With egg and almond sweets, a 10 Year Tawny Port is the IVDP’s own recommendation. We serve a 60 ml measure, just to finish well."),
+   say:P("“Com a sobremesa, um Tawny 10 anos? Figo seco, caramelo e 60 ml, só para fechar bem.”","“A 10 Year Tawny with dessert? Dried fig, caramel, and just 60 ml to finish well.”"), go:"vinhos"},
+  {m:"\\bchef\\b|quem cozinha|pedro braga|mirna", t:P("Quem é o chef","Who the chef is"),
+   a:P("O chef é o Pedro Braga, e o Mito é o primeiro restaurante dele. Estudou no Le Cordon Bleu, em Londres, e trabalhou com o chef Pierre Koffmann. Na carta de inverno, a chef Mirna e o chef Pedro exploram mais de perto a cozinha portuguesa.","The chef is Pedro Braga, and Mito is his first restaurant of his own. He studied at Le Cordon Bleu in London and worked with chef Pierre Koffmann. On the winter menu, chef Mirna and chef Pedro take a closer look at Portuguese cooking."), go:"mito"},
+  {m:"porque mito|por que mito|nome (do restaurante|mito)|why mito|the name", t:P("Por que Mito","Why Mito"), casa:"nome", go:"mito"},
+  {m:"michelin|repsol|estrela|\\bguia\\b", t:P("Michelin e Repsol","Michelin and Repsol"),
+   a:P("O Mito está no Guia Michelin como restaurante recomendado desde 2025, e em 2026 voltou a estar. Também tem 1 Sol do Guia Repsol, em 2025 e em 2026.","Mito has been in the Michelin Guide as a recommended restaurant since 2025, and was listed again in 2026. It also holds 1 Sol from the Repsol Guide, in 2025 and 2026."), go:"mito"},
+  {m:"horario|que horas|fecha|abrem|almoco|terca|opening hours|\\bclosed?\\b", t:P("Horário","Opening hours"),
+   a:P("Jantar das 19h às 23h, e a cozinha fecha às 22h30. Ao sábado há também almoço, das 12h30 às 15h. Fecha às terças.","Dinner from 7 to 11 pm, and the kitchen closes at 10:30 pm. On Saturdays there’s lunch too, from 12:30 to 3 pm. Closed on Tuesdays."), go:"mito"},
+  {m:"reserva|telefone|booking|phone", t:P("Reservas","Bookings"), a:P("Pelo 222 081 059 (de fora: +351 22 208 1059).","On 222 081 059 (from abroad: +351 22 208 1059)."), go:"mito"},
+  {m:"partilh|compartilh|\\bshare\\b|entrada.*principal|como funciona a carta", t:P("Como funciona a carta","How the menu works"),
+   a:P("Aqui não há entradas nem pratos principais à moda antiga. O cliente pede o que tiver vontade, na ordem que quiser, para compartilhar ou não. A aba Pratos mostra a ordem em que costumam chegar à mesa.","There are no old-style starters and mains here. Guests order whatever they like, in any order, to share or not. The Dishes tab shows the order they usually reach the table."), go:"comida"}
 ];
 
 /* fortified: IVDP serving temps and open-bottle life (ivdp.pt, choose and enjoy) */
@@ -4382,7 +4427,7 @@ function smartAnswer(raw){
   const whit=w=>`<button class="hit" data-wine="${w.id}" style="--c:var(${SEC[w.sec].c})"><b>${esc(wf(w,"nome"))} ${w.ano?`<small>${esc(w.ano)}</small>`:""}</b><span>${esc(ppl(w))} · ${esc(reg(w.regiao))} · ${esc(serveTxt(w))}</span></button>`;
   // 1) prato × restrições: avalia TODAS as que a pergunta nomeia, só com o que está no quadro; conta a mais restritiva
   const cols=QUADRO.cols.filter(c=>(fold(c.t.pt)+" "+fold(c.t.en)+" "+(QSYN[c.id]||"")).split(" ").filter(w=>w.length>=3).some(w=>q.includes(" "+w+" ")));
-  const dishes=QUADRO.pratos.filter(p=>{const n=fold(p.n.pt), ne=fold(p.n.en); if(q.includes(" "+n+" ")||q.includes(" "+ne+" ")) return true; const big=n.split(" ").filter(w=>w.length>4); return big.length&&big.every(w=>q.includes(w));});
+  const dishes=QUADRO.pratos.filter(p=>{const n=fold(p.n.pt), ne=fold(p.n.en); if(q.includes(" "+n+" ")||q.includes(" "+ne+" ")) return true; const big=n.split(" ").filter(w=>w.length>4); return big.length&&big.every(w=>q.includes(w)||tk.some(x=>x.length>=5&&x.slice(0,5)===w.slice(0,5)));});
   const unk=QUNK.filter(u=>u.w.split(" ").some(w=>q.includes(" "+w+" ")));
   const intent=/ alerg| intoler| restri| celiac| pode comer | can (they|i|he|she|you) eat | sem | free | without /.test(q);
   const qsrc=`<b>${L("Confirme sempre com a cozinha antes de responder ao cliente.","Always check with the kitchen before answering the guest.")}</b>`;
@@ -5321,6 +5366,8 @@ function wfilter(row,q){ const box=row.querySelector(".chips.fold1"), more=box.q
   const res=row.querySelector(".wres:not(.lpres)"), lp=row.querySelector(".lpres"), st=k?styleFind(q):null;
   /* v191: depois dos vinhos, o que a Salva tem sobre a palavra (Aprender, Pratos, Cocktails…) */
   const lpShow=(skip,max,sv)=>{ if(!lp) return false; const h=k.length>=3?lpFind(q,skip,max,sv):""; lp.hidden=!h; lp.innerHTML=h; return !!h; };
+  /* v195: com resposta direta, ela vem primeiro e a lista de vinhos fica recolhida por baixo */
+  if(res&&st&&lp&&k.length>=3){ const dir=lpDireto(q); if(dir){ res.hidden=true; box.hidden=true; row.querySelector(".wfind-0").hidden=true; lp.hidden=false; lp.innerHTML=dir+`<details class="lp-more"><summary>${L("Vinhos que respondem a isto","Wines that fit")}</summary><div class="wres">${st}</div></details>`; return; } }
   if(res){ res.hidden=!st; res.innerHTML=st||""; box.hidden=!!st; if(st){ row.querySelector(".wfind-0").hidden=true; lpShow([],4,true); return; } }
   box.classList.toggle("finding",!!k);
   const ids=[];
@@ -5337,7 +5384,7 @@ document.addEventListener("input",e=>{ const i=e.target.closest(".wfind input");
 const LP_VENDER=true;
 const LP_TABS=["como","mulheres","harmonias","comida","cocktails","descobrir","conceito","mito","alergenios"];
 const LP_SEL="h2,h3,h4,p,li,dt,dd,summary,blockquote,figcaption";
-const LP_STOP=new Set([...SF_STOP].concat("qual quais quanto quando onde porque porque como e sao era foi isto isso esse essa este esta aquilo diz dizer explicar explica significa sobre saber what which how why when where who does do it this that mean means explain tell about diferenca diferencas entre vs versus fica ficam difference between located regiao regioes region".split(" ")));
+const LP_STOP=new Set([...SF_STOP].concat("qual quais quanto quando onde porque porque como e sao era foi isto isso esse essa este esta aquilo diz dizer explicar explica significa sobre saber what which how why when where who does do it this that mean means explain tell about diferenca diferencas entre vs versus fica ficam difference between located regiao regioes region faz fazer feito fazem servir serve gosto quero bebe bebem".split(" ")));
 /* 4 dez 2026 (Pri: a equipa pergunta onde ficam o Douro, os Vinhos Verdes, as regiões): a lupa mostra a região da carta e leva ao Mapa (mapa.html#id) */
 const LP_REG=[["Vinhos Verdes","minho",/\b(vinhos? verdes?|minho|green wine)\b/],["Trás-os-Montes","tras",/\b(tras os montes|transmontan)/],["Douro","douro",/\bdouro\b/],["Bairrada","bairrada",/\bbairrada\b/],["Dão","dao",/\bdao\b/],["Lisboa","lisboa",/\b(lisboa|lisbon|alenquer)\b/],["Alentejo","alentejo",/\balentej/],["Açores","acores",/\b(acores|azores|pico)\b/]];
 const LP_SYN=[
@@ -5403,8 +5450,8 @@ function lpIndex(){
       if(el.closest(".qfoot,.dsrc,.msrc,.note,.vh,.src")) return;
       const h=tt0||head(el); if(h===null) return;
       const tt=(h||lastH||txt).replace(/\s+/g," ").trim();
-      const dtx=[...el.childNodes].filter(n=>!(n.nodeType===1&&/^\d+$/.test(n.textContent.trim()))).map(n=>n.textContent).join(" ").replace(/\s+/g," ").trim()||txt;
-      items.push({tab,st,txt,dtx,occ,title:tt,all:lpO(tt+" "+txt),ot:lpO(tt),ox:lpO(txt),p:/^(P|DD|BLOCKQUOTE)$/.test(el.tagName)}); }); };
+      const dtx=[...el.childNodes].filter(n=>!(n.nodeType===1&&/^\d+$/.test(n.textContent.trim()))).map((n,i)=>i===0&&n.nodeType===1&&/^(B|STRONG)$/.test(n.tagName)&&!/[:.?!]$/.test(n.textContent.trim())&&el.childNodes.length>1?n.textContent.trim()+":":n.textContent).join(" ").replace(/\s+/g," ").trim()||txt;
+      items.push({tab,st,txt,dtx,occ,title:tt,dt:el.tagName==="DT",all:lpO(tt+" "+txt),ot:lpO(tt),ox:lpO(txt),p:/^(P|DD|BLOCKQUOTE)$/.test(el.tagName)}); }); };
   const U=[];
   LP_TABS.filter(t=>!isLocked(t)).forEach(t=>{
     if(t==="como"){ STEPS.forEach(s=>U.push(()=>{ vStep=s.id; scan(t,{vStep:s.id},pComo(),".step-detail"); }));
@@ -5430,7 +5477,37 @@ function lpIndex(){
 const lpSnip=(txt,alts)=>{ const ss=txt.replace(/([.;!?])\s+/g,"$1\n").split("\n").map(x=>x.trim()).filter(Boolean); const s=ss.find(x=>{const o=lpO(x); return alts.some(g=>g.some(a=>lpHit(o,a)));})||ss[0]||""; return s.length>170?s.slice(0,167).replace(/\s+\S*$/,"")+"…":s; };
 const lpTab=id=>{ const t=TABS.find(x=>x.id===id); return t?t.n[LANG==="en"?1:0]:id; };
 /* resultados: blocos de texto das secções e frases das fichas dos vinhos que não apareceram nos chips */
+/* v195: duas perguntas de serviço com resposta direta, só com dados da app:
+   prato × alergénio (quadro da cozinha, Pode/Não pode) e vinho para um prato (o mesmo bloco da aba Pratos) */
+const LP_GEN=new Set("arroz preto leite assada brasa curada camarao legumes grelhados salada frita batata cordeiro".split(" "));
+function lpPrato(rq){ if(typeof PRATOS==="undefined") return null; const all=PRATOS.momentos.flatMap(m=>m.pratos); let bestP=null,bn=0;
+  all.forEach(p=>{ const ws=[fold(p.n.pt),fold(p.n.en||"")].join(" ").replace(/[^a-z0-9]+/g," ").split(" ").filter(w=>w.length>=5&&!LP_GEN.has(w)); const n=[...new Set(ws)].filter(w=>rq.includes(" "+w+" ")).length; if(n>bn){bn=n;bestP=p;} });
+  return bestP; }
+function lpDireto(raw){
+  const rq=" "+fold(raw).replace(/[^a-z0-9]+/g," ").trim()+" ";
+  const sm=typeof smartAnswer==="function"?smartAnswer(raw):"";
+  if(sm&&sm.includes('class="ans warn')){ let h=sm.replace(/class="ans warn/g,'class="ans warn lp-ans').replace(/<div class="ans-k">[^<]*<\/div>/g,"");
+    if((h.match(/<li>/g)||[]).length<=1) h=h.replace(/<ul class="qcond">[\s\S]*?<\/ul>/g,""); return h; }
+  /* uma restrição sem prato: o que pode e o que não pode, pelo quadro */
+  const cols1=QUADRO.cols.filter(c=>(fold(c.t.pt)+" "+fold(c.t.en)+" "+(QSYN[c.id]||"")).split(" ").filter(w=>w.length>=4).some(w=>rq.includes(" "+w+" ")||rq.includes(" "+w.replace(/o$/,"a")+" ")||rq.includes(" "+w+"s ")));
+  if(cols1.length===1&&/ (pode|podem|comer|opc|opco|prato|pratos|sem|o que|menu|carta|free|options?|eat|tem algo|ha algo) /.test(rq)&&!lpPrato(rq)){ const c=cols1[0], ci=QUADRO.cols.indexOf(c), G={ok:[],no:[]};
+    QUADRO.pratos.forEach(p=>{ const v=p.v[ci], k=Q2(v[0]); G[k==="ok"?"ok":"no"].push(esc(tx(p.n))+(v[0]==="av"&&v[1]?` <small>(${esc(qNote(v))})</small>`:"")); });
+    return `<div class="ans warn lp-ans"><h3>${c.e} ${esc(tx(c.t))}</h3><p><b>${L("Pode","Suitable")} (${G.ok.length}):</b> ${G.ok.join(", ")||"–"}</p><p><b>${L("Não pode","Not suitable")} (${G.no.length}):</b> ${G.no.join(", ")||"–"}</p><button class="hit warn" data-tab="alergenios" data-qcols="${c.id}"><b>${L("Abrir o quadro nesta restrição","Open the chart on this restriction")}</b><span>${esc(tx(QUADRO.fonte))}</span></button><p class="ans-src"><b>${L("Confirme sempre com a cozinha antes de responder ao cliente.","Always check with the kitchen before answering the guest.")}</b></p></div>`; }
+  if(/ (vinho|vinhos|wine|wines|harmoniz\w*|beber|bebe|acompanh\w*|pair\w*) /.test(rq)){ const p=lpPrato(rq); const K=p&&typeof pHarm==="function"?pHarm("kit"):null;
+    if(p&&K&&(p.h||p.casa)) return `<div class="lp-ans lp-vin"><b>${L("Vinho para","Wine for")} ${esc(tx(p.n))}</b>${p.h?K.pratoIn(p):K.casaSo(p)}<button class="lp-mais-b" data-lpprato="${esc(tx(p.n))}">${L("Ver o prato","See the dish")} ›</button></div>`; }
+  /* vinhos a copo hoje */
+  if(/ a copo | copo | by the glass /.test(rq)&&!/ (natural|tinto|branco|rose|espumante|leve|encorpad|red|white) /.test(rq)){ const cs=W.filter(w=>w.copo&&!isDose(w));
+    return `<div class="lp-ans"><b>${L("A copo hoje","By the glass today")} · ${cs.length}</b><p>${cs.map(w=>esc(wf(w,"nome"))).join(", ")}.</p><button class="lp-mais-b" data-tab="vinhos">${L("Ver os vinhos","See the wines")} ›</button></div>`; }
+  /* perguntas da sala (LP_QA, edição): resposta no tom da casa */
+  if(typeof LP_QA!=="undefined"){ const qa=LP_QA.find(x=>new RegExp(x.m).test(rq)); if(qa){ const a=qa.casa?tx(CASA[qa.casa]):tx(qa.a);
+    const go=qa.go&&qa.go.prato?`<button class="lp-mais-b" data-lpprato="${esc(qa.go.prato)}">${L("Ver o prato","See the dish")} ›</button>`:qa.go?`<button class="lp-mais-b" data-tab="${qa.go}">${L("Saiba mais","Learn more")} ›</button>`:"";
+    return `<div class="lp-ans"><b>${esc(tx(qa.t))}</b><p>${esc(a)}</p>${qa.say?`<p class="lp-say">${esc(tx(qa.say))}</p>`:""}${go}</div>`; } }
+  return "";
+}
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-lpprato]"); if(!b) return; const n=b.dataset.lpprato; prV="carta"; go("comida");
+  let k=0; const t=()=>{ const d=[...document.querySelectorAll(".prp details.pr-it")].find(d=>d.querySelector("summary b")&&d.querySelector("summary b").textContent.startsWith(n)); if(!d){ if(k++<20) setTimeout(t,60); return; } d.open=true; const tb=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tbh"))||64; scrollTo({top:d.getBoundingClientRect().top+scrollY-tb-12}); }; t(); });
 function lpFind(raw,skipIds,max,semVinhos){
+  const dir=lpDireto(raw); if(dir){ lpLast=[]; return dir; }
   const Q=lpQuery(raw); if(!Q.length) return "";
   const nQ=Q.length, score=o=>Q.filter(g=>g.some(a=>lpHit(o,a))).length;
   const best=new Map();
@@ -5457,7 +5534,25 @@ function lpFind(raw,skipIds,max,semVinhos){
     out.push([lpTab(t),its.map(it=>{ lpI.push(it); return `<button class="hit" data-lgo="${lpI.length-1}"><b>${esc(it.title.length>90?it.title.slice(0,87)+"…":it.title)}</b>${it.txt!==it.title?`<span>${esc(lpSnip(it.dtx,Q))}</span>`:""}</button>`; })]); });
   lpLast=lpI;
   if(!out.length) return "";
-  return `<p class="wres-h"><b>${L("Na Salva","In Salva")}</b> · “${esc(raw.trim())}”</p>`+out.map(([h,items])=>`<div class="hgroup"><div class="eyebrow">${esc(h)}</div><div class="hits">${items.join("")}</div></div>`).join("");
+  /* v195 (4 dez, Pri: "uma resposta com meu tom, e quem quiser sabe mais"): primeiro UMA resposta, com o texto inteiro
+     que já está na app (palavras da Pri); o resto fica recolhido em "Mais resultados". Regras fixas, sem IA. */
+  const full=t=>{ t=String(t||"").replace(/\s+/g," ").trim(); if(t.length<=420) return t; const c=t.slice(0,420); const k=Math.max(c.lastIndexOf(". "),c.lastIndexOf("; ")); return (k>160?c.slice(0,k+1):c.replace(/\s+\S*$/,"")+"…"); };
+  let ans="", skip=-1;
+  const a0=out.findIndex(([h])=>h===L("O cliente diz…","The guest says…")), r0=out.findIndex(([h])=>h===L("Regiões da carta","Regions on the list"));
+  const topIt=lpI.length?[...best.values()].sort((a,b)=>b.s-a.s)[0]:null, topI=topIt?lpI.indexOf(topIt.it):-1;
+  /* texto da resposta: o bloco encontrado e, se for curto, os vizinhos do mesmo cartão (definição + frase ao cliente) */
+  const ctx=it=>{ const k=IX.items.indexOf(it); if(k<0) return it.dtx; const same=j=>{const o=IX.items[j]; return o&&o.tab===it.tab&&o.title===it.title&&JSON.stringify(o.st)===JSON.stringify(it.st)&&o.txt!==it.title;};
+    let a=k,b=k,len=it.dtx.length; while(len<200){ const can=[]; if(same(a-1)) can.push(a-1); if(same(b+1)) can.push(b+1); if(!can.length) break; const j=can[0]; if(j<a) a=j; else b=j; len+=IX.items[j].dtx.length; }
+    const seen=new Set(); return IX.items.slice(a,b+1).filter(o=>!seen.has(o.dtx)&&seen.add(o.dtx)).map(o=>o.dt?o.dtx.replace(/[:.]?$/,":"):o.dtx).join(" "); };
+  if(r0>=0){ ans=out[r0][1][0]; skip=r0; }
+  else if(topIt&&topI>=0&&score(topIt.it.ot)===nQ){ ans=`<div class="lp-ans"><b>${esc(topIt.it.title.replace(/\s+(Novo|New)$/,""))}</b><p>${esc(full(ctx(topIt.it)))}</p><button class="lp-mais-b" data-lgo="${topI}">${L("Saiba mais","Learn more")} ›</button></div>`; }
+  else if(a0>=0){ ans=out[a0][1][0].replace('class="hit lp-ask"','class="lp-ans lp-ask"'); out[a0][1].shift(); if(!out[a0][1].length) skip=a0; }
+  else if(topIt&&topI>=0){ ans=`<div class="lp-ans"><b>${esc(topIt.it.title.replace(/\s+(Novo|New)$/,""))}</b><p>${esc(full(ctx(topIt.it)))}</p><button class="lp-mais-b" data-lgo="${topI}">${L("Saiba mais","Learn more")} ›</button></div>`; }
+  const rest=out.filter((g,i)=>i!==skip).map(([h,items])=>[h,items.filter(x=>!(topI>=0&&ans.includes(`data-lgo="${topI}"`)&&x.includes(`data-lgo="${topI}"`)))]).filter(([,items])=>items.length);
+  const n=rest.reduce((a,[,i])=>a+i.length,0);
+  const groupsH=rest.map(([h,items])=>`<div class="hgroup"><div class="eyebrow">${esc(h)}</div><div class="hits">${items.join("")}</div></div>`).join("");
+  if(!ans) return `<p class="wres-h"><b>${L("Na Salva","In Salva")}</b> · “${esc(raw.trim())}”</p>`+groupsH;
+  return ans+(n?`<details class="lp-more"><summary>${L("Mais resultados","More results")} · ${n}</summary>${groupsH}</details>`:"");
 }
 /* levar ao sítio: repõe o estado em que o texto foi encontrado, abre a secção, abre o que estiver fechado e realça o bloco */
 function lpGo(it){
