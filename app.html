@@ -1688,12 +1688,12 @@ const L = (pt,en)=> LANG==="en"?en:pt;
 const UI = {
   pt:{eyebrow:"Edição Mito em construção · Porto 2026", title:"Salva<em>.</em>",
     lede:"A preparação da sala antes do serviço: o que vendemos, quem o faz e como se conta à mesa. Feito por Priscila Lopes.",
-    foot1:(CARTA_ATUAL?"Carta em vigor desde abril de 2026.":"Carta de inverno 2027.")+" As descrições sensoriais são orientativas.",
-    foot2:"Informações e imagens coletadas na internet.", foot3:"Feito por Priscila Lopes.", nav:"Seções", dlg:"Ficha do vinho", soon:"em breve"},
+    foot1:(CARTA_ATUAL?"Carta em vigor desde abril de 2026.":"Carta de inverno 2027."),
+    foot2:"", foot3:"Feito por Priscila Lopes.", nav:"Seções", dlg:"Ficha do vinho", soon:"em breve"},
   en:{eyebrow:"Mito edition under construction · Porto 2026", title:"Salva<em>.</em>",
     lede:"The floor team’s preparation before service: what we sell, who makes it and how to tell it at the table. Made by Priscila Lopes.",
-    foot1:(CARTA_ATUAL?"List in effect since April 2026.":"Winter 2027 list.")+" Tasting descriptions are a guide.",
-    foot2:"Information and images gathered online.", foot3:"Made by Priscila Lopes.", nav:"Sections", dlg:"Wine sheet", soon:"soon"}
+    foot1:(CARTA_ATUAL?"List in effect since April 2026.":"Winter 2027 list."),
+    foot2:"", foot3:"Made by Priscila Lopes.", nav:"Sections", dlg:"Wine sheet", soon:"soon"}
 };
 const SEC = {
   esp:{n:["Espumantes","Sparkling"],c:"--esp",s:["Espumante","Sparkling"]}, bra:{n:["Brancos","Whites"],c:"--bra",s:["Branco","White"]},
@@ -2313,7 +2313,7 @@ const SALA = [
    Tudo o que é específico do Mito: identidade da edição, a casa, fontes, guia de alergénios,
    guiões de venda e propostas de gestos. Para outra casa: copiar este arquivo e trocar o conteúdo.
    Os vinhos e as produtoras desta edição estão em data.json (+ en.json). */
-const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v205", data:"2026-12-04"};
+const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v206", data:"2026-12-04"};
 /* 🔒 Próxima carta (Pri, 9 nov 2026): produtoras que só entram na carta de inverno.
    Ficam escondidas enquanto houver carta atual (data.json → atual). Desbloqueiam sozinhas quando se tira "atual" em dezembro;
    para desbloquear antes, apagar o id daqui. */
@@ -5386,7 +5386,7 @@ function renderChrome(){
   const u=UI[LANG];
   document.documentElement.lang = LANG==="en"?"en":"pt-PT";
   $("#tb-ed").textContent=tx(EDICAO.ed); $("#tb-tag").textContent=L("em teste","testing"); document.querySelector(".topbar .brand").setAttribute("aria-label",L("Salva, início (em teste)","Salva, home (testing)")); document.body.classList.toggle("is-home",cur==="inicio");
-  $("#foot1").textContent=u.foot1; $("#foot2").textContent=u.foot2; $("#foot3").textContent=u.foot3; $("#footSobre").textContent=L("Sobre o Salva","About Salva");
+  $("#foot1").textContent=u.foot1; $("#foot2").textContent=u.foot2; $("#foot2").hidden=!u.foot2; $("#foot3").textContent=u.foot3; $("#footSobre").textContent=L("Sobre o Salva","About Salva");
   { const vn=String(EDICAO.versao||"").replace(/^v/i,""), dt=String(EDICAO.data||"").split("-").reverse().join(".");
     $("#fver").textContent=`Salva · ${tx(EDICAO.ed)}`; } $("#tabsnav").setAttribute("aria-label",u.nav);
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===LANG)));
