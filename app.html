@@ -1616,7 +1616,10 @@ html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .hr-g-b>i>i{background-image:radial-gradient(circle at 30% 62%,rgba(255,255,255,.75) 0 .9px,transparent 1.2px),radial-gradient(circle at 66% 30%,rgba(255,255,255,.75) 0 .8px,transparent 1.1px)}
 @keyframes hrEnche{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .hr-leg{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin:2px 0 14px;font-size:13.5px;line-height:1.3;color:var(--muted)}
-.hr-leg>span{display:inline-flex;align-items:center;gap:5px}
+.hr-leg>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+/* v199 (4 dez, Pri): frase numa linha, os 3 copos alinhados lado a lado por baixo */
+.hr-leg{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:22px;row-gap:8px}
+.hr-leg .hr-leg-t{grid-column:1/-1;font-weight:400}
 .hr-leg .hr-g{--c:var(--line2)}
 .hr-in{animation:hrSobe .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
 @keyframes hrSobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -2310,7 +2313,7 @@ const SALA = [
    Tudo o que é específico do Mito: identidade da edição, a casa, fontes, guia de alergénios,
    guiões de venda e propostas de gestos. Para outra casa: copiar este arquivo e trocar o conteúdo.
    Os vinhos e as produtoras desta edição estão em data.json (+ en.json). */
-const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v198", data:"2026-12-04"};
+const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v199", data:"2026-12-04"};
 /* 🔒 Próxima carta (Pri, 9 nov 2026): produtoras que só entram na carta de inverno.
    Ficam escondidas enquanto houver carta atual (data.json → atual). Desbloqueiam sozinhas quando se tira "atual" em dezembro;
    para desbloquear antes, apagar o id daqui. */
@@ -5160,7 +5163,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closes
 
 /* Copo pequeno cheio até ao corpo do vinho (leve, médio, encorpado); espumante com bolhinhas */
 const hrG=(c,b)=>`<i class="hr-g${b?" hr-g-b":""}" aria-hidden="true" style="--n:${[0,38,64,90][c]||64}%"><i><i></i></i></i>`;
-const HR_LEG=()=>`<p class="hr-leg">${L("O copo mostra o corpo do vinho:","The glass shows the wine’s body:")} <span>${hrG(1)}${L("leve","light")}</span><span>${hrG(2)}${L("médio","medium")}</span><span>${hrG(3)}${L("encorpado","full")}</span></p>`;
+const HR_LEG=()=>`<p class="hr-leg"><b class="hr-leg-t">${L("O copo mostra o corpo do vinho","The glass shows the wine’s body")}</b><span>${hrG(1)}${L("leve","light")}</span><span>${hrG(2)}${L("médio","medium")}</span><span>${hrG(3)}${L("encorpado","full")}</span></p>`;
 function pHarm(apr){
   const PR=hrPratos(), com=PR.filter(p=>p.h);
   const fmt=w=>(w.sec==="por"||w.sec==="gen")?L("dose de 60 ml","60 ml pour"):[w.copo&&L("a copo","by the glass"),w.garrafa&&L("garrafa","bottle")].filter(Boolean).join(" · ");
