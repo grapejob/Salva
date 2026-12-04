@@ -567,6 +567,8 @@ section{position:relative}
 .r-g ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .r-g li{font-size:14.5px;border-radius:10px;padding:6px 10px;background:var(--bg);border:1px solid var(--line);display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:6px}
 .r-g li small{font-size:12px;color:var(--muted)}
+.r-g li .r-ins{font:inherit;color:inherit;font-weight:600}
+.r-g li .r-sep{color:var(--muted);font-weight:400}
 .r-g.no li{opacity:.8}
 .r-taxi{font-style:italic;margin:14px 0 0;opacity:.9}
 .r-say{margin-top:auto;padding-top:16px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
@@ -1411,6 +1413,8 @@ $$(".tilt").forEach(el=>tilt(el,7));
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function uniq(a){return [...new Set(a)];}
 function Q2(k){return k==="av"?"ok":k==="q"?"no":k;}
+/* adaptação dita como instrução de serviço (4 dez): "Couvert · pedir sem manteiga" */
+function instr(v,c){ const n=v[1]||""; if(v[0]!=="av") return n; if(/^dá para tirar/.test(n)) return "pedir sem "+c.t.toLowerCase(); if(/^sem |ao lado$/.test(n)) return "pedir "+n; return n; }
 function calc(ids){
   const idx=ids.map(id=>QUADRO.cols.findIndex(c=>c.id===id)).filter(i=>i>=0);
   const oI=QUADRO.cols.findIndex(c=>c.id==="oleag");
@@ -1439,7 +1443,7 @@ function calc(ids){
     const ids=[...sel];
     if(!ids.length){ resp.innerHTML=`<h3>A resposta aparece&nbsp;aqui</h3><p class="empty">Toque numa ou mais restrições do cliente.</p>`; return; }
     const G=calc(ids), many=ids.length>1;
-    const tag=av=>{ const m=new Map(); av.forEach(([c,v])=>{ const n=v[1]||"avisar a cozinha"; if(!m.has(n)) m.set(n,[]); m.get(n).push(c.e); }); return [...m].map(([n,es])=>`<small>${many?es.join(""):""} ${esc(n)}</small>`).join(""); };
+    const tag=av=>{ const m=new Map(); av.forEach(([c,v])=>{ const n=instr(v,c)||"avisar a cozinha"; if(!m.has(n)) m.set(n,[]); m.get(n).push(c.e); }); return [...m].map(([n,es])=>`<span class="r-ins"><span class="r-sep" aria-hidden="true">·</span> ${many?es.join("")+" ":""}${esc(n)}</span>`).join(""); };
     const taxi=many&&G.ok.length<=5;
     resp.innerHTML=`<h3>${ids.map(id=>QUADRO.cols.find(c=>c.id===id).e).join(" ")} ${ids.length===1?esc(QUADRO.cols.find(c=>c.id===ids[0]).t):ids.length+" restrições"}</h3>
       <div class="r-sum"><div class="k-ok"><b>${G.ok.length}</b><span>✓ pode</span></div><div class="k-no"><b>${G.no.length}</b><span>✕ não pode</span></div></div>
