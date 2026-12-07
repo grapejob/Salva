@@ -2316,7 +2316,7 @@ const SALA = [
    Tudo o que é específico do Mito: identidade da edição, a casa, fontes, guia de alergénios,
    guiões de venda e propostas de gestos. Para outra casa: copiar este arquivo e trocar o conteúdo.
    Os vinhos e as produtoras desta edição estão em data.json (+ en.json). */
-const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v212", data:"2026-12-07"};
+const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v213", data:"2026-12-07"};
 /* 🔒 Próxima carta (Pri, 9 nov 2026): produtoras que só entram na carta de inverno.
    Ficam escondidas enquanto houver carta atual (data.json → atual). Desbloqueiam sozinhas quando se tira "atual" em dezembro;
    para desbloquear antes, apagar o id daqui. */
@@ -2845,6 +2845,77 @@ const HARM_BAR = [
    porque:P("É fresco e leve, com 12% de álcool: abre a refeição como um branco leve. Há versão sem álcool.","It is fresh and light, at 12% alcohol: it opens the meal like a light white. There is an alcohol-free version.")}
 ];
 
+/* ---------- v213 (7 dez 2026, pedido da Pri): "Com sotaque português" por estilo e região ----------
+   O cliente pede um estilo de fora ("encorpado como um argentino", "tipo Borgonha", "rosé da Provence"): que vinho da carta serve.
+   w: ids de data.json (escolhidos pela ficha, regras fixas). de: casta internacional sob a qual também aparece (em vez de chip próprio).
+   Comparações só com fonte; o resto vem das fichas dos vinhos (2+ fontes). */
+const SF_MC1={t:"MasterClass · Guide to red and white wine grapes",u:"https://www.masterclass.com/articles/what-are-the-different-types-of-wine-grapes-a-guide-to-the-various-types-of-red-and-white-wine-grapes-in-the-world"},
+  SF_VP={t:"VinePair · Types of wines and grapes",u:"https://vinepair.com/wine-101/types-of-wines-grapes/"},
+  SF_MC3={t:"MasterClass · A complete guide to 13 types of wine",u:"https://www.masterclass.com/articles/a-complete-guide-to-13-types-of-wine"};
+const ESTILOS_FORA = [
+  {id:"rioja", n:P("Rioja","Rioja"), cor:"t", w:["leve"],
+   porque:P("Rioja é Tempranillo: tinto de corpo médio, taninos moderados, muitas vezes com madeira. O Tempranillo é a nossa Tinta Roriz, aqui num tinto mais leve e fresco.","Rioja is Tempranillo: a medium-bodied red, moderate tannins, often oaked. Tempranillo is our Tinta Roriz, here in a lighter, fresher red."),
+   frase:P("“O Tempranillo do Rioja é a nossa Tinta Roriz. Este vinho tem a mesma casta, num estilo mais leve.”","“Rioja’s Tempranillo is our Tinta Roriz. This wine has the same grape, in a lighter style.”"),
+   f:[{t:"Wines of Portugal · livro oficial (2023)",u:"https://www.vinexposium.com/wp-content/uploads/2023/11/WINES-OF-PORTUGAL-BOOK.pdf"},SF_MC1,SF_VP,SF_MC3]},
+  {id:"barolo", n:P("Barolo (Nebbiolo)","Barolo (Nebbiolo)"), cor:"t", w:["mainova"],
+   porque:P("Barolo é Nebbiolo: tinto encorpado, acidez e taninos altos, para guardar. A casta portuguesa comparada ao Nebbiolo é a Baga, que está neste tinto encorpado.","Barolo is Nebbiolo: a full-bodied red, high acidity and tannin, built to age. The Portuguese grape compared to Nebbiolo is Baga, found in this full-bodied red."),
+   f:[SF_VP,{t:"Vino Interiano · Portuguese wines: a world of difference (2020)",u:"https://vinointeriano.wordpress.com/2020/12/13/portuguese-wines-a-world-of-difference/"},{t:"ATOD Magazine / Please the Palate · Wines A to Z",u:"https://pleasethepalate.com/wines-a-to-z-your-guide-to-portuguese-grapes/"}]},
+  {id:"chianti", g:"sangiovese", n:P("Chianti (Sangiovese)","Chianti (Sangiovese)"), cor:"t", w:["preconceito","gamine-cp"],
+   porque:P("Chianti é Sangiovese: tinto de corpo médio a cheio, acidez alta e taninos firmes. Na carta, tintos de corpo médio com acidez viva.","Chianti is Sangiovese: a medium- to full-bodied red, high acidity and firm tannins. On the list, medium-bodied reds with lively acidity."),
+   f:[{t:"ATOD Magazine / Please the Palate · Wines A to Z",u:"https://pleasethepalate.com/wines-a-to-z-your-guide-to-portuguese-grapes/"},{t:"Like a Chieff · Wines of Portugal: a guide",u:"https://likeachieff.com/wines-of-portugal-a-wine-guide-for-dummies/"},SF_MC1,SF_VP,SF_MC3]},
+  {id:"argentino", n:P("Argentina (Malbec)","Argentina (Malbec)"), cor:"t", w:["poeira-t","mainova"],
+   porque:P("O Malbec de Mendoza é suculento, de fruta negra, com baunilha e cacau. Na carta, tintos encorpados de fruta negra. A casta portuguesa comparada ao Malbec é a Touriga Franca, que está no Pó de Poeira.","Mendoza Malbec is juicy and black-fruited, with vanilla and cocoa. On the list, full-bodied, black-fruited reds. The Portuguese grape compared to Malbec is Touriga Franca, found in Pó de Poeira."),
+   frase:P("“Para quem gosta de Malbec, sugiro o Pó de Poeira: encorpado, com amora, chocolate negro e especiaria.”","“For a Malbec lover, I’d suggest Pó de Poeira: full-bodied, with blackberry, dark chocolate and spice.”"),
+   f:[{t:"Like a Chieff · Wines of Portugal: a guide",u:"https://likeachieff.com/wines-of-portugal-a-wine-guide-for-dummies/"},{t:"Ourglass · What to drink instead of Malbec",u:"https://ourglass.wine/blog/what-to-drink-instead-of-malbec"},SF_MC1,SF_VP]},
+  {id:"bordeus", n:P("Bordéus","Bordeaux"), cor:"t", w:["furnas"],
+   porque:P("Bordéus junta Cabernet Sauvignon, Merlot e Cabernet Franc no mesmo vinho. Este tem Cabernet Franc, uma das três.","Bordeaux blends Cabernet Sauvignon, Merlot and Cabernet Franc in the same wine. This one has Cabernet Franc, one of the three."),
+   frase:P("“O Furnas tem Cabernet Franc, uma das castas de Bordéus, com ervas secas e grafite.”","“Furnas has Cabernet Franc, one of the Bordeaux grapes, with dried herbs and graphite.”"),
+   f:[SF_MC1,SF_VP,SF_MC3]},
+  {id:"napa", n:P("Napa (Cabernet)","Napa (Cabernet)"), cor:"t", w:["tricot"],
+   porque:P("O Cabernet Sauvignon de Napa é encorpado e tânico, feito para guardar. Na carta, o tinto encorpado com mais tempo em madeira (18 meses).","Napa Cabernet Sauvignon is full-bodied and tannic, built to age. On the list, the full-bodied red with the longest oak ageing (18 months)."),
+   f:[SF_MC1,SF_VP]},
+  {id:"rhone", n:P("Rhône · Austrália (Syrah)","Rhône · Australia (Syrah)"), cor:"t", w:["cland-t"],
+   porque:P("Syrah é a casta do Rhône, na França; na Austrália chama-se Shiraz. Tinto especiado, de fruta escura; o australiano é mais maduro, o francês mais fresco. Este é Syrah com Merlot, do Dão.","Syrah is the Rhône grape, in France; in Australia it’s called Shiraz. A spicy red with dark fruit; Australian is riper, French fresher. This one is Syrah with Merlot, from Dão."),
+   f:[SF_MC1,SF_VP,SF_MC3]},
+  {id:"beaujolais", n:P("Beaujolais","Beaujolais"), cor:"t", w:["leve","ciste"],
+   porque:P("Beaujolais é Gamay: tinto leve, frutado e com pouco tanino, fácil de beber. Na carta, os tintos leves e frutados.","Beaujolais is Gamay: a light, fruity, low-tannin red, easy to drink. On the list, the light, fruity reds."),
+   frase:P("“Para um tinto leve e frutado, como um Beaujolais, sugiro o La Rosa Leve: cereja e morango, suculento.”","“For a light, fruity red, like a Beaujolais, I’d suggest La Rosa Leve: cherry and strawberry, juicy.”"),
+   f:[SF_VP,SF_MC3]},
+  {id:"borgonha-t", n:P("Borgonha tinto","Red Burgundy"), cor:"t", w:["revela","pinao"],
+   porque:P("Na Borgonha, o tinto é Pinot Noir. O Dão é muitas vezes comparado à Borgonha: tintos mais leves, com boa acidez e pouco tanino. Aqui, um Alfrocheiro do Dão e um Pinot Noir do Douro.","Burgundy’s red is Pinot Noir. Dão is often compared to Burgundy: lighter reds, with good acidity and little tannin. Here, a Dão Alfrocheiro and a Douro Pinot Noir."),
+   frase:P("“O Dão é muitas vezes chamado de Borgonha de Portugal. Este Alfrocheiro é leve e fresco, com morango e flores.”","“Dão is often called Portugal’s Burgundy. This Alfrocheiro is light and fresh, with strawberry and flowers.”"),
+   f:[{t:"Irish Times · Slow Dão with wines from Portugal’s answer to Burgundy (John Wilson, 2017)",u:"https://www.irishtimes.com/life-and-style/food-and-drink/slow-d-o-with-wines-from-portugal-s-answer-to-burgundy-1.3011739"},{t:"K&L Wines · Portuguese wines from Dão (Kirk Walker, 2025)",u:"https://onthetrail.klwines.com/on-the-trail-blog/portuguese-wines-from-dao"},{t:"Wine with Seth · Douro Valley vs Dão",u:"https://www.winewithseth.com/winewiki/compare/douro-valley-vs-dao/"}]},
+  {id:"borgonha-b", n:P("Borgonha branco","White Burgundy"), cor:"b", w:["gamine-enc"],
+   porque:P("O Encruzado do Dão é muitas vezes comparado à Borgonha branca: textura, elegância e acidez para envelhecer.","Dão’s Encruzado is often compared to white Burgundy: texture, elegance and acidity to age."),
+   frase:P("“O Encruzado do Dão é muitas vezes comparado à Borgonha branca. Tem textura, elegância e uma acidez que equilibra o vinho.”","“Dão’s Encruzado is often compared to white Burgundy. It has texture, elegance and an acidity that keeps the wine balanced.”"),
+   f:[{t:"The Buyer · Encruzado: Portugal’s best kept secret",u:"https://the-buyer.net/wine/encruzado-portugals-best-kept-secret"},{t:"The Wine Detective · Encruzado: the Burgundy beater",u:"https://thewinedetective.co.uk/encruzado-the-burgundy-beater-twelve-top-drops/"},{t:"Wine with Seth · Douro Valley vs Dão",u:"https://www.winewithseth.com/winewiki/compare/douro-valley-vs-dao/"}]},
+  {id:"chablis", n:P("Chablis","Chablis"), cor:"b", w:["insula","santiago"],
+   porque:P("Chablis é Chardonnay de clima fresco, sem madeira: acidez alta, limão, maçã verde e um lado mineral. Na carta, brancos feitos em inox, com acidez viva e perfil mineral: um Arinto dos Açores e um Alvarinho.","Chablis is cool-climate, unoaked Chardonnay: high acidity, lemon, green apple and a mineral edge. On the list, whites made in steel, with lively acidity and a mineral profile: an Azores Arinto and an Alvarinho."),
+   f:[{t:"WSET · Behind the grape: Chardonnay in the US",u:"https://www.wset.co.uk/knowledge-centre/blog/2022/may/24/behind-the-grape-chardonnay-in-the-us"},{t:"Wine Folly · Chardonnay",u:"https://winefolly.com/grapes/chardonnay"},{t:"Arrowsmith Wine · Chardonnay guide",u:"https://arrowsmithwine.com/blog/chardonnay-wine-guide/"}]},
+  {id:"california-b", n:P("Chardonnay da Califórnia","California Chardonnay"), cor:"b", w:["poeira-b","guru"],
+   porque:P("O Chardonnay da Califórnia (Napa) é de clima quente: corpo cheio, fruta madura e madeira. Na carta, os brancos encorpados fermentados em barrica.","California (Napa) Chardonnay comes from a warm climate: full body, ripe fruit and oak. On the list, the full-bodied whites fermented in barrel."),
+   f:[{t:"WSET · Behind the grape: Chardonnay in the US",u:"https://www.wset.co.uk/knowledge-centre/blog/2022/may/24/behind-the-grape-chardonnay-in-the-us"},{t:"Wine Folly · Chardonnay",u:"https://winefolly.com/grapes/chardonnay"},{t:"Arrowsmith Wine · Chardonnay guide",u:"https://arrowsmithwine.com/blog/chardonnay-wine-guide/"}]},
+  {id:"provence", n:P("Rosé da Provence","Provence rosé"), cor:"r", w:["qpa-rose"],
+   porque:P("A Decanter descreve-o como “provençal na cor, mas muito Douro no estilo”: Touriga Nacional, pálido, leve e muito fresco.","Decanter calls it “Provençal in colour but very Douro in style”: Touriga Nacional, pale, light and very fresh."),
+   frase:P("“O QPA Rosé tem a cor pálida de um rosé da Provence, mas o caráter do Douro: leve, muito fresco, com fruta vermelha e cítricos.”","“QPA Rosé has the pale colour of a Provence rosé, but Douro character: light, very fresh, with red fruit and citrus.”"),
+   f:[{t:"Decanter · Expert’s Choice: 18 Portuguese rosés (Inês Salpico, 2025)",u:"https://www.decanter.com/premium/experts-choice-18-diverse-and-delicious-portuguese-roses-563424"},{t:"Decanter · QPA Rosé 2024",u:"https://www.decanter.com/wine-reviews/portugal/douro-valley/quinta-da-pedra-alta-qpa-rose-douro-valley-portugal-2024-100006/"},{t:"Pri (WSET Nível 3), 7 dez 2026"}]},
+  {id:"champagne", n:P("Champagne","Champagne"), cor:"e", w:["3b","ataide","rapo5"],
+   porque:P("O Champagne faz a segunda fermentação na garrafa (método clássico) e usa sobretudo Chardonnay e Pinot Noir. Os três seguem o mesmo método. O Ataíde Semedo leva também Chardonnay e Pinot Noir; o 3B é Blanc de Blancs (só uvas brancas); o Raposinha #V é Blanc de Noirs (de Touriga Nacional, uva tinta).","Champagne has its second fermentation in the bottle (traditional method) and uses mainly Chardonnay and Pinot Noir. All three follow the same method. Ataíde Semedo also includes Chardonnay and Pinot Noir; 3B is a Blanc de Blancs (white grapes only); Raposinha #V is a Blanc de Noirs (from Touriga Nacional, a red grape)."),
+   frase:P("“É feito pelo mesmo método do Champagne, com a segunda fermentação na garrafa, mas com uvas portuguesas.”","“It’s made by the same method as Champagne, with the second fermentation in the bottle, but with Portuguese grapes.”"),
+   f:[{t:"Decanter · Champagne and Champagne method (WSET Level 2)",u:"https://www.decanter.com/learn/wset/champagne-and-champagne-method-methods-of-production-wset-level-2-285689"},{t:"MasterClass · Champagne: grapes, region and pairings",u:"https://www.masterclass.com/articles/learn-about-champagne-grapes-wine-region-and-pairings"},{t:"France.fr · Champagne in 5 minutes",u:"https://www.france.fr/en/article/all-you-need-to-know-about-champagne-in-just-5-minutes/"}]},
+  {id:"petnat", n:P("Pét-nat","Pét-nat"), cor:"e", w:["rosaduck","suba"],
+   porque:P("Pét-nat (pétillant naturel) é o método ancestral: o vinho vai para a garrafa ainda a fermentar, e é aí que ganha a bolha. Bolha suave, pouco álcool, muitas vezes turvo e com cápsula de cerveja. O estilo renasceu no Loire, na França.","Pét-nat (pétillant naturel) is the ancestral method: the wine goes into the bottle while still fermenting, and that’s where it gets its bubbles. Soft fizz, low alcohol, often cloudy and under a crown cap. The style was revived in the Loire, in France."),
+   frase:P("“É um pét-nat: termina a fermentação na garrafa, por isso a bolha é natural e suave. Pode estar um pouco turvo, é normal.”","“It’s a pét-nat: it finishes fermenting in the bottle, so the bubbles are natural and soft. It may be a little cloudy; that’s normal.”"),
+   f:[{t:"MasterClass · The pétillant naturel method",u:"https://www.masterclass.com/articles/learn-the-petillant-naturel-method"},{t:"PUNCH · What is pét-nat, really? (Zachary Sussman)",u:"https://punchdrink.com/articles/what-is-pet-nat-really/"}]},
+  {id:"orange", n:P("Vinho laranja (orange)","Orange wine"), cor:"l", w:["curt","pocas-or"],
+   porque:P("Vinho laranja é um branco feito como um tinto: as uvas brancas fermentam com as cascas e ganham mais cor, textura e às vezes tanino. As terras clássicas são a Geórgia (em ânforas de barro enterradas), a Eslovénia e o nordeste da Itália.","Orange wine is a white made like a red: white grapes ferment with their skins and gain more colour, texture and sometimes tannin. Its classic homes are Georgia (in buried clay amphorae), Slovenia and north-eastern Italy."),
+   frase:P("“É um vinho laranja: uvas brancas que fermentam com as cascas, como num tinto. Por isso tem mais cor e mais textura.”","“It’s an orange wine: white grapes fermented with their skins, as for a red. That’s where the extra colour and texture come from.”"),
+   f:[{t:"Wine Folly · Orange wine",u:"https://winefolly.com/deep-dive/orange-wine/"},{t:"Decanter · What is orange wine? (Chris Wilson)",u:"https://www.decanter.com/learn/what-is-orange-wine-ask-decanter-431608/"}]},
+  {id:"riesling-seco", de:"riesling", n:P("Mesmo estilo, outra casta","Same style, another grape"), cor:"b", w:["donzelinho"],
+   porque:P("O Donzelinho não é Riesling, mas tem o perfil de um Riesling seco: lima e limão cristalizado, acidez viva e final salino.","Donzelinho isn’t Riesling, but it has the profile of a dry Riesling: lime and candied lemon, lively acidity and a salty finish."),
+   f:[{t:"QPA · ficha técnica Prova Nº 5 Donzelinho Branco 2022",u:"https://cdn.shopify.com/s/files/1/0510/9579/7938/files/QPA_Prova_No_5_Donzelinho_Branco_2022_f8a9730b-5085-4b2f-8aac-a95ade752832.pdf"},{t:"Pri (WSET Nível 3), 7 dez 2026"}]}
+];
+
 /* SALVA · DESCOBRE O TEU VINHO PORTUGUÊS
    Base de dados geral (serve para qualquer edição): perfis das castas portuguesas e ligações a partir de castas internacionais.
    Regra: cada traço de perfil e cada ligação "ok" têm 2 fontes ou mais. Ligações com 1 fonte ficam estado:"validar" e não aparecem à equipa.
@@ -2986,12 +3057,12 @@ const LIGACOES = [
   {de:"sauvignon", pt:"arinto", estado:"validar", f:["cta"]},
   {de:"sauvignon", pt:"bical", estado:"validar", f:["ctb"]},
   {de:"gruner", pt:"bical", estado:"validar", f:["atod"]},
-  {de:"pinotnoir", pt:"baga", estado:"ok", f:["vi","atod","atlas"],
+  {de:"pinotnoir", pt:"baga", estado:"ok", sem:["mainova"], f:["vi","atod","atlas"],
    porque:P("Acidez alta e fruta vermelha; os melhores ganham complexidade e elegância com os anos.","High acidity and red fruit; the best gain complexity and elegance with age."),
    frase:P("“A Baga da Bairrada é a nossa resposta ao Pinot Noir. Tem acidez fresca, cereja e muito caráter.”","“Bairrada’s Baga is our answer to Pinot Noir. It has fresh acidity, cherry and lots of character.”")},
   {de:"pinotnoir", pt:"touriganacional", e:P("Do Dão, mais elegante","From Dão, more elegant"), estado:"validar", f:["atlas"]},
   {de:"pinotnoir", pt:"trincadeira", estado:"validar", f:[]},
-  {de:"nebbiolo", pt:"baga", estado:"ok", f:["vi","atod","ctb"],
+  {de:"nebbiolo", pt:"baga", estado:"ok", sem:["leve"], f:["vi","atod","ctb"],
    porque:P("Taninos e acidez altos: pode ser adstringente quando jovem e precisa de tempo, tal como o Nebbiolo.","High tannin and acidity: can be astringent young and needs time, just like Nebbiolo."),
    frase:P("“A Baga é muitas vezes comparada ao Nebbiolo: taninos firmes, acidez viva e uma grande capacidade de envelhecer.”","“Baga is often compared to Nebbiolo: firm tannins, lively acidity and great ageing potential.”")},
   {de:"cabernet", pt:"touriganacional", estado:"ok", f:["vi","atod"],
@@ -4052,6 +4123,76 @@ Object.assign(ATLAS, {
     ]}
 });
 Object.keys(ATLAS).forEach(k=>{ (ATLAS[k].fotos||[]).forEach(f=>{ if(!f.cred) f.cred="Autor desconhecido"; }); });
+
+/* v213: sem = vinhos da carta de inverno que têm a casta mas não o estilo (La Rosa Leve é leve para um Nebbiolo; Mainova é encorpado para um Pinot Noir). */
+/* ---------- v213 (7 dez 2026, pedido da Pri): castas internacionais que estão nos vinhos da carta ----------
+   Mesmo modelo das portuguesas ("Saiba mais" na ficha do vinho), com int:true. O Mapa (mk-mapa.py) não as mostra em "As castas daqui".
+   Só traços com 2+ fontes independentes. Onde as fontes divergem, o traço fica de fora (ex.: acidez do Sémillon, ano exato do Alicante Bouschet). */
+Object.assign(PERFIL_F, {
+  wfchar:{t:"Wine Folly · Chardonnay", u:"https://winefolly.com/grapes/chardonnay"},
+  awchar:{t:"Arrowsmith Wine · Chardonnay guide", u:"https://arrowsmithwine.com/blog/chardonnay-wine-guide/"},
+  wfpn:{t:"Wine Folly · Pinot Noir", u:"https://winefolly.com/grapes/pinot-noir"},
+  awpn:{t:"Arrowsmith Wine · Burgundy vs California", u:"https://arrowsmithwine.com/blog/burgundy-vs-california-wine/"},
+  wfsem:{t:"Wine Folly · Sémillon", u:"https://winefolly.com/grapes/semillon/"},
+  decsem:{t:"Decanter · Semillon", u:"https://www.decanter.com/wine/grape-varieties/semillon-white-52169/"},
+  mcsem:{t:"MasterClass · Sémillon wine guide", u:"https://www.masterclass.com/articles/semillon-wine-guide"},
+  wfsyr:{t:"Wine Folly · Syrah", u:"https://winefolly.com/grapes/syrah/"},
+  twsyr:{t:"Total Wine · Syrah/Shiraz", u:"https://www.totalwine.com/discover/learn/syrah-shiraz"},
+  wfmer:{t:"Wine Folly · Merlot", u:"https://winefolly.com/grapes/merlot/"},
+  twmer:{t:"Total Wine · Merlot", u:"https://www.totalwine.com/discover/learn/merlot-guide"},
+  wfcf:{t:"Wine Folly · Cabernet Franc", u:"https://winefolly.com/grapes/cabernet-franc/"},
+  mccf:{t:"MasterClass · Cabernet Franc", u:"https://www.masterclass.com/articles/learn-about-cabernet-franc-grapes-wine-region-and-tasting-notes"},
+  wecf:{t:"Wine Enthusiast · Cabernet Franc", u:"https://www.wineenthusiast.com/varietals/cabernet-franc/"},
+  wfab:{t:"Wine Folly · Alicante Bouschet", u:"https://winefolly.com/deep-dive/alicante-bouschet-wine/"},
+  weab:{t:"Wine Enthusiast · Alicante Bouschet em Portugal (Roger Voss, 2020)", u:"https://www.wineenthusiast.com/culture/wine/alicante-bouschet-portugal/"},
+  decab:{t:"Decanter China · Alicante Bouschet", u:"https://www.decanterchina.com/en/knowledge/grapes/alicante-bouschet-red"}
+});
+CASTAS_CARTA.push(
+  {id:"chardonnay", int:true, n:"Chardonnay", cor:"b", alias:["Chardonnay"],
+   frase:["“O Chardonnay é a grande casta branca da Borgonha. Sem madeira, é fresco, com limão e maçã; com madeira, ganha baunilha e tostado.”","“Chardonnay is Burgundy’s great white grape. Unoaked, it’s fresh, with lemon and apple; oaked, it gains vanilla and toast.”"],
+   onde:["Casta branca francesa. A referência é a Borgonha, e hoje está em quase todos os países que fazem vinho.","A French white grape. Burgundy is the benchmark, and today it grows in almost every wine country.",["wfchar","awchar"]],
+   acidez:["Alta nos estilos sem madeira (tipo Chablis); mais moderada nos estilos com madeira.","High in unoaked styles (Chablis-like); more moderate in oaked styles.",["wfchar","awchar"]],
+   aromas:["Sem madeira: limão e maçã.","Unoaked: lemon and apple.",["wfchar","awchar"]],
+   madeira:["A madeira traz baunilha, tostado e especiaria. A fermentação malolática traz o lado amanteigado.","Oak brings vanilla, toast and spice. Malolactic fermentation brings the buttery side.",["wfchar","awchar"]]},
+  {id:"pinotnoir", int:true, n:"Pinot Noir", cor:"t", alias:["Pinot Noir"],
+   frase:["“O Pinot Noir é a casta tinta da Borgonha. Dá tintos de cereja e fruta vermelha, com um lado terroso.”","“Pinot Noir is Burgundy’s red grape. It makes reds with cherry and red fruit, and an earthy side.”"],
+   onde:["Casta tinta francesa. A casa clássica é a Borgonha.","A French red grape. Its classic home is Burgundy.",["wfpn","awpn"]],
+   aromas:["Cereja e fruta vermelha, com um lado terroso.","Cherry and red fruit, with an earthy side.",["wfpn","awpn"]],
+   guarda:["Os melhores evoluem bem em garrafa durante 5 a 10 anos, ou mais.","The best evolve well in bottle for 5 to 10 years, or more.",["wfpn","awpn"]]},
+  {id:"semillon", int:true, n:"Sémillon", cor:"b", alias:["Sémillon","Semillon"],
+   frase:["“O Sémillon é uma casta branca de Bordéus. Tem corpo, notas de cítricos e um toque de cera.”","“Sémillon is a white grape from Bordeaux. It has body, citrus notes and a waxy touch.”"],
+   onde:["Casta branca de Bordéus, na França. Lá, também é a base dos doces de Sauternes.","A white grape from Bordeaux, in France. There it is also the base of the sweet wines of Sauternes.",["wfsem","mcsem","decsem"]],
+   corpo:["Médio a cheio.","Medium to full.",["wfsem","mcsem","decsem"]],
+   aromas:["Cítricos e um toque de cera.","Citrus and a waxy touch.",["wfsem","mcsem"]],
+   guarda:["Os secos podem ganhar notas de tosta com a idade, mesmo sem madeira (é famoso o da Austrália, no Hunter Valley).","Dry ones can gain toasty notes with age, even without oak (Australia’s Hunter Valley is famous for it).",["wfsem","decsem"]]},
+  {id:"syrah", int:true, n:"Syrah", cor:"t", alias:["Syrah","Shiraz"],
+   frase:["“O Syrah vem do Rhône, na França. Dá tintos encorpados, com fruta negra, ameixa e pimenta.”","“Syrah comes from the Rhône, in France. It makes full-bodied reds, with black fruit, plum and pepper.”"],
+   onde:["Casta tinta do sudeste da França, ligada ao vale do Rhône. Na Austrália chama-se Shiraz.","A red grape from south-eastern France, tied to the Rhône Valley. In Australia it’s called Shiraz.",["wfsyr","twsyr"]],
+   corpo:["Cheio.","Full.",["wfsyr","twsyr"]],
+   taninos:["Firmes.","Firm.",["wfsyr","twsyr"]],
+   aromas:["Fruta negra, ameixa e pimenta.","Black fruit, plum and pepper.",["wfsyr","twsyr"]]},
+  {id:"merlot", int:true, n:"Merlot", cor:"t", alias:["Merlot"],
+   frase:["“O Merlot é uma casta de Bordéus. Tem cereja, ameixa e chocolate, com taninos mais macios do que o Cabernet Sauvignon.”","“Merlot is a Bordeaux grape. It has cherry, plum and chocolate, with softer tannins than Cabernet Sauvignon.”"],
+   onde:["Casta tinta do sudoeste da França; Bordéus é a sua casa. O Cabernet Franc é um dos pais.","A red grape from south-western France; Bordeaux is its home. Cabernet Franc is one of its parents.",["wfmer","twmer"]],
+   acidez:["Média.","Medium.",["wfmer","twmer"]],
+   corpo:["Médio a cheio.","Medium to full.",["wfmer","twmer"]],
+   taninos:["Mais macios do que os do Cabernet Sauvignon.","Softer than Cabernet Sauvignon’s.",["wfmer","twmer"]],
+   aromas:["Cereja, ameixa e chocolate.","Cherry, plum and chocolate.",["wfmer","twmer"]],
+   madeira:["Com madeira, ganha baunilha.","With oak, it gains vanilla.",["wfmer","twmer"]]},
+  {id:"cabfranc", int:true, n:"Cabernet Franc", cor:"t", alias:["Cabernet Franc"],
+   frase:["“O Cabernet Franc é uma casta francesa, de Bordéus e do Loire. É um dos pais do Cabernet Sauvignon. Tem frutos vermelhos, um lado de ervas e acidez viva.”","“Cabernet Franc is a French grape, from Bordeaux and the Loire. It’s one of the parents of Cabernet Sauvignon. It has red berries, a herbal side and lively acidity.”"],
+   onde:["Casta tinta francesa, de Bordéus e do Loire. É um dos pais do Cabernet Sauvignon e do Merlot.","A French red grape, from Bordeaux and the Loire. It’s one of the parents of Cabernet Sauvignon and Merlot.",["wfcf","mccf","wecf"]],
+   acidez:["Média-alta a alta.","Medium-high to high.",["wfcf","mccf"]],
+   corpo:["Médio.","Medium.",["wfcf","mccf"]],
+   taninos:["Menos do que o Cabernet Sauvignon.","Lower than Cabernet Sauvignon.",["wfcf","mccf","wecf"]],
+   aromas:["Framboesa e morango, com um lado de ervas e pimentão verde.","Raspberry and strawberry, with a herbal, green-pepper side.",["wfcf","mccf","wecf"]]},
+  {id:"alicante", int:true, n:"Alicante Bouschet", cor:"t", alias:["Alicante Bouschet"],
+   frase:["“O Alicante Bouschet nasceu na França, mas hoje é uma das grandes tintas do Alentejo. É das poucas uvas com a polpa tinta: dá vinhos escuros, encorpados e com fruta negra.”","“Alicante Bouschet was born in France, but today it’s one of the Alentejo’s great reds. It’s one of the few grapes with red flesh: it makes dark, full-bodied wines with black fruit.”"],
+   onde:["Criada no sul da França por Henri Bouschet, em meados do século XIX, cruzando Grenache com Petit Bouschet. Hoje é uma das tintas mais importantes do Alentejo.","Bred in southern France by Henri Bouschet in the mid-19th century, by crossing Grenache with Petit Bouschet. Today it’s one of the Alentejo’s most important reds.",["wfab","weab","decab"]],
+   cor2:["Tintureira: a polpa também é tinta, não só a casca.","A teinturier: the flesh is red too, not only the skin.",["wfab","weab","decab"]],
+   corpo:["Cheio.","Full.",["wfab","weab"]],
+   aromas:["Fruta negra, escura e concentrada.","Dark, concentrated black fruit.",["wfab","weab","decab"]]}
+);
 /* Carta atual: tira dicas e perguntas que nomeiam vinhos que não estão nesta carta (voltam em dezembro) */
 if(CARTA_ATUAL){
   const NF=["Tricot","Poeira","Raposinha","Quinta de Santiago","Donzelinho","Pedra Alta","QPA","Pedra Nº","Gamine","Purista Rosé","Ciste","Menina d","Pi…Não","Tedo","Blanc de Blancs","3B","Cortinha Velha Velha Reserva","Velha Reserva da Cortinha","Rosa Duck","Duckman","Revela Alfrocheiro","Aline Domingues","Odile Bouchard","Joana Santiago","Olga Martins","Diana Moreira","Paula Bragança"];
@@ -4165,20 +4306,42 @@ function dSotaqueHTML(id){
   const side=([h,t])=>`<div><b>${esc(tx(h))}</b><p>${esc(tx(t))}</p></div>`;
   return `<div class="dorig"><div class="lbl">${esc(tx(x.t))}</div><div class="dorig-g">${side(x.a)}${side(x.b)}</div></div>`;
 }
+/* v213 (7 dez 2026): vinhos da carta feitos com a própria casta internacional (regra da ficha: o campo "castas" nomeia a casta) */
+function dPropria(id){
+  const c=typeof CASTAS_CARTA!=="undefined"&&CASTAS_CARTA.find(x=>x.int&&x.id===id); if(!c) return "";
+  const ws=cWines(c); if(!ws.length) return "";
+  return `<div class="dmatch dprop" style="--c:var(${c.cor==="b"?"--bra":"--tin"})"><div class="dsrow"><span class="lbl">${L("Na carta, a própria casta, feita em Portugal","On the list, the grape itself, made in Portugal")} · ${ws.length}</span><div class="chips">${ws.map(w=>wchip(w.id)).join("")}</div></div></div>`;
+}
+/* v213: estilos e regiões de fora (ESTILOS_FORA em edicao-mito.js). Chip "x-<id>"; os que têm "de" aparecem dentro da casta */
+const XF=()=>typeof ESTILOS_FORA!=="undefined"?ESTILOS_FORA.filter(x=>x.w.some(dOk)):[];
+const xCor=c=>c==="b"?"--bra":c==="r"?"--ros":c==="e"?"--esp":c==="l"?"--lar":"--tin";
+function xFontes(x){ return x.f&&x.f.length?`<details class="dsrc"><summary>${L("Fontes","Sources")} · ${x.f.length}</summary><ul>${x.f.map(s=>{ const t=esc(tx(s.t)); return `<li>${s.u?`<a href="${esc(s.u)}" target="_blank" rel="noopener">${t}</a>`:t}</li>`; }).join("")}</ul></details>`:""; }
+function xCard(x,sub){
+  const ws=x.w.filter(dOk);
+  return `<div class="dmatch${sub?" dprop":""}" style="--c:var(${xCor(x.cor)})">${sub?"":`<div class="dpair"><b>${esc(tx(x.n))}</b></div>`}
+    <div class="dsrow"><span class="lbl">${sub?esc(tx(x.n))+" · ":""}${L("Na carta","On the list")} · ${ws.length}</span><div class="chips">${ws.map(id=>wchip(id)).join("")}</div></div>
+    <p class="dnota">${esc(tx(x.porque))}</p>${x.frase?`<p class="vsay">${tx(x.frase)}</p>`:""}${xFontes(x)}</div>`;
+}
 function pDescobrir(){
   const chip=c=>`<button class="dchip dc-${c.cor}" data-dg="${c.id}" aria-pressed="${dPick===c.id}">${esc(dIntN(c))}</button>`;
+  const xchip=x=>`<button class="dchip dc-${x.cor}" data-dg="x-${x.id}" aria-pressed="${dPick==="x-"+x.id}">${esc(tx(x.n))}</button>`;
   const head=`<div class="sec-h vhead"><h2>${L("Gosta de Chardonnay? Tenho umas ideias.","Likes Chardonnay? I’ve got ideas.")}</h2>
-      <p>${L("Toque na casta preferida do cliente. Aparece a casta portuguesa mais parecida e os vinhos que temos na carta.","Tap the guest’s favourite grape. You’ll see the closest Portuguese grape and the wines we have on the list.")}</p></div>`;
+      <p>${L("Toque na casta ou no estilo que o cliente pediu. Aparece a casta portuguesa mais parecida e os vinhos que temos na carta.","Tap the grape or style the guest asked for. You’ll see the closest Portuguese grape and the wines we have on the list.")}</p></div>`;
   const foot=`<div class="qfoot" role="note"><p>${L("Quase sempre, a casta portuguesa lembra o estilo da casta que o cliente pediu, mas não é igual. Por isso, pergunte sempre como ele gosta do vinho.","Most of the time, the Portuguese grape recalls the style of the grape the guest asked for, but it isn’t the same. So always ask how they like their wine.")}</p>
     <details class="dsrc"><summary>${L("Todas as fontes","All sources")} · ${Object.keys(CFONTES).length+SOT_SRC.length}</summary><ul>${Object.values(CFONTES).concat(SOT_SRC).map(s=>`<li>${s.u?`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`:esc(s.t)}</li>`).join("")}</ul></details></div>`;
+  if(dPick&&dPick.startsWith("x-")){ const x=XF().find(y=>"x-"+y.id===dPick);
+    if(x){ const strip=`<div class="dstrip" role="group" aria-label="${L("Castas e estilos","Grapes and styles")}">${CASTAS_INT.filter(c=>dNOpts(c.id)).map(chip).join("")}${XF().filter(y=>!y.de).map(xchip).join("")}</div>`;
+      return `<section class="panel desc is-res">${swVinhos("descobrir")}<div class="sec-h vhead"><h2>${L("Com sotaque português","With a Portuguese accent")}</h2><p><button class="qclear dedit" data-dclear>${L("Limpar","Clear")}</button></p></div>${strip}${xCard(x)}${foot}</section>`; }
+    dPick=null; }
   if(!dPick){
     const grp=(cor,t)=>`<div class="dgrp"><div class="lbl">${t}</div><div class="dpick">${CASTAS_INT.filter(c=>c.cor===cor&&dNOpts(c.id)).map(chip).join("")}</div></div>`;
-    return `<section class="panel desc">${swVinhos("descobrir")}${head}${grp("b",L("Brancos","Whites"))}${grp("t",L("Tintos","Reds"))}</section>`;
+    const xs=XF().filter(x=>!x.de), xg=xs.length?`<div class="dgrp"><div class="lbl">${L("Regiões e estilos do mundo","World regions and styles")}</div><div class="dpick">${xs.map(xchip).join("")}</div></div>`:"";
+    return `<section class="panel desc">${swVinhos("descobrir")}${head}${grp("b",L("Brancos","Whites"))}${grp("t",L("Tintos","Reds"))}${xg}</section>`;
   }
   if(!dNOpts(dPick)) dPick=null;
   if(!dPick) return pDescobrir();
   const c=dInt(dPick), os=dOpts(dPick), l=os[Math.min(dOptI,os.length-1)];
-  const strip=`<div class="dstrip" role="group" aria-label="${L("Castas","Grapes")}">${CASTAS_INT.filter(c=>dNOpts(c.id)).map(chip).join("")}</div>`;
+  const strip=`<div class="dstrip" role="group" aria-label="${L("Castas e estilos","Grapes and styles")}">${CASTAS_INT.filter(c=>dNOpts(c.id)).map(chip).join("")}${XF().filter(y=>!y.de).map(xchip).join("")}</div>`;
   let match;
   {
     const g=CASTAS_PT[l.pt], allE=!!l.byStyle;
@@ -4189,7 +4352,7 @@ function pDescobrir(){
       ${l.frase&&!(l.semTxt&&!dHasCarta(l))?`<p class="vsay">${tx(l.frase)}</p>`:""}
       ${dCartaHTML(g,l)}
       ${dTraits(g)}
-    </div>${dSotaqueHTML(dPick)}`;
+    </div>${dPropria(dPick)}${XF().filter(x=>x.de===dPick||x.g===dPick).map(x=>xCard(x,true)).join("")}${dSotaqueHTML(dPick)}`;
   }
   return `<section class="panel desc is-res">${swVinhos("descobrir")}<div class="sec-h vhead"><h2>${L("Com sotaque português","With a Portuguese accent")}</h2><p><button class="qclear dedit" data-dclear>${L("Limpar","Clear")}</button></p></div>${strip}${match}${foot}</section>`;
 }
