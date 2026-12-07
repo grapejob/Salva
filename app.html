@@ -2316,7 +2316,7 @@ const SALA = [
    Tudo o que é específico do Mito: identidade da edição, a casa, fontes, guia de alergénios,
    guiões de venda e propostas de gestos. Para outra casa: copiar este arquivo e trocar o conteúdo.
    Os vinhos e as produtoras desta edição estão em data.json (+ en.json). */
-const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v213", data:"2026-12-07"};
+const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito em construção · Porto 2026","Mito edition under construction · Porto 2026"), versao: "v214", data:"2026-12-07"};
 /* 🔒 Próxima carta (Pri, 9 nov 2026): produtoras que só entram na carta de inverno.
    Ficam escondidas enquanto houver carta atual (data.json → atual). Desbloqueiam sozinhas quando se tira "atual" em dezembro;
    para desbloquear antes, apagar o id daqui. */
@@ -2860,7 +2860,7 @@ const ESTILOS_FORA = [
   {id:"barolo", n:P("Barolo (Nebbiolo)","Barolo (Nebbiolo)"), cor:"t", w:["mainova"],
    porque:P("Barolo é Nebbiolo: tinto encorpado, acidez e taninos altos, para guardar. A casta portuguesa comparada ao Nebbiolo é a Baga, que está neste tinto encorpado.","Barolo is Nebbiolo: a full-bodied red, high acidity and tannin, built to age. The Portuguese grape compared to Nebbiolo is Baga, found in this full-bodied red."),
    f:[SF_VP,{t:"Vino Interiano · Portuguese wines: a world of difference (2020)",u:"https://vinointeriano.wordpress.com/2020/12/13/portuguese-wines-a-world-of-difference/"},{t:"ATOD Magazine / Please the Palate · Wines A to Z",u:"https://pleasethepalate.com/wines-a-to-z-your-guide-to-portuguese-grapes/"}]},
-  {id:"chianti", g:"sangiovese", n:P("Chianti (Sangiovese)","Chianti (Sangiovese)"), cor:"t", w:["preconceito","gamine-cp"],
+  {id:"chianti", n:P("Chianti (Sangiovese)","Chianti (Sangiovese)"), cor:"t", w:["preconceito","gamine-cp"],
    porque:P("Chianti é Sangiovese: tinto de corpo médio a cheio, acidez alta e taninos firmes. Na carta, tintos de corpo médio com acidez viva.","Chianti is Sangiovese: a medium- to full-bodied red, high acidity and firm tannins. On the list, medium-bodied reds with lively acidity."),
    f:[{t:"ATOD Magazine / Please the Palate · Wines A to Z",u:"https://pleasethepalate.com/wines-a-to-z-your-guide-to-portuguese-grapes/"},{t:"Like a Chieff · Wines of Portugal: a guide",u:"https://likeachieff.com/wines-of-portugal-a-wine-guide-for-dummies/"},SF_MC1,SF_VP,SF_MC3]},
   {id:"argentino", n:P("Argentina (Malbec)","Argentina (Malbec)"), cor:"t", w:["poeira-t","mainova"],
@@ -2910,10 +2910,7 @@ const ESTILOS_FORA = [
   {id:"orange", n:P("Vinho laranja (orange)","Orange wine"), cor:"l", w:["curt","pocas-or"],
    porque:P("Vinho laranja é um branco feito como um tinto: as uvas brancas fermentam com as cascas e ganham mais cor, textura e às vezes tanino. As terras clássicas são a Geórgia (em ânforas de barro enterradas), a Eslovénia e o nordeste da Itália.","Orange wine is a white made like a red: white grapes ferment with their skins and gain more colour, texture and sometimes tannin. Its classic homes are Georgia (in buried clay amphorae), Slovenia and north-eastern Italy."),
    frase:P("“É um vinho laranja: uvas brancas que fermentam com as cascas, como num tinto. Por isso tem mais cor e mais textura.”","“It’s an orange wine: white grapes fermented with their skins, as for a red. That’s where the extra colour and texture come from.”"),
-   f:[{t:"Wine Folly · Orange wine",u:"https://winefolly.com/deep-dive/orange-wine/"},{t:"Decanter · What is orange wine? (Chris Wilson)",u:"https://www.decanter.com/learn/what-is-orange-wine-ask-decanter-431608/"}]},
-  {id:"riesling-seco", de:"riesling", n:P("Mesmo estilo, outra casta","Same style, another grape"), cor:"b", w:["donzelinho"],
-   porque:P("O Donzelinho não é Riesling, mas tem o perfil de um Riesling seco: lima e limão cristalizado, acidez viva e final salino.","Donzelinho isn’t Riesling, but it has the profile of a dry Riesling: lime and candied lemon, lively acidity and a salty finish."),
-   f:[{t:"QPA · ficha técnica Prova Nº 5 Donzelinho Branco 2022",u:"https://cdn.shopify.com/s/files/1/0510/9579/7938/files/QPA_Prova_No_5_Donzelinho_Branco_2022_f8a9730b-5085-4b2f-8aac-a95ade752832.pdf"},{t:"Pri (WSET Nível 3), 7 dez 2026"}]}
+   f:[{t:"Wine Folly · Orange wine",u:"https://winefolly.com/deep-dive/orange-wine/"},{t:"Decanter · What is orange wine? (Chris Wilson)",u:"https://www.decanter.com/learn/what-is-orange-wine-ask-decanter-431608/"}]}
 ];
 
 /* SALVA · DESCOBRE O TEU VINHO PORTUGUÊS
@@ -3057,12 +3054,12 @@ const LIGACOES = [
   {de:"sauvignon", pt:"arinto", estado:"validar", f:["cta"]},
   {de:"sauvignon", pt:"bical", estado:"validar", f:["ctb"]},
   {de:"gruner", pt:"bical", estado:"validar", f:["atod"]},
-  {de:"pinotnoir", pt:"baga", estado:"ok", sem:["mainova"], f:["vi","atod","atlas"],
+  {de:"pinotnoir", pt:"baga", estado:"ok", f:["vi","atod","atlas"],
    porque:P("Acidez alta e fruta vermelha; os melhores ganham complexidade e elegância com os anos.","High acidity and red fruit; the best gain complexity and elegance with age."),
    frase:P("“A Baga da Bairrada é a nossa resposta ao Pinot Noir. Tem acidez fresca, cereja e muito caráter.”","“Bairrada’s Baga is our answer to Pinot Noir. It has fresh acidity, cherry and lots of character.”")},
   {de:"pinotnoir", pt:"touriganacional", e:P("Do Dão, mais elegante","From Dão, more elegant"), estado:"validar", f:["atlas"]},
   {de:"pinotnoir", pt:"trincadeira", estado:"validar", f:[]},
-  {de:"nebbiolo", pt:"baga", estado:"ok", sem:["leve"], f:["vi","atod","ctb"],
+  {de:"nebbiolo", pt:"baga", estado:"ok", f:["vi","atod","ctb"],
    porque:P("Taninos e acidez altos: pode ser adstringente quando jovem e precisa de tempo, tal como o Nebbiolo.","High tannin and acidity: can be astringent young and needs time, just like Nebbiolo."),
    frase:P("“A Baga é muitas vezes comparada ao Nebbiolo: taninos firmes, acidez viva e uma grande capacidade de envelhecer.”","“Baga is often compared to Nebbiolo: firm tannins, lively acidity and great ageing potential.”")},
   {de:"cabernet", pt:"touriganacional", estado:"ok", f:["vi","atod"],
@@ -3101,30 +3098,31 @@ const LIGACOES = [
    Para Sauvignon, Pinot Noir e Cabernet, as linhas por sotaque estão em NA_CARTA_SOT (rótulos de SOTAQUES em tpl.html).
    Na carta de inverno (sem `atual`), volta a regra automática por casta. */
 const NA_CARTA = {
-  "chardonnay|arinto":{w:["sousa-lopes"]},
-  "chardonnay|encruzado":{w:["revela-enc"]},
-  "chardonnay|antaovaz":{w:["cland-b"], nota:P("Na carta não temos um branco rico com madeira nova. O mais próximo é o Clandestino: Chardonnay com Semillon do Dão, com abacaxi e manga, feito em inox.","We don’t have a rich, new-oak white on the list. The closest is Clandestino: Chardonnay with Semillon from Dão, with pineapple and mango, made in steel.")},
+  /* v214 (7 dez 2026, pedido da Pri): carta de inverno. Cada casta aponta para vinhos diferentes (escolha pela ficha);
+     lista vazia = a opção sai (não temos na carta). Cópia do verão em antigos/versoes/2026-12-04-v206/castas.js. */
+  "chardonnay|arinto":{w:["insula"], nota:P("O Insula é Arinto dos Açores, feito quase todo em inox: cítricos, maçã verde e mineralidade salina, com acidez vibrante.","Insula is Arinto dos Açores, made almost entirely in steel: citrus, green apple and salty minerality, with vibrant acidity.")},
+  "chardonnay|encruzado":{w:["gamine-enc"]},
+  "chardonnay|antaovaz":{w:["poeira-b"], nota:P("Na carta não temos Antão Vaz. No mesmo estilo, encorpado e fermentado em barrica: o Pó de Poeira Branco (Alvarinho e Gouveio).","We don’t have Antão Vaz on the list. In the same style, full-bodied and barrel-fermented: Pó de Poeira Branco (Alvarinho and Gouveio).")},
+  "riesling|arinto":{w:["raposinha","donzelinho"], nota:P("O Donzelinho não é Arinto, mas tem o perfil de um Riesling seco: lima e limão cristalizado, acidez viva e final salino.","Donzelinho isn’t Arinto, but it has the profile of a dry Riesling: lime and candied lemon, lively acidity and a salty finish.")},
   "riesling|alvarinho":{w:[]},
   "riesling|bical":{w:[]},
-  "riesling|arinto":{w:["pm-b","avs-b"], nota:P("O Alice Vieira de Sousa é um lote do Douro (Rabigato, Viosinho e Gouveio), de vinhas a 500 m. Não leva Arinto, mas tem o perfil de um Riesling seco: seco, cítrico e muito fresco.","Alice Vieira de Sousa is a Douro blend (Rabigato, Viosinho and Gouveio), from vineyards at 500 m. It has no Arinto, but it has the profile of a dry Riesling: dry, citrusy and very fresh.")},
-  "pinotgris|alvarinho":{w:["moreish"], nota:P("O Moreish não é Alvarinho, mas é um branco seco e discreto, com fruta branca subtil, como um Pinot Grigio.","Moreish isn’t Alvarinho, but it’s a dry, restrained white with subtle white fruit, like a Pinot Grigio.")},
-  "chenin|arinto":{w:["ribeira","aventura"], nota:P("O Aventura é um lote de vinha velha da Serra de São Mamede: boca cheia mas fresca, acidez alta, final seco e tenso.","Aventura is an old-vine blend from Serra de São Mamede: full yet fresh, high acidity, a dry, taut finish.")},
+  "albarino|alvarinho":{w:["santiago"]},
+  "pinotgris|alvarinho":{w:["cland-b"], nota:P("O Clandestino não é Alvarinho: é Chardonnay com Sémillon, feito em inox. Branco fresco e consensual, com maçã verde, como um Pinot Grigio.","Clandestino isn’t Alvarinho: it’s Chardonnay with Sémillon, made in steel. A fresh, crowd-pleasing white with green apple, like a Pinot Grigio.")},
+  "chenin|arinto":{w:["ribeira"]},
   "viognier|fernaopires":{w:["guru"], nota:P("O Guru não é Fernão Pires. É um corte do Douro, encorpado, com flores brancas, pêssego e textura sedosa, como um Viognier.","Guru isn’t Fernão Pires. It’s a full-bodied Douro blend, with white flowers, peach and a silky texture, like a Viognier.")},
-  "muscat|fernaopires":{w:["purista-fp"]},
-  "albarino|alvarinho":{w:["sobre-lias"]},
-  "nebbiolo|baga":{w:["elfa"]},
-  "syrah|touriganacional":{w:["touronio"]},
+  "muscat|fernaopires":{w:[]},
+  "sauvignon|alvarinho":{w:["aventura"], nota:P("O Aventura não é Alvarinho: é um lote de vinha velha da Serra de São Mamede, com lavanda, pêssego e um final mineral, seco e tenso.","Aventura isn’t Alvarinho: it’s an old-vine blend from Serra de São Mamede, with lavender, peach and a mineral, dry, taut finish.")},
+  "nebbiolo|baga":{w:["mainova"]},
+  "pinotnoir|baga":{w:["revela"], nota:P("O Revela é Alfrocheiro do Dão: pálido, floral, com morango, leve e fresco.","Revela is a Dão Alfrocheiro: pale, floral, with strawberry, light and fresh.")},
+  "cabernet|touriganacional":{w:["furnas"], nota:P("O Furnas tem Cabernet Franc, uma das castas de Bordéus, com ervas secas e grafite.","Furnas has Cabernet Franc, one of the Bordeaux grapes, with dried herbs and graphite.")},
+  "syrah|touriganacional":{w:["tricot"]},
   "syrah|trincadeira":{w:[]},
-  "merlot|tourigafranca":{w:["cland-t"], nota:P("O Clandestino Tinto é Syrah com Merlot, do Dão, com fruta vermelha e negra e taninos macios.","Clandestino Tinto is Syrah with Merlot, from Dão, with red and black fruit and soft tannins.")},
-  "malbec|tourigafranca":{w:["miura"]},
-  "sangiovese|tintaroriz":{w:["purista-miuda"], nota:P("O Purista Miúda é Tinta Miúda: frutas vermelhas, terra e especiaria, com um frescor vivo.","Purista Miúda is Tinta Miúda: red fruit, earth and spice, with lively freshness.")},
-  "tempranillo|tintaroriz":{w:["roga"]}
+  "malbec|tourigafranca":{w:["poeira-t"]},
+  "merlot|tourigafranca":{w:["gamine-cp"]},
+  "tempranillo|tintaroriz":{w:["leve"]},
+  "sangiovese|tintaroriz":{w:["preconceito"], nota:P("O Preconceito é Vinhão: corpo médio, frutos vermelhos e acidez firme, como um Sangiovese.","Preconceito is Vinhão: medium body, red fruit and firm acidity, like a Sangiovese.")}
 };
-const NA_CARTA_SOT = {
-  sauvignon:{a:["sobre-lias"], b:["insula","quaaq"], nota:P("Na linha Marlborough estão brancos de outras castas com o mesmo nariz intenso e cítrico.","The Marlborough line has whites from other grapes with the same intense, citrusy nose.")},
-  pinotnoir:{a:["revela","leve"], b:[], nota:P("O Revela é Alfrocheiro: pálido, floral, com morango, leve e fresco.","Revela is Alfrocheiro: pale, floral, with strawberry, light and fresh.")},
-  cabernet:{a:["crochet","furnas"], b:["mainova"], nota:P("O Furnas tem Cabernet Franc, uma das castas de Bordéus, com ervas secas e grafite.","Furnas has Cabernet Franc, one of the Bordeaux grapes, with dried herbs and graphite.")}
-};
+const NA_CARTA_SOT = {};
 
 /* ---------- ABA "CASTAS PORTUGUESAS" (14 nov 2026, pedido da Pri) ----------
    Ranking: a app conta sozinha, na carta ativa, em quantos vinhos cada casta aparece (campo "castas" da ficha).
@@ -4232,19 +4230,21 @@ function dOpts(id){
   const seen=new Set(); let os=ls.filter(l=>!seen.has(l.pt)&&seen.add(l.pt)).sort((a,b)=>dHasCarta(b)-dHasCarta(a)).map(l=>({...l,label:CASTAS_PT[l.pt].n}));
   /* ligação cujos vinhos da carta foram todos postos de lado (sem): sai, se houver outras alternativas */
   if(os.length>1&&os.some(dHasCarta)) os=os.filter(l=>dHasCarta(l)||!dPicks(l));
-  return os;
+  return os.filter(dHasCarta).length?os.filter(dHasCarta):os;
 }
 /* carta atual: vinhos escolhidos à mão por estilo (NA_CARTA / NA_CARTA_SOT em castas.js); null = regra automática por casta */
 const dOk = id=>byId[id]&&!byId[id].light;
 function dPicks(l){
-  if(!CARTA_ATUAL||!l) return null;
+  if(!l) return null;
   const so=typeof NA_CARTA_SOT!=="undefined"&&NA_CARTA_SOT[l.de];
   if(so) return [...so.a,...so.b].filter(dOk);
   const n=typeof NA_CARTA!=="undefined"&&NA_CARTA[l.de+"|"+l.pt];
   return n?n.w.filter(dOk):null;
 }
+/* v214: a frase ao cliente nomeia a casta portuguesa; se nenhum vinho escolhido a tem, a frase sai (a nota explica o vinho) */
+const dSemCasta = (g,l)=>{ const pk=dPicks(l); if(!pk||!pk.length) return false; const al=g.alias.map(fold); return !pk.some(id=>al.some(a=>fold(byId[id].castas).includes(a))); };
 const dHasCarta = l=>{ const pk=dPicks(l); return pk?pk.length>0:dWines(CASTAS_PT[l.pt],l).length>0; };
-const dNOpts = id=>dOpts(id).length;
+const dNOpts = id=>dOpts(id).filter(dHasCarta).length;
 /* "Como gosta?": o estilo filtra os vinhos da carta pela ficha (mesmas regras da lupa do Início) */
 const D_STYLE={"Fresco, sem madeira (tipo Chablis)":"Sem madeira","Com barrica (tipo Borgonha)":"Madeira","Rico, com madeira (Novo Mundo)":"Madeira"};
 function dCartaHTML(g,l){
@@ -4296,7 +4296,7 @@ let dSot=null;
 /* "Como gosta?" para castas com dois sotaques: cada botão filtra a carta pela ficha (styleFind, regras fixas) */
 function dSotPick(id){
   const x=SOTAQUES[id]; if(!x||!x.qa) return "";
-  if(CARTA_ATUAL&&typeof NA_CARTA_SOT!=="undefined"&&NA_CARTA_SOT[id]) return "";
+  if(typeof NA_CARTA_SOT!=="undefined"&&NA_CARTA_SOT[id]) return "";
   const btn=(k,q)=>`<button class="dalt" data-dsot="${k}" aria-pressed="${dSot===k}">${esc(tx(q[0]))}</button>`;
   const res=dSot&&x["q"+dSot]?styleFind(x["q"+dSot][1],1,x["q"+dSot][2]):"";
   return `<div class="dalts"><span class="lbl">${L("Como gosta?","How do they like it?")}</span><div class="dalt-row">${btn("a",x.qa)}${btn("b",x.qb)}</div></div>${res?`<div class="wres dsres">${res}</div>`:""}`;
@@ -4349,7 +4349,7 @@ function pDescobrir(){
     match=`${alts}${dSotPick(dPick)}<div class="dmatch" style="--c:var(${g.cor==="b"?"--bra":g.cor==="r"?"--ros":"--tin"})" key="${l.pt}">
       <div class="dpair"><span>${esc(dIntN(c))}</span><i aria-hidden="true">→</i><b>${esc(g.n)}</b></div>
       ${l.e&&!allE?`<div class="dstyle">${esc(tx(l.e))}</div>`:""}${l.also&&l.also.length?`<div class="dstyle">${L("Também combina:","Also a match:")} ${esc(l.also.join(", "))}</div>`:""}
-      ${l.frase&&!(l.semTxt&&!dHasCarta(l))?`<p class="vsay">${tx(l.frase)}</p>`:""}
+      ${l.frase&&!(l.semTxt&&!dHasCarta(l))&&!dSemCasta(g,l)?`<p class="vsay">${tx(l.frase)}</p>`:""}
       ${dCartaHTML(g,l)}
       ${dTraits(g)}
     </div>${dPropria(dPick)}${XF().filter(x=>x.de===dPick||x.g===dPick).map(x=>xCard(x,true)).join("")}${dSotaqueHTML(dPick)}`;
