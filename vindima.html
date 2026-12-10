@@ -22,7 +22,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:hidden}
 .wrap{max-width:480px;margin:0 auto;padding:14px 18px 40px}
 .top{display:flex;align-items:baseline;justify-content:space-between;padding:4px 2px 12px}
-.mark{font:600 20px/1 Jost,sans-serif;letter-spacing:.14em}
+.mark{text-decoration:none;color:inherit;font:600 20px/1 Jost,sans-serif;letter-spacing:.14em}
 .tag{font-size:13px;color:var(--mu)}
 h1,h2,.ser{font-family:Fraunces,Georgia,serif;font-weight:400}
 h1{font-size:32px;line-height:1.08;margin:0}
@@ -143,7 +143,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><span class="mark">SALVA.</span><span class="tag">Pop ✨</span></header>
+  <header class="top"><a class="mark" href="app.html" onclick="if(history.length>1&&document.referrer){history.back();return false}" aria-label="Voltar ao Salva">‹ SALVA.</a><span class="tag">Pop ✨</span></header>
 
   <main id="home">
     <section class="card">
