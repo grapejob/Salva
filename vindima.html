@@ -105,6 +105,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .endrow{display:flex;justify-content:center;align-items:flex-end;gap:14px}.taca.tacaE{margin:0 0 14px;width:66px;align-self:flex-end}
 .saude{font:600 44px/1 Fraunces,serif;margin:6px 0 8px}
 .res{font-size:19px;margin:0 0 6px}
+.sub2{font:600 28px/1.1 Fraunces,serif;margin:0 0 10px}
+.pro{font:600 22px/1.2 Fraunces,serif;color:var(--uva);margin:0 0 8px}
 .burst{position:absolute;left:50%;top:40%;width:12px;height:12px;border-radius:50%;pointer-events:none}
 .popw{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font:600 26px Fraunces,serif;color:var(--uva);opacity:0}
 .stack>*+*{margin-top:10px}
@@ -230,12 +232,14 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 
   <main id="end" hidden class="end">
     <div class="endrow"><div class="mas" id="mEnd"><span class="popw" id="popw">POP!</span></div><div class="taca tacaE" id="tacaE" aria-hidden="true"></div></div>
-    <div class="saude" id="saude">Saúde!</div>
+    <div class="saude" id="saude">Saúde ✨</div>
+    <div class="sub2" id="sub2" hidden>Saúde ✨</div>
     <p class="res" id="res"></p>
+    <p class="pro" id="pro" hidden>Like a PRO!!!</p>
     <p class="sm" id="res2"></p>
     <div class="stack" style="margin-top:22px;text-align:left">
-      <button class="btn" id="again">Servir outra prova</button>
-      <button class="btn sec" id="back">Voltar ao início</button>
+      <button class="btn" id="again">Mais uma rodada?!</button>
+      <button class="btn sec" id="back">No, thanks</button>
     </div>
   </main>
 </div>
@@ -460,10 +464,11 @@ function end(){
   show("end");
   const m=$("mEnd");const full=n===tot&&tot>=N;
   pose(m,n>=Math.ceil(tot/2)?"viva":"feliz",'<span class="popw" id="popw">POP!</span>');
-  $("res").textContent="Acertou "+n+" de "+tot+".";
+  $("res").textContent="Acertou "+n+" de "+tot;
   const nd=tot-n;
   $("res2").textContent="+"+n+" kg de uva para a vindima."+(nd?" "+(nd===1?"1 fica":nd+" ficam")+" em decantação para rever.":"");
-  $("saude").textContent=full?"POP! Saúde!":"Saúde!";
+  $("saude").textContent=full?"It’s POP!":"Saúde ✨";$("sub2").hidden=!full;$("pro").hidden=!full;
+  if(full&&!calm)$("pro").animate([{transform:"scale(.3)",opacity:0},{transform:"scale(1.15)",opacity:1,offset:.6},{transform:"none",opacity:1}],{duration:600,delay:900,easing:"cubic-bezier(.2,.8,.3,1)",fill:"backwards"});
   if(full)pop(m);else anim(m,"jump");
   const T=$("tacaE");T.innerHTML=TACA("E");const lv=34-32*n/tot;
   if(calm)$("vwE").style.transform="translateY("+lv+"px)";
