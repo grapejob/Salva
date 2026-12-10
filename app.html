@@ -336,6 +336,7 @@ footer.foot{border-top:1px solid var(--line);position:relative;padding-block:18p
   dialog{overflow-y:auto}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
 .mast-side{display:flex;flex-direction:column;gap:12px;align-items:flex-end;max-width:44ch}
 .sheet-lang{align-self:flex-start}
 .mast-side p{text-align:left;align-self:stretch}
@@ -1657,6 +1658,35 @@ html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .lupa .wsr-h .eyebrow{font-family:var(--brandf);font-size:clamp(24px,6.4vw,30px);line-height:1.15;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink);margin:0 0 4px}
 .lupa .wfind input{background:var(--field);border:2px solid var(--moss);font-size:clamp(15px,4.2vw,17px);padding:12px 12px 12px 40px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .lupa .wfind-in svg{color:var(--moss)}
+/* v225: Início em três listas fechadas; cada vinho abre um resumo */
+.hsecs{padding-top:6px;padding-bottom:6px}
+.today>.tcard.lupa{align-self:start}
+.hsecs>.fora-d{margin-top:0;border-bottom:1px solid var(--line)}
+.hsecs>.fora-d:last-child{border-bottom:0}
+.hsecs>.fora-d[open]{padding-bottom:10px}
+.hvl{display:flex;flex-direction:column}
+.hv{border-bottom:1px solid var(--line)}
+.hv:last-child{border-bottom:0}
+.hv>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:2px 0}
+.hv>summary::-webkit-details-marker{display:none}
+.hv.hv-0{min-height:44px;display:flex;align-items:center}
+.hv .fn{font-family:var(--display);font-size:15px;font-weight:600;min-width:0}
+.hv .fn small{font-weight:400;font-size:13px;color:var(--muted)}
+.hv .fp{flex:none;font-family:var(--display);font-size:13px;color:var(--muted);margin-left:auto}
+.hsecs .hv>summary::after{content:"";flex:none;width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform .15s ease}
+.hsecs .hv>summary::after{transform:rotate(45deg) translateY(-2px)}.hsecs .hv[open]>summary::after{transform:rotate(-135deg) translateY(-1px)}
+.hv-in{display:flex;flex-direction:column;gap:6px;padding:0 0 12px;font-size:15px;line-height:1.45}
+.hv-in p{margin:0}
+.hv-l{font-family:var(--display);font-size:13px;color:var(--muted);line-height:1.4}
+.hv-go{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--accent);cursor:pointer;align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;margin:-6px 0 -10px}
+/* v225 (UX, 10 dez): alvos de toque de 44 px sem mudar o desenho (área invisível à volta dos botões pequenos) */
+.lang button,.casa-sw button,.vview button,.qs,.wchip,.wmore,dialog>.close{position:relative}
+.lang button::after,.casa-sw button::after,.vview button::after,.qs::after,.wchip::after,.wmore::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;margin-top:-22px}
+.close::after{content:"";position:absolute;inset:-4px;border-radius:50%}
+details.hv-mais>summary,details.fora-d summary{min-height:44px}
+.wpr .pill{text-align:left}
+/* v225: no telemóvel a ficha rola inteira; o × fica preso no topo para fechar sem voltar acima */
+@media (max-width:820px){ dialog>.close{position:sticky;top:12px;display:block;margin:12px 12px -50px auto} .sheet .info h2{padding-right:40px} }
 </style>
 
 <header class="topbar"><div class="wrap tb-in"><button class="brand disp" data-tab="inicio" aria-label="Salva, início (em teste)"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="61" cy="41" r="9.5" fill="var(--red)"/></svg><span class="wm">Salva<em>.</em></span><span class="tag" id="tb-tag" aria-hidden="true">em teste</span></button><span class="tb-ed" id="tb-ed"></span><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button></div></div></header>
@@ -2356,7 +2386,7 @@ const SALA = [
    Tudo o que é específico do Mito: identidade da edição, a casa, fontes, guia de alergénios,
    guiões de venda e propostas de gestos. Para outra casa: copiar este arquivo e trocar o conteúdo.
    Os vinhos e as produtoras desta edição estão em data.json (+ en.json). */
-const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito · Porto · Inverno 2027","Mito edition · Porto · Winter 2027"), versao: "v224", data:"2026-12-10"};
+const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito · Porto · Inverno 2027","Mito edition · Porto · Winter 2027"), versao: "v225", data:"2026-12-10"};
 /* 🔒 Próxima carta (Pri, 9 nov 2026): produtoras que só entram na carta de inverno.
    Ficam escondidas enquanto houver carta atual (data.json → atual). Desbloqueiam sozinhas quando se tira "atual" em dezembro;
    para desbloquear antes, apagar o id daqui. */
@@ -2759,24 +2789,45 @@ const DICAS = [
    Cada um: {n:"Nome", t:"esp|ros|pal|bra|tin", p:"Produtor"} */
 const FORA_T = {esp:P("Espumantes","Sparkling"), ros:P("Rosés e palhetes","Rosé and palhete"), bra:P("Brancos","Whites"), tin:P("Tintos","Reds")};
 const FORA = [
-  {n:"3B Rosé", t:"esp", p:"Filipa Pato"},
-  {n:"Tubarão Pet Nat Rosé", t:"esp"},
-  {n:"Quinta de la Rosa Rosé", t:"ros"},
-  {n:"Picôtes Palhete", t:"ros"},
-  {n:"Morgado do Quintão Palhete", t:"ros"},
-  {n:"Sousa Lopes Vinho Verde", t:"bra"},
-  {n:"Sobre Lias", t:"bra", p:"Cortinha Velha"},
-  {n:"Pedro Milanos Branco", t:"bra"},
-  {n:"Moreish", t:"bra"},
-  {n:"Quaaq Quaaq", t:"bra"},
-  {n:"Revela Encruzado", t:"bra", p:"Mariana Salvador"},
-  {n:"Purista Fernão Pires", t:"bra", p:"Ana Cardoso Pinto"},
-  {n:"Fora da Série Vinho da Roga", t:"tin"},
-  {n:"Crochet", t:"tin", p:"Sandra Tavares e Susana Esteban"},
-  {n:"Miura", t:"tin"},
-  {n:"Purista Tinta Miúda", t:"tin", p:"Ana Cardoso Pinto"},
-  {n:"Elfa 2017", t:"tin"}
+  {n:"3B Rosé", id:"3b-rose", t:"esp", p:"Filipa Pato"},
+  {n:"Tubarão Pet Nat Rosé", id:"tubarao", t:"esp"},
+  {n:"Quinta de la Rosa Rosé", id:"larosa-rose", t:"ros"},
+  {n:"Picôtes Palhete", id:"picotes", t:"ros"},
+  {n:"Morgado do Quintão Palhete", id:"morgado", t:"ros"},
+  {n:"Sousa Lopes Vinho Verde", id:"sousa-lopes", t:"bra"},
+  {n:"Sobre Lias", id:"sobre-lias", t:"bra", p:"Cortinha Velha"},
+  {n:"Pedro Milanos Branco", id:"pm-b", t:"bra"},
+  {n:"Moreish", id:"moreish", t:"bra"},
+  {n:"Quaaq Quaaq", id:"quaaq", t:"bra"},
+  {n:"Revela Encruzado", id:"revela-enc", t:"bra", p:"Mariana Salvador"},
+  {n:"Purista Fernão Pires", id:"purista-fp", t:"bra", p:"Ana Cardoso Pinto"},
+  {n:"Fora da Série Vinho da Roga", id:"roga", t:"tin"},
+  {n:"Crochet", id:"crochet", t:"tin", p:"Sandra Tavares e Susana Esteban"},
+  {n:"Miura", id:"miura", t:"tin"},
+  {n:"Purista Tinta Miúda", id:"purista-miuda", t:"tin", p:"Ana Cardoso Pinto"},
+  {n:"Elfa 2017", id:"elfa", t:"tin"}
 ];
+/* v225 (10 dez 2026, Pri): resumo dos vinhos Fora da carta no Início (tocar no nome abre). Fichas da carta de abril 2026
+   (antigos/versoes/2026-11-27-v159/data.json + en.json), conferidas em 2+ fontes em novembro (Pedro Milanos: ficha do produtor). Sem selos na app. */
+const FORA_F = {
+  "3b-rose":{tipo:P("Espumante rosé (método clássico, Extra Bruto)","Rosé sparkling (traditional method, Extra Brut)"), reg:"Bairrada", castas:P("Baga e Bical","Baga and Bical"), nota:P("Salmão claro, bolha fina. Nariz expressivo, com morango, romã e anis. Boca cremosa e mineral, com fruta a meio e final seco e fresco.","Pale salmon, fine bubbles. Expressive nose of strawberry, pomegranate and anise. Creamy, mineral palate, fruit in the middle, dry and fresh finish.")},
+  "tubarao":{tipo:P("Pet nat rosé (método ancestral)","Rosé pet nat (ancestral method)"), reg:"Vinhos Verdes", castas:P("Loureiro e Vinhão","Loureiro and Vinhão"), nota:P("Efervescência suave e acidez vibrante.","Soft fizz and vibrant acidity.")},
+  "larosa-rose":{tipo:P("Rosé","Rosé"), reg:"Douro", castas:P("Touriga Nacional, Touriga Franca e Tinta Roriz","Touriga Nacional, Touriga Franca and Tinta Roriz"), nota:P("Cor salmão, frescor e elegância. Fruta vermelha fresca no nariz e uma textura sedosa na boca.","Salmon colour, fresh and elegant. Fresh red fruit on the nose and a silky texture on the palate.")},
+  "picotes":{tipo:P("Palhete (tintas e brancas juntas)","Palhete (red and white grapes together)"), reg:"Trás-os-Montes", castas:P("Field blend de vinhas velhas: cerca de 85% tintas (Tinta Gorda, Bastardo, Tinta Fina e outras) e 15% brancas (Malvasia, Verdelho, Formosa e outras)","Old-vine field blend: about 85% red grapes (Tinta Gorda, Bastardo, Tinta Fina and others) and 15% white (Malvasia, Verdelho, Formosa and others)"), nota:P("Cor rubi quase transparente, com aromas muito puros de fruta vermelha. Muito elegante e fresco na boca.","Almost translucent ruby, with very pure red-fruit aromas. Very elegant and fresh on the palate.")},
+  "morgado":{tipo:P("Palhete (tinta e branca juntas)","Palhete (red and white grapes together)"), reg:"Algarve", castas:P("Negra Mole e Crato Branco","Negra Mole and Crato Branco"), nota:P("Cor salmão, aromas de fruta fresca e mineralidade. Vibrante na boca, com final de fruta vermelha acabada de colher.","Salmon colour, fresh fruit and mineral aromas. Vibrant palate with a just-picked red fruit finish.")},
+  "sousa-lopes":{tipo:P("Branco","White"), reg:"Vinhos Verdes", castas:P("Loureiro e Arinto","Loureiro and Arinto"), nota:P("Verde cítrico. Aroma fresco e delicado, com frutas tropicais e um fundo mineral. Textura macia, acidez equilibrada e final longo e elegante.","Citrus green. Fresh, delicate nose with tropical fruit and a mineral background. Soft texture, balanced acidity and a long, elegant finish.")},
+  "sobre-lias":{tipo:P("Branco seco, estruturado","Dry, structured white"), reg:"Vinhos Verdes", castas:P("Alvarinho","Alvarinho"), nota:P("Um Alvarinho denso e contido, de camadas sutis: estrutura firme, acidez precisa e uma textura cremosa que evolui devagar no copo.","A dense, restrained Alvarinho with subtle layers: firm structure, precise acidity and a creamy texture that opens slowly in the glass.")},
+  "pm-b":{tipo:P("Branco","White"), reg:"Douro", castas:P("Arinto, Viosinho, Malvasia Fina e Códega do Larinho","Arinto, Viosinho, Malvasia Fina and Códega do Larinho"), nota:P("Aroma rigoroso e bem definido, com nêspera e um toque leve de mentol. Na boca é fino e delicado, com excelente acidez e um perfil muito fresco. Final longo e frutado.","Precise, well-defined nose with loquat and a light touch of menthol. Fine and delicate palate with excellent acidity and a very fresh profile. Long, fruity finish.")},
+  "moreish":{tipo:P("Branco","White"), reg:"Beira Interior", castas:P("Roupeiro (Síria)","Roupeiro (Síria)"), nota:P("Vinho raro e vibrante, muito ligado ao granito de altitude. Fruta branca discreta, notas de flor seca e toques minerais. Na boca é firme e seco, com acidez sutil e textura delicada. Final elegante, salino e persistente.","A rare, vibrant wine, closely tied to high-altitude granite. Discreet white fruit, dried flowers and mineral touches. Firm and dry on the palate, with subtle acidity and a delicate texture. Elegant, saline, lingering finish.")},
+  "quaaq":{tipo:P("Branco natural","Natural white"), reg:"Bairrada", castas:P("Bical, Cercial e Sercialinho (algumas safras com Maria Gomes)","Bical, Cercial and Sercialinho (some vintages with Maria Gomes)"), nota:P("Nariz fresco e intenso, com limão, toranja, pepino, casca de limão e uma salinidade marcante. Seco, de acidez moderada e textura levemente untuosa, com sabores cítricos e de salmoura. Final fresco e persistente, com ervas aromáticas.","Fresh, intense nose with lemon, grapefruit, cucumber, lemon peel and a striking salinity. Dry, with moderate acidity and a slightly oily texture, citrus and brine flavours. Fresh, lingering finish with aromatic herbs.")},
+  "revela-enc":{tipo:P("Branco","White"), reg:"Dão", castas:P("Encruzado","Encruzado"), nota:P("Complexo, com fruta branca, casca de cítricos e uma mineralidade marcada. Na boca é encorpado, texturizado e com volume, equilibrado por uma acidez viva e fresca.","Complex, with white fruit, citrus peel and a marked minerality. Full-bodied, textured and broad on the palate, balanced by lively, fresh acidity.")},
+  "purista-fp":{tipo:P("Branco natural","Natural white"), reg:"Lisboa", castas:P("Fernão Pires","Fernão Pires"), nota:P("Cítricos (limão e lima) com aromas florais. Na boca é fresco e seco, com forte caráter mineral e salino, que lembra a proximidade do oceano. Corpo médio, com a textura equilibrada por uma acidez vibrante.","Citrus (lemon and lime) with floral aromas. Fresh and dry on the palate, with a strong mineral, saline character that recalls the nearby ocean. Medium body, its texture balanced by vibrant acidity.")},
+  "roga":{tipo:P("Tinto de pouca extração","Light-extraction red"), reg:"Douro", castas:P("Touriga Nacional, Touriga Franca e Tinta Roriz","Touriga Nacional, Touriga Franca and Tinta Roriz"), nota:P("Rubi leve. Groselha e cereja. Fresco e envolvente, com tanino firme mas fruta elegante: um tinto gastronômico de verão.","Light ruby. Redcurrant and cherry. Fresh and rounded, with firm tannin and elegant fruit: a food-friendly summer red.")},
+  "crochet":{tipo:P("Tinto","Red"), reg:"Douro", castas:P("Touriga Franca e Touriga Nacional","Touriga Franca and Touriga Nacional"), nota:P("Feito a quatro mãos por duas amigas enólogas. Cor retinta. Frutado mas compacto, com perfil mineral, taninos suaves e estrutura firme; tenso, fino e elegante.","Made by two winemaker friends. Deep red. Fruity but compact, with a mineral side, soft tannins and firm structure; tense, fine and elegant.")},
+  "miura":{tipo:P("Tinto (corte de três safras)","Red (blend of three vintages)"), reg:"Douro", castas:P("Sobretudo Touriga Franca, com vinhas velhas misturadas, Alicante Bouschet e Jaen","Mostly Touriga Franca, with mixed old vines, Alicante Bouschet and Jaen"), nota:P("Corte de 2021, 2022 e 2023. Ameixa preta, terra e cedro, com a madeira sem tapar a fruta. Na boca, cereja madura e frutas negras, frescor vivo e taninos bem presentes. Rótulo desenhado por Sam Baron.","A blend of 2021, 2022 and 2023. Black plum, earth and cedar, with the oak not masking the fruit. On the palate ripe cherry and black fruit, lively freshness and firm tannins. Label designed by Sam Baron.")},
+  "purista-miuda":{tipo:P("Tinto","Red"), reg:"Lisboa", castas:P("Tinta Miúda","Tinta Miúda"), nota:P("Rico e complexo, com frutas vermelhas, menta terrosa e especiarias, toques minerais sutis, notas florais e um leve toque de baunilha picante. Na boca é vibrante, estruturado e frutado. Final macio e persistente, com taninos bem polidos e um frescor notável.","Rich and complex, with red fruit, earthy mint and spice, subtle mineral touches, floral notes and a light hint of spicy vanilla. Vibrant, structured and fruity on the palate. Smooth, lingering finish with polished tannins and remarkable freshness.")},
+  "elfa":{tipo:P("Tinto","Red"), reg:"Dão", castas:P("Field blend de cerca de 30 castas de vinha velha (Baga, Jaen, Alfrocheiro e outras, tintas e brancas)","Old-vine field blend of about 30 grapes (Baga, Jaen, Alfrocheiro and others, red and white)"), nota:P("Frutas vermelhas e silvestres, com complexidade mineral e terrosa e notas defumadas. Na boca se destaca pelo frescor e elegância; a estrutura vem de uma maceração longa e do estágio em garrafa. Equilibrado, complexo e autêntico.","Red and wild berries, with mineral, earthy complexity and smoky notes. Fresh and elegant on the palate; the structure comes from a long maceration and bottle ageing. Balanced, complex and authentic.")}
+};
 
 /* 🍽 Carta de comida · inverno 2027 (rascunho, 27 nov 2026). Desenho escolhido pela Pri: "Percurso da mesa" (opção C).
    Tudo aqui é conteúdo do Mito; o desenho fica em tpl.html (pPratos). Para outra casa, troca-se só este bloco.
@@ -4732,6 +4783,7 @@ function sheet(w){
         <dt>${L("Produtor","Producer")}</dt><dd>${esc(w.produtor)}</dd>
         ${serv?`<dt>${L("Serviço","Service")}</dt><dd>${esc(serv)}</dd>`:""}
       </dl></div>
+      ${wPratos(w)}
       ${cSheet(w)}
       <div class="block"><h4>${L("Vinificação e estágio","Winemaking and ageing")}</h4>${vinif?`<p>${esc(vinif)}</p>`:`<p class="todo">${L("Ficha técnica ainda incompleta.","Technical sheet to be completed.")}</p>`}</div>${tecH}`,
     prova:`<div class="block na-carta"><h4>${L("Como está na carta","As it reads on the list")}</h4><p><b>${esc(lineOf(w))}</b></p></div>
@@ -4757,6 +4809,11 @@ function sheet(w){
     </div>
   </div>`;
 }
+/* v225 (UX, 10 dez): ligação vinho → prato. Pratos onde a casa recomenda este vinho (h.casa) ou o sugere pelo gosto da mesa (gosto). Só dados da edição. */
+function wPratos(w){ if(typeof PRATOS==="undefined") return "";
+  const ps=PRATOS.momentos.flatMap(m=>m.pratos).filter(p=>(p.h&&(p.h.casa||[]).some(c=>c.id===w.id))||(p.gosto||[]).some(g=>g.id===w.id));
+  if(!ps.length) return "";
+  return `<div class="block wpr"><h4>${L("Recomendamos com","We recommend it with")}</h4><div class="rel">${ps.map(p=>`<button type="button" class="pill" data-wprato="${esc(tx(p.n))}">${esc(tx(p.n))} ›</button>`).join("")}</div></div>`; }
 /* linha simples da carta atual: só o que está na carta impressa */
 function sheetLight(w){
   const s=SEC[w.sec], nome=wf(w,"nome"), sub=w.sub;
@@ -4792,7 +4849,7 @@ dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
 /* ---------- APP: início, O Mito, alergénios, pesquisa global, barra em baixo ---------- */
 /* Dados da casa (Edição Mito). Para outra casa, troca-se este bloco e o data.json; o modelo fica igual. */
 /* Alergénios */
-let qSels=["gluten"];
+let qSels=["gluten"], qDef=true;   /* v225: qDef = ainda é o exemplo inicial; o 1.º toque substitui-o */
 
 /* ícones da barra (traço simples, herdam a cor) */
 const ICO = {
@@ -4852,12 +4909,24 @@ function factPool(){
 }
 let factI = -1, foraOpen = false;
 document.addEventListener("toggle",e=>{ if(e.target.classList&&e.target.classList.contains("fora-d")) foraOpen=e.target.open; },true);
+/* v225 (10 dez 2026, Pri): Início = lupa + três listas fechadas (A copo hoje · À garrafa · Fora da carta).
+   Cada vinho é um título; ao tocar abre um resumo (estilo, região, castas e a linha de prova) e "Ver ficha". Sem selos de fonte. */
+const hOpen=new Set();
+document.addEventListener("toggle",e=>{ const d=e.target; if(!d.dataset||!(d.dataset.hs||d.dataset.hv)) return; const k=d.dataset.hs?"s:"+d.dataset.hs:"v:"+d.dataset.hv; d.open?hOpen.add(k):hOpen.delete(k); },true);
+const hSec=(id,t,n,body)=>`<details class="fora-d hsec" data-hs="${id}"${hOpen.has("s:"+id)?" open":""}><summary class="eyebrow">${t} · ${n}</summary>${body}</details>`;
+const hRow=(k,nome,extra,linha,corpo,btn)=>`<details class="hv" data-hv="${k}"${hOpen.has("v:"+k)?" open":""}><summary><span class="fn">${nome}</span>${extra?`<span class="fp">${extra}</span>`:""}</summary><div class="hv-in"><p class="hv-l">${linha}</p>${corpo?`<p>${corpo}</p>`:""}${btn||""}</div></details>`;
+const hList=(ws,dose)=>`<div class="hvl">${ws.map(w=>hRow(w.id,`${esc(wf(w,"nome"))}${w.ano?` <small>${esc(w.ano)}</small>`:""}`,dose&&isDose(w)?esc(serveTxt(w)):"",
+  esc([wf(w,"tipo"),reg(w.regiao),wf(w,"castas")].filter(Boolean).join(" · ")),esc(lineOf(w)),
+  `<button type="button" class="linkish hv-go" data-wine="${w.id}">${L("Ver ficha","See the sheet")} ›</button>`)).join("")}</div>`;
+const hFora=f=>{ const x=typeof FORA_F!=="undefined"&&FORA_F[f.id]; if(!x) return `<div class="hv hv-0"><span class="fn">${esc(f.n)}</span></div>`;
+  return hRow("f-"+f.id,esc(f.n),"",esc([tx(x.tipo),reg(x.reg),tx(x.castas)].filter(Boolean).join(" · ")),esc(tx(x.nota)),""); };
 function pInicio(){
   const hi = L("Bom serviço, Time!","Good service, team!");
   const pool=(typeof DICAS!=="undefined"?DICAS:[]); if(factI<0){ const d=new Date(); factI=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5); }
   const dica=pool.length?tx(pool[factI%pool.length]):"";
   const copo=W.filter(w=>w.copo&&!isDose(w)), doses=W.filter(isDose), garr=W.filter(w=>!isDose(w)&&w.garrafa!=null);
-  const wrow1=(lab,ws,outros,find)=>ws.length?`<div class="wsr"><div class="wsr-h"><div class="eyebrow">${lab}</div></div>${find?`<div class="wfind"><label class="wfind-in"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="text" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${L("Vinho, prato, técnica…","Wine, dish, technique…")}" aria-label="${L("Procurar no Salva: vinhos, castas, técnicas, pratos","Search Salva: wines, grapes, techniques, dishes")}"></label><p class="wfind-0" hidden>${L("Nada com essa palavra no Salva. Tente outra, mais curta, ou pergunte a quem está a chefiar a sala.","Nothing with that word in Salva. Try another, shorter one, or ask whoever is running the floor.")}</p><div class="wres" hidden></div><div class="wres lpres" hidden></div></div>`:""}<div class="chips fold1">${ws.map((w,i)=>wchip(w.id).replace('class="wchip"',`${i?'class="wchip hid"':'class="wchip"'} data-k="${esc(fold([wf(w,"nome"),w.nome,w.produtor||"",w.regiao||"",reg(w.regiao),w.sub||"",w.castas||"",wf(w,"castas")||""].join(" ")))}"`)).join("")}${ws.length>1?`<button type="button" class="wmore" data-wmore aria-expanded="false">+${ws.length-1} ${outros}</button>`:""}</div></div>`:"";
+  const garrT=W.filter(w=>w.garrafa!=null||isDose(w));
+  const wrow1=(lab,ws,outros,find)=>ws.length?`<div class="wsr"><div class="wsr-h"><div class="eyebrow">${lab}</div></div>${find?`<div class="wfind"><label class="wfind-in"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="text" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${L("Vinho, prato, técnica…","Wine, dish, technique…")}" aria-label="${L("Procurar no Salva: vinhos, castas, técnicas, pratos","Search Salva: wines, grapes, techniques, dishes")}"></label><p class="wfind-0" hidden>${L("Nada com essa palavra no Salva. Tente outra, mais curta, ou pergunte a quem está a chefiar a sala.","Nothing with that word in Salva. Try another, shorter one, or ask whoever is running the floor.")}</p><div class="wres" hidden></div><div class="wres lpres" hidden></div></div>`:""}<div class="chips fold1">${ws.map((w,i)=>wchip(w.id).replace('class="wchip"',`${i&&find?'class="wchip hid"':'class="wchip"'} data-k="${esc(fold([wf(w,"nome"),w.nome,w.produtor||"",w.regiao||"",reg(w.regiao),w.sub||"",w.castas||"",wf(w,"castas")||""].join(" ")))}"`)).join("")}${find&&ws.length>1?`<button type="button" class="wmore" data-wmore aria-expanded="false">+${ws.length-1} ${outros}</button>`:""}</div></div>`:"";
   return `<section class="panel home">
     <h1 class="vh">Salva · ${tx(EDICAO.ed)}</h1>
     <div class="hero hero-s">
@@ -4865,7 +4934,7 @@ function pInicio(){
     </div>
     <div class="today">
       <div class="tcard wsum lupa">${wrow1(L("O que te pediram?","What did they ask?"),copo.concat(garr,doses),L("outros","more"),true)}</div>
-      <div class="tcard wsum">${wrow1(L("A copo hoje","By the glass today")+" · "+copo.length,copo,L("outros","more"))}${(typeof FORA!=="undefined"&&FORA.length)?`<details class="fora-d"${foraOpen?" open":""}><summary class="eyebrow">${L("Fora da carta","Off the list")} · ${FORA.length}</summary>${Object.keys(FORA_T).filter(k=>FORA.some(f=>f.t===k)).map(k=>`<div class="fora-g">${esc(tx(FORA_T[k]))}</div><ul class="fora">${FORA.filter(f=>f.t===k).map(f=>`<li><span class="fn">${esc(f.n)}</span><span class="fp">${euro(1)?esc(f.pr||""):""}</span></li>`).join("")}</ul>`).join("")}</details>`:""}</div>
+      <div class="tcard wsum hsecs">${hSec("copo",L("A copo hoje","By the glass today"),copo.length,hList(copo))}${hSec("garr",L("À garrafa","By the bottle"),garrT.length,Object.keys(SEC).filter(k=>garrT.some(w=>w.sec===k)).map(k=>`<div class="fora-g">${esc(sn(k))}</div>${hList(garrT.filter(w=>w.sec===k),true)}`).join(""))}${(typeof FORA!=="undefined"&&FORA.length)?hSec("fora",L("Fora da carta","Off the list"),FORA.length,Object.keys(FORA_T).filter(k=>FORA.some(f=>f.t===k)).map(k=>`<div class="fora-g">${esc(tx(FORA_T[k]))}</div><div class="hvl">${FORA.filter(f=>f.t===k).map(hFora).join("")}</div>`).join("")):""}</div>
     </div>
   </section>`;
 }
@@ -5060,11 +5129,11 @@ function pQuadro(){
 /* v198 (4 dez, Pri): dúvidas da equipa (SALA, biblioteca.js) só na lupa, sem secção própria ("como um google") */
 function pFontes(){
   const li=f=>`<li>${f.u?`<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(LANG==="en"?f.te||f.t:f.t)}</a>`:esc(LANG==="en"?f.te||f.t:f.t)}</li>`;
-  const item=(nome,sub,est,obs,fs,attr)=>`<details class="fsrc"${attr||""}><summary><span class="fs-n"><b>${esc(nome)}</b>${sub?` <small>${esc(sub)}</small>`:""}</span><span class="vstat s-${est||"pend"}">${tx(VST()[est||"pend"])}</span></summary>
+  const item=(nome,sub,est,obs,fs,attr)=>`<details class="fsrc"${attr||""}><summary><span class="fs-n"><b>${esc(nome)}</b>${sub?` <small>${esc(sub)}</small>`:""}</span></summary>
     ${obs?`<p class="obs">${esc(obs)}</p>`:""}${fs.length?`<ul class="src">${fs.map(li).join("")}</ul>`:`<p class="todo">${L("Ainda sem fonte pública. Na dúvida, diga o que está na carta e não invente.","No public source yet. When in doubt, say what's on the list and don't improvise.")}</p>`}</details>`;
   const ws=W.filter(w=>!w.light);
   return `<section class="panel fontes">
-    <div class="sec-h"><h2>${L("Fontes","Sources")}</h2><p>${L("Tudo o que a app diz sobre os vinhos e as produtoras vem daqui. Cada informação foi confirmada em duas fontes ou mais; quando há uma só, forte, aparece “1 fonte”.","Everything the app says about the wines and producers comes from here. Each fact was checked in two or more sources; where there is only one strong source, it says “1 source”.")}</p></div>
+    <div class="sec-h"><h2>${L("Fontes","Sources")}</h2><p>${L("Tudo o que a app diz sobre os vinhos e as produtoras vem daqui. Cada informação foi conferida antes de entrar.","Everything the app says about the wines and producers comes from here. Every fact was checked before it went in.")}</p></div>
     <div class="eyebrow">${L("Vinhos","Wines")} · ${ws.length}</div>
     <div class="flist">${ws.map(w=>item(wf(w,"nome")+(w.ano?" "+w.ano:""),ss(w.sec),w.estado,wf(w,"obs"),w.fontes||[],` id="f-${w.id}"`)).join("")}</div>
     <div class="eyebrow">${L("Produtoras e enólogas","Producers and winemakers")} · ${M.length}</div>
@@ -5288,7 +5357,7 @@ const HR_TX = {
   terra:{e:P("O lado terroso do vinho encontra o lado terroso do prato.","The wine’s earthy side meets the earthiness of the dish."), c:P("o perfil terroso acompanha o lado terroso do prato","its earthy profile matches the earthiness of the dish")},
   doce:{e:P("É pelo menos tão doce quanto a sobremesa.","It is at least as sweet as the dessert."), c:P("é tão doce quanto a sobremesa","it is as sweet as the dessert")},
   porto:{e:P("Tawny com doces de ovos e amêndoa: é a recomendação do IVDP.","Tawny with egg sweets and almond: the IVDP’s own recommendation."), c:P("o Tawny acompanha muito bem doces de ovos e amêndoa","Tawny goes beautifully with egg sweets and almond")},
-  boal:{e:P("Boal com frutos secos (1 fonte).","Boal with nuts (1 source)."), c:P("combina com frutos secos","it suits nuts")}
+  boal:{e:P("Boal com frutos secos.","Boal with nuts."), c:P("combina com frutos secos","it suits nuts")}
 };
 /* O que evitar, pela ordem: a primeira regra que se aplica ao prato */
 function hrEvite(h){
@@ -5327,7 +5396,7 @@ const HR_EFEITOS = [
    prove:null, f:["wset","wm"]},
   {k:P("Doce","Sweetness"), ex:P("sobremesas, doce de ovos, caramelo","desserts, egg-yolk sweets, caramel"),
    faz:[["↑",P("acidez e amargor","acidity and bitterness")],["↓",P("fruta e corpo","fruit and body")]],
-   esc:P("Vinho pelo menos tão doce quanto a sobremesa. Com doces de ovos e amêndoa, o IVDP recomenda o Porto Tawny 10 ou 20 anos; o Ruby fica para o chocolate. O Madeira Boal vai bem com frutos secos (1 fonte).","A wine at least as sweet as the dessert. With egg sweets and almond, the IVDP recommends 10 or 20 Year Old Tawny Port; Ruby is for chocolate. Madeira Boal suits nuts (1 source)."),
+   esc:P("Vinho pelo menos tão doce quanto a sobremesa. Com doces de ovos e amêndoa, o IVDP recomenda o Porto Tawny 10 ou 20 anos; o Ruby fica para o chocolate. O Madeira Boal vai bem com frutos secos.","A wine at least as sweet as the dessert. With egg sweets and almond, the IVDP recommends 10 or 20 Year Old Tawny Port; Ruby is for chocolate. Madeira Boal suits nuts."),
    prove:P("Prove um tinto seco depois de uma colher de doce: fica magro, azedo e amargo.","Taste a dry red after a spoonful of dessert: it turns thin, sour and bitter."), f:["pom","wset2","bbr","wm","ivdp","ivdp2","wfp","wfm"]},
   {k:P("Peixe gordo e marisco","Oily fish and shellfish"), ex:P("cavala, sardinha, camarão","mackerel, sardine, prawn"),
    faz:[["⚠",P("gosto metálico com tinto tânico","metallic taste with tannic red")]],
@@ -5502,7 +5571,7 @@ const HR_LEG=()=>`<p class="hr-leg"><b class="hr-leg-t">${L("O copo mostra o cor
 function pHarm(apr){
   const PR=hrPratos(), com=PR.filter(p=>p.h);
   const fmt=w=>(w.sec==="por"||w.sec==="gen")?L("dose de 60 ml","60 ml pour"):[w.copo&&L("a copo","by the glass"),w.garrafa&&L("garrafa","bottle")].filter(Boolean).join(" · ");
-  const wbtn=(w,f)=>`<button class="hr-w" data-wine="${w.id}" style="--c:var(${SEC[w.sec].c})">${hrG(hvPerfil(w).corpo,w.sec==="esp")}<span><b>${esc(wf(w,"nome"))}</b><small>${esc(f||fmt(w))}${w.estado==="1"?` · <em class="hr-1f">${L("1 fonte","1 source")}</em>`:""}</small></span></button>`;
+  const wbtn=(w,f)=>`<button class="hr-w" data-wine="${w.id}" style="--c:var(${SEC[w.sec].c})">${hrG(hvPerfil(w).corpo,w.sec==="esp")}<span><b>${esc(wf(w,"nome"))}</b><small>${esc(f||fmt(w))}</small></span></button>`;
   const ckbtn=c=>`<button class="hr-w hr-ck" data-tab="cocktails"><i aria-hidden="true"></i><span><b>${esc(tx(c.ck))}</b><small>${L("cocktail de autor","signature cocktail")} · ${esc(c.abv)}</small></span></button>`;
   const why=(b,n,skip)=>`<ul class="hr-why">${(()=>{ const r=b.why.filter(id=>!(skip||[]).includes(id)); return (r.length?r:b.why).slice(0,n||2); })().map(id=>`<li>${esc(tx(HR_TX[id].e))}</li>`).join("")}</ul>`;
   const uso={};
@@ -5701,7 +5770,7 @@ more.addEventListener("click",e=>{ if(e.target===more||e.target.closest("[data-m
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-qnew],[data-quick],[data-more],[data-fact],[data-guia],[data-askgo],[data-qcols],[data-qcol],[data-vview],[data-aseg],[data-tans],[data-tnext],[data-treset]"); if(!t) return;
   const topA=()=>{const s=document.querySelector(".aseg"); if(s) scrollTo({top:Math.max(0,s.getBoundingClientRect().top+scrollY-parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tbh")||"64")-8)});};
-  if(t.hasAttribute("data-qnew")){ qSels=[]; const y=scrollY; render(); scrollTo(0,y); return; }
+  if(t.hasAttribute("data-qnew")){ qSels=[]; qDef=false; const y=scrollY; render(); scrollTo(0,y); return; }
   if(t.dataset.aseg){ aSeg=t.dataset.aseg; render(); topA(); return; }
   if(t.dataset.tans){ if(tAns===null){ tAns=t.dataset.tans; const q=TESTE[tI]; if(tAns===(q.o||q.w[0])) tScore++; } const y=scrollY; render(); scrollTo(0,y); return; }
   if(t.hasAttribute("data-tnext")){ tI++; tAns=null; render(); topA(); return; }
@@ -5710,8 +5779,8 @@ document.addEventListener("click",e=>{
   if(t.dataset.quick){ const i=$("#hq"); if(i){ i.value=t.dataset.quick; i.dispatchEvent(new Event("input",{bubbles:true})); document.querySelectorAll(".qk").forEach(b=>b.setAttribute("aria-pressed",b===t)); } return; }
   if(t.hasAttribute("data-more")) openMore();
   else if(t.hasAttribute("data-fact")){ factI++; const y=scrollY; render(); scrollTo(0,y); }
-  else if(t.dataset.qcols){ qSels=t.dataset.qcols.split(",").filter(Boolean); setTimeout(()=>{const g=document.querySelector(".qgroups"); if(g) scrollTo(0,g.getBoundingClientRect().top+scrollY-90);},60); }
-  else if(t.dataset.qcol){ const id=t.dataset.qcol, fromSearch=!!t.closest("#hres"); qSels = fromSearch ? [id] : (qSels.includes(id) ? qSels.filter(x=>x!==id) : [...qSels,id]); const y=scrollY; render(); if(fromSearch) setTimeout(()=>{const g=document.querySelector(".qgroups"); if(g) scrollTo(0,g.getBoundingClientRect().top+scrollY-90);},60); else scrollTo(0,y); }
+  else if(t.dataset.qcols){ qSels=t.dataset.qcols.split(",").filter(Boolean); qDef=false; setTimeout(()=>{const g=document.querySelector(".qgroups"); if(g) scrollTo(0,g.getBoundingClientRect().top+scrollY-90);},60); }
+  else if(t.dataset.qcol){ const id=t.dataset.qcol, fromSearch=!!t.closest("#hres"); qSels = fromSearch ? [id] : qDef ? (qSels.length===1&&qSels[0]===id?[]:[id]) : (qSels.includes(id) ? qSels.filter(x=>x!==id) : [...qSels,id]); qDef=false; const y=scrollY; render(); if(fromSearch) setTimeout(()=>{const g=document.querySelector(".qgroups"); if(g) scrollTo(0,g.getBoundingClientRect().top+scrollY-90);},60); else scrollTo(0,y); }
   else if(t.dataset.askgo&&!isLocked("vender")){ askSel=Number(t.dataset.askgo); askG=ASKS[askSel].g||"vinho"; go("vender"); requestAnimationFrame(()=>document.querySelector(".vq.on")?.scrollIntoView({block:"center",behavior:"smooth"})); }
 });
 document.addEventListener("input",e=>{ if(e.target.id==="hq"){ $("#hres").innerHTML=searchAll(e.target.value); } });
@@ -6023,10 +6092,18 @@ function lpDireto(raw){
   const cols1=QUADRO.cols.filter(c=>cw(c).some(w=>rq.includes(" "+w+" ")||rq.includes(" "+w.replace(/o$/,"a")+" ")||rq.includes(" "+w+"s ")||(/s$/.test(w)&&rq.includes(" "+w.slice(0,-1)+" "))));
   /* "não come peixe, o que pode?": a lista da restrição, mesmo que a palavra também esteja no nome de um prato */
   const rqx=cols1.length===1?cw(cols1[0]).reduce((r,w)=>r.split(" "+w+" ").join(" ").split(" "+w+"s ").join(" "),rq):rq;
-  const LISTQ=!PAIR&&cols1.length===1&&(/ (o que|opc\w*|pode comer|podem comer|nao come\w*|nao pode comer|what can|options?) /.test(rq)||rq.trim().split(" ").length<=3&&!lpPrato(rq))&&!lpPrato(rqx);
+  /* v225: a palavra é o próprio nome da restrição ("peixe", "aipo"): mostra a lista, mesmo havendo um prato com esse nome */
+  const OWN=cols1.length===1&&(fold(cols1[0].t.pt)+" "+fold(cols1[0].t.en)).split(" ").includes(rq.trim().replace(/^(sem|without|no) /,""));
+  const LISTQ=!PAIR&&cols1.length===1&&(/ (o que|opc\w*|pode comer|podem comer|nao come\w*|nao pode comer|what can|options?) /.test(rq)||rq.trim().split(" ").length<=3&&(!lpPrato(rq)||OWN))&&(OWN||!lpPrato(rqx));
   /* "branco sem madeira" é pergunta de vinho: não confundir "branco" com o feijão branco do bacalhau */
   const WINEW=!cols1.length&&/ (branco|brancos|tinto|tintos|rose|roses|espumante|madeira|barrica|inox|encorpado|white|red) /.test(rq);
-  const sm=!PAIR&&!LISTQ&&!WINEW&&typeof smartAnswer==="function"?smartAnswer(raw):"";
+  /* v225 (UX): "bacalhau" sozinho é o prato, não "Peixe: não pode". Tira as palavras do nome do prato e vê se ainda sobra uma restrição. */
+  const pD=lpPrato(rq), dn=pD?" "+fold(tx(pD.n)+" "+(pD.n.pt||"")).replace(/[^a-z0-9]+/g," ")+" ":"";
+  const rqND=pD?" "+rq.trim().split(" ").filter(t=>!dn.includes(" "+t+" ")).join(" ")+" ":rq;
+  const ASKA=/ (alerg\w*|intoler\w*|restri\w*|celiac\w*|pode|podem|comer|sem|free|without|can|eat|leva|contem|contain\w*) /.test(rq);
+  const DISHONLY=!PAIR&&!!pD&&cols1.length>0&&!ASKA&&!OWN&&!QUADRO.cols.some(c=>cw(c).some(w=>rqND.includes(" "+w+" ")||rqND.includes(" "+w+"s ")));
+  const sm=!PAIR&&!LISTQ&&!WINEW&&!DISHONLY&&typeof smartAnswer==="function"?smartAnswer(raw):"";
+  if(DISHONLY) return `<div class="lp-ans"><b>${esc(tx(pD.n))}</b>${pD.d?`<p>${esc(tx(pD.d))}</p>`:""}${pD.aviso?`<p><b>${esc(tx(pD.aviso.t))}.</b> ${esc(tx(pD.aviso.d))}</p>`:""}<button class="lp-mais-b" data-lpprato="${esc(tx(pD.n))}">${L("Ver o prato","See the dish")} ›</button></div>`;
   if(sm&&sm.includes('class="ans warn')){ let h=sm.replace(/class="ans warn/g,'class="ans warn lp-ans').replace(/<div class="ans-k">[^<]*<\/div>/g,"");
     if((h.match(/<li>/g)||[]).length<=1) h=h.replace(/<ul class="qcond">[\s\S]*?<\/ul>/g,""); return h; }
   /* uma restrição sem prato: o que pode e o que não pode, pelo quadro */
@@ -6047,8 +6124,10 @@ function lpDireto(raw){
     return `<div class="lp-ans"><b>${esc(tx(qa.t))}</b><p>${esc(a)}</p>${qa.say?`<p class="lp-say">${esc(tx(qa.say))}</p>`:""}${go}</div>`; } }
   return "";
 }
-document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-lpprato]"); if(!b) return; const n=b.dataset.lpprato; prV="carta"; go("comida");
-  let k=0; const t=()=>{ const d=[...document.querySelectorAll(".prp details.pr-it")].find(d=>d.querySelector("summary b")&&d.querySelector("summary b").textContent.startsWith(n)); if(!d){ if(k++<20) setTimeout(t,60); return; } d.open=true; const tb=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tbh"))||64; scrollTo({top:d.getBoundingClientRect().top+scrollY-tb-12}); }; t(); });
+function prAbrir(n,rep){ prV="carta"; go("comida",rep);
+  let k=0; const t=()=>{ const d=[...document.querySelectorAll(".prp details.pr-it")].find(d=>d.querySelector("summary b")&&d.querySelector("summary b").textContent.startsWith(n)); if(!d){ if(k++<20) setTimeout(t,60); return; } d.open=true; const tb=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tbh"))||64; scrollTo({top:d.getBoundingClientRect().top+scrollY-tb-12}); }; t(); }
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-lpprato]"); if(b) prAbrir(b.dataset.lpprato); });
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-wprato]"); if(!b) return; const rep=sheetPushed; navClose=dlg.open; dlg.close(); prAbrir(b.dataset.wprato,rep); });
 function lpFind(raw,skipIds,max,semVinhos){
   const dir=lpDireto(raw); if(dir){ lpLast=[]; return dir; }
   const Q=lpQuery(raw); if(!Q.length) return "";
@@ -6131,7 +6210,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-wmore]");
   if(box.classList.contains("fold1")){ const op=box.classList.toggle("open"); if(!b.dataset.lab) b.dataset.lab=b.textContent; b.textContent=op?L("Mostrar menos","Show less"):b.dataset.lab; b.setAttribute("aria-expanded",op); if(!op) box.closest(".wsr")?.scrollIntoView({block:"nearest"}); return; }
   box.classList.add("open"); box.querySelectorAll(".hid").forEach(c=>c.classList.remove("hid")); b.remove(); });
 document.addEventListener("click",e=>{ const j=e.target.closest("[data-qjump]"); if(j){ const g=document.getElementById("qg-"+j.dataset.qjump); if(g) g.scrollIntoView({behavior:"smooth",block:"start"}); } });
-document.addEventListener("click",e=>{ const q=e.target.closest("[data-qgo]"); if(q){ qSels=[q.dataset.qgo]; go("alergenios"); scrollTo(0,0); } });
+document.addEventListener("click",e=>{ const q=e.target.closest("[data-qgo]"); if(q){ qSels=[q.dataset.qgo]; qDef=false; go("alergenios"); scrollTo(0,0); } });
 document.addEventListener("change",e=>{ const d=e.target.dataset&&e.target.dataset.wsel; if(!d) return; if(d==="vs") vSec=e.target.value; else wFilter=e.target.value; render(); });
 
 document.addEventListener("click",e=>{
