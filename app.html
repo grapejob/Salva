@@ -2343,7 +2343,7 @@ const SALA = [
    Tudo o que é específico do Mito: identidade da edição, a casa, fontes, guia de alergénios,
    guiões de venda e propostas de gestos. Para outra casa: copiar este arquivo e trocar o conteúdo.
    Os vinhos e as produtoras desta edição estão em data.json (+ en.json). */
-const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito · Porto · Inverno 2027","Mito edition · Porto · Winter 2027"), versao: "v221", data:"2026-12-10"};
+const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito · Porto · Inverno 2027","Mito edition · Porto · Winter 2027"), versao: "v222", data:"2026-12-10"};
 /* 🔒 Próxima carta (Pri, 9 nov 2026): produtoras que só entram na carta de inverno.
    Ficam escondidas enquanto houver carta atual (data.json → atual). Desbloqueiam sozinhas quando se tira "atual" em dezembro;
    para desbloquear antes, apagar o id daqui. */
@@ -2858,8 +2858,8 @@ const PRATOS = {
       {n:P("Arroz de tamboril e camarão","Monkfish and prawn rice"), quadro:"Arroz de tamboril e camarão", h:{casa:[{id:"pinao", porque:HR_CASA_OK}, {id:"furnas", porque:HR_CASA_OK}] /* Pri, 4 dez 2026: provado e aprovado pela casa */, peso:2,pic:1,prot:"marisco", al:P("o arroz de tamboril","the monkfish rice"), por:P("Tamboril e camarão com sriracha (molho de pimenta) e caril: picante e especiado.","Monkfish and prawn with sriracha (chilli sauce) and curry: spicy and spiced.")}, /* harmonização: perfil só pelos ingredientes da ficha (30 nov 2026) */ d:P("Arroz carolino do Sado, tamboril, camarão, sriracha, caril, ervas","Carolino rice from the Sado, monkfish, prawn, sriracha, curry, herbs"), foto:"prato-arroz-tamboril",
        termos:[{t:"Sriracha", d:P("é um molho de pimenta tailandês, com malagueta, vinagre, alho, açúcar e sal.","is a Thai chilli sauce, with chilli, vinegar, garlic, sugar and salt.")}]},
       /* Pri, 4 dez 2026: a Vazia do rascunho é o Entrecôte; receita igual à da ficha de pratos (material/ficha-pratos-mito.pdf, p. 10) */
-      {n:P("Entrecôte","Entrecôte"), gosto:[{id:"poeira-t", t:P("Para quem gosta de mais barrica.","For guests who like more oak.")},{id:"mainova", t:P("Para quem gosta de estrutura, com taninos mais macios.","For guests who like structure, with softer tannins.")}] /* Pri, 10 dez 2026: outros tintos para as carnes, além do Preconceito */, quadro:"Entrecôte",
-       h:{peso:3,gord:2,brasa:1,umami:1,prot:"carne", al:P("o entrecôte","the entrecôte"), por:P("Carne de vaca com 45 dias de maturação, grelhada no forno sobre carvão: intensa, com gordura e notas de brasa.","Beef aged 45 days, grilled in the charcoal oven: intense, with fat and charcoal notes.")},
+      {n:P("Entrecôte","Entrecôte"), gosto:[{id:"mainova", t:P("Para quem gosta de estrutura, com taninos mais macios.","For guests who like structure, with softer tannins.")}] /* Pri, 10 dez 2026: outros tintos para as carnes, além do Preconceito */, quadro:"Entrecôte",
+       h:{casa:[{id:"poeira-t", porque:P("Provado e aprovado pela casa. Para quem gosta de mais barrica.","Tasted and approved by the house. For guests who like more oak.")}] /* Pri, 10 dez 2026: dar ênfase ao Pó de Poeira no entrecôte */, peso:3,gord:2,brasa:1,umami:1,prot:"carne", al:P("o entrecôte","the entrecôte"), por:P("Carne de vaca com 45 dias de maturação, grelhada no forno sobre carvão: intensa, com gordura e notas de brasa.","Beef aged 45 days, grilled in the charcoal oven: intense, with fat and charcoal notes.")},
        d:P("45 dias de maturação (450 g), grelhado no forno a carvão","Aged 45 days (450 g), grilled in the charcoal oven"),
        foto:"prato-entrecote" /* Pri, 4 dez 2026: foto real enviada por ela, recortada */,
        fatos:[{v:P("45 dias","45 days"), l:P("de maturação","aged")},{v:P("450 g","450 g"), l:P("serve até 2 pessoas","serves up to 2")},{v:P("2","2"), l:P("acompanhamentos","sides")}],
