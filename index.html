@@ -381,6 +381,7 @@ section{position:relative}
 .h9 .hero-note{display:flex;align-items:baseline;gap:10px;border-left:0;padding-left:0;font-size:14px;max-width:none}
 .h9 .hero-note .dot{width:7px;height:7px;border-radius:50%;background:var(--band-red);flex:none;transform:translateY(-1px)}
 .h9 .hero-note b{font-weight:500;color:var(--band-ink)}
+.h9 .hero-note .hcred b{white-space:nowrap}
 @media (max-width:760px),(max-width:1099px) and (orientation:portrait){
   .h9 .hero-note{display:flex;margin-top:20px;font-size:13.5px}
   .h9 .cta .btn-g{width:100%;justify-content:center;min-height:56px;padding:16px}
@@ -687,7 +688,8 @@ section{position:relative}
 .rule h2 i{color:var(--sage)}
 .rule .eyebrow{color:var(--sage)}
 .rule-g{display:grid;gap:24px}
-@media (min-width:800px){.rule-g{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:800px){.rule-g{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.rule-g{grid-template-columns:repeat(4,1fr)}}
 .rule-g div{border-top:1px solid rgba(243,238,227,.2);padding-top:18px}
 .rule-g b{font-family:var(--f-disp);font-weight:500;font-size:22px;display:block;margin-bottom:6px}
 .rule-g p{opacity:.78;font-size:15.5px;margin:0}
@@ -982,7 +984,7 @@ h1,h2,h3{text-wrap:balance}
         <div class="cta">
           <a class="btn btn-p" href="#dentro">Ver o Salva por dentro</a>
         </div>
-        <p class="hero-note"><span class="dot" aria-hidden="true"></span><span><b>WSET Level&nbsp;3</b> · Portuguese Wine Specialist Nível&nbsp;2 · IVDP Nível&nbsp;II</span></p>
+        <p class="hero-note"><span class="dot" aria-hidden="true"></span><span class="hcred"><b>WSET Level&nbsp;3</b> · <b>Portuguese Wine Specialist Nível&nbsp;2</b> · <b>IVDP Nível&nbsp;II</b></span></p>
       </div>
       <!-- a prancha: personagem em 3D (camada 2) e etiquetas (camada 3) -->
       <figure class="plate9" aria-hidden="true">
@@ -999,10 +1001,12 @@ h1,h2,h3{text-wrap:balance}
       </figure>
     </div>
     <div class="stats">
-      <div><b data-count="36">36</b><span>vinhos com ficha</span></div>
-      <div><b data-count="21">21</b><span>pratos com alergénios</span></div>
-      <div><b data-count="18">18</b><span>restrições alimentares</span></div>
-      <div><b data-count="22">22</b><span>castas portuguesas nas fichas</span></div>
+      <!-- v225 (10 dez 2026, Pri: números do foco do Salva). Contagens reais: 182 = BANK do Salva Pop (perguntas fixas; o jogo gera mais);
+           378 = pratos × restrições do quadro; 60 = SALA 27 + LP_QA 16 + ASKS 17 (respostas prontas da lupa); 53 = 36 da carta + 17 Fora da carta. Atualizar se mudar. -->
+      <div><b data-count="182">182</b><span>perguntas da carta e da cozinha no Salva Pop</span></div>
+      <div><b data-count="378">378</b><span>respostas de pode ou não pode, prato a prato</span></div>
+      <div><b data-count="60">60</b><span>dúvidas da sala com resposta pronta na lupa</span></div>
+      <div><b data-count="53">53</b><span>vinhos explicados, da carta e de fora dela</span></div>
     </div>
   </div>
 </section>
@@ -1017,7 +1021,7 @@ h1,h2,h3{text-wrap:balance}
     <div class="steps">
       <div class="step reveal"><h3>Começo pela cozinha</h3><p>Penso no que faz sentido beber com os pratos da casa e faço as contas, do custo de cada garrafa ao preço que o cliente vai encontrar.</p></div>
       <div class="step reveal"><h3>Provo, e provo de novo</h3><p>Provo muito, com os pratos à frente. E converso longamente com os chefs: o que leva cada molho, o que dá para tirar, que vinho fica bem com cada prato. Só sigo quando cada detalhe está alinhado com eles.</p></div>
-      <div class="step reveal"><h3>Depois, a equipa</h3><p>Se dois brancos vão bem com o mesmo prato, o que faria você sugerir um deles? É essa conversa que levo para a formação. Em sala, aprende-se todos os dias, a cada mesa e a cada pergunta do cliente. Uma equipa bem formada sustenta um serviço exemplar. Por isso a formação acompanha a sala ao longo de toda a carta.</p></div>
+      <div class="step reveal"><h3>Depois, a equipa</h3><p>Se dois brancos vão bem com o mesmo prato, o que faria você sugerir um deles? É essa conversa que levo para a formação. Em sala, aprende-se todos os dias, a cada mesa e a cada pergunta do cliente. Uma equipa bem formada sustenta um serviço exemplar. Por isso, a formação acompanha a equipa da sala durante toda a temporada, até à troca da carta.</p></div>
     </div>
   </div>
 </section>
@@ -1106,12 +1110,12 @@ h1,h2,h3{text-wrap:balance}
         <p class="lede reveal">Cinco abas, uma lupa e um quiz.</p>
         </div>
       <div class="feats">
-        <article class="feat reveal"><span class="idx">01</span><h3>A lupa responde primeiro</h3><p>“Tinto leve”, “sem glúten”, “Ruby ou Tawny”: escreva como ouviu na mesa. A resposta vem em cima, e o resto fica recolhido para quem quer saber mais.</p></article>
-        <article class="feat reveal"><span class="idx">02</span><h3>A carta, vinho a&nbsp;vinho</h3><p>Uma ficha para cada vinho, com as castas e quem faz. O cliente gosta de Chardonnay? O Salva mostra os portugueses da carta com um estilo parecido.</p></article>
-        <article class="feat reveal"><span class="idx">03</span><h3>Os pratos, pela ordem da&nbsp;mesa</h3><p>O que cada prato leva e o vinho que recomendamos. Em “A mesa”, toque nos pratos pedidos e veja o que servir para a mesa toda.</p></article>
-        <article class="feat reveal"><span class="idx">04</span><h3>Alergénios: pode ou não&nbsp;pode</h3><p>Várias restrições ao mesmo tempo, como numa mesa de verdade. Quando o prato pode ser adaptado, o Salva diz o que pedir.</p></article>
-        <article class="feat reveal"><span class="idx">05</span><h3>Quem faz e como se&nbsp;faz</h3><p>As mulheres por trás de cada garrafa, com foto e história. E como nasce cada estilo, da vinha ao copo.</p></article>
-        <article class="feat reveal"><span class="idx">06</span><h3>E em “Mais”</h3><p>O mapa da carta, os cocktails do bar e a história da casa.</p></article>
+        <article class="feat reveal"><span class="idx">01</span><h3>Já imaginou ter uma lupa durante o seu serviço?</h3><p>Um lugar onde você pergunta e recebe, em segundos, uma resposta certa e conferida. Para responder ao cliente com segurança e entender do que se trata. As perguntas vêm de quem está na sala todos os dias. É só escrever como ouviu na mesa: “tinto leve”, “sem glúten”, “Ruby ou Tawny”.</p></article>
+        <article class="feat reveal"><span class="idx">02</span><h3>Do Chardonnay ao&nbsp;Arinto</h3><p>O cliente gosta de Chardonnay? O Salva mostra os portugueses da carta com um estilo parecido, e explica porquê.</p></article>
+        <article class="feat reveal"><span class="idx">03</span><h3>O que se come nessa&nbsp;casa…</h3><p>O que cada prato leva e o vinho que recomendamos, com os alergénios no próprio prato.</p></article>
+        <article class="feat reveal"><span class="idx">04</span><h3>Alergénios: hospitalidade é&nbsp;atenção</h3><p>Várias restrições ao mesmo tempo, como numa mesa de verdade. Quando o prato pode ser adaptado, o Salva diz o que pedir.</p></article>
+        <article class="feat reveal"><span class="idx">05</span><h3>Vinhos: tudo sobre os vinhos da&nbsp;carta</h3><p>Uma ficha para cada vinho, com as castas, a região, a nota de prova e o prato que recomendamos. E as mulheres por trás de cada garrafa, com foto e história.</p></article>
+        <article class="feat reveal"><span class="idx">06</span><h3>E muito mais&nbsp;✨</h3><p>O mapa da carta, os cocktails do bar e a história da casa.</p></article>
         <article class="feat feat-pop reveal"><span class="idx">07</span><h3>Salva Pop&nbsp;✨</h3><p><b>Conhecimento que fica.</b> Um quiz curto, feito a partir da carta e da cozinha da casa, para treinar entre um serviço e outro. Com leveza, a equipa revisita o que precisa saber até isso se tornar natural, e chega à mesa preparada para explicar cada escolha com segurança e conversar com o cliente com propriedade.</p></article>
       </div>
     </div>
@@ -1184,7 +1188,10 @@ h1,h2,h3{text-wrap:balance}
       <h2 id="ideia-h" class="reveal">Nasceu na sala, <i>da visão de quem serve.</i></h2>
       <p class="reveal">O Salva começou enquanto eu preparava uma carta de vinhos nova. Percebi que havia um jeito mais prático de compartilhar com a equipa tudo o que eu estava preparando.</p>
       <p class="reveal">Tenho 36 anos, sou do estado de São Paulo e cresci no interior, em Guaratinguetá. Vivo no Porto desde 2022. Antes do vinho, passei muitos anos no varejo de moda, cuidando de lojas e de equipas. Antes da pandemia, trabalhei alguns anos em restaurantes em Dublin, na Irlanda.</p>
-      <p class="reveal">O visual segue o meu senso estético, inspirado nas cores do Salva. Quero aproximar as pessoas da casa, de um jeito didático e também divertido, e dar orgulho a quem trabalha em sala.</p>
+      <p class="reveal">O nome tem dois sentidos. O primeiro é o que ele faz: salva a equipa no meio do serviço, quando a dúvida aparece com a mesa à espera. O segundo é a salva, a sálvia, uma planta que eu adoro. É muito gastronômica: tem um aroma incrível e realça os sabores.</p>
+      <p class="reveal">Foi a chef Mirna Gomes quem me apresentou a sálvia. Na hora, achei que fosse peixinho da horta, que me lembra a casa dos meus pais, na roça, no interior de São Paulo. As folhas têm o mesmo formato, mas a textura é outra. A chef foi me explicando e comentou que a sálvia tinha a ver com intuição. Fui pesquisar. O nome vem do latim <i>salvus</i>, “são, a salvo”, pelas qualidades de cura que lhe atribuíam. Na aromaterapia, uma das sálvias, a esclareia, é associada à clareza e à intuição, aquele jeito de perceber as coisas antes de alguém dizer.</p>
+      <p class="reveal">Daí vieram o verde, os traços finos de vermelho e a elegância do visual. E veio uma ironia de que eu gosto: a planta da intuição deu nome a uma ferramenta feita para ninguém ter de adivinhar. A intuição serve para muita coisa na vida. No serviço, eu escolho o saber, porque é ele que dá à sala confiança para responder e autonomia para decidir sozinha. Um serviço exemplar começa antes de a mesa perguntar.</p>
+      <p class="reveal">Quero aproximar as pessoas da casa, de um jeito didático e também divertido, e dar orgulho a quem trabalha em sala.</p>
       <blockquote class="quote reveal">
         <p>“Quando terminei de montar a página com os alergénios, eu pensei… isso Salva!”</p>
         <cite>Pri, sobre o nome</cite>
@@ -1202,9 +1209,10 @@ h1,h2,h3{text-wrap:balance}
       <span class="eyebrow">Regra da casa</span>
       <h2 id="regra-h">Nada entra no Salva <i>sem estar confirmado.</i></h2>
       <div class="rule-g">
-        <div><b>100% conferido</b><p>Cada fato sobre um vinho é confirmado antes de entrar no Salva. As fontes ficam todas reunidas numa página só.</p></div>
+        <div><b>Tudo está confirmado</b><p>Cada fato sobre um vinho é confirmado antes de entrar no Salva. As fontes ficam todas reunidas numa página só.</p></div>
         <div><b>Nada inventado</b><p>Notas de degustação, castas, técnicas e pontuações sempre têm origem. O que não está confirmado não aparece.</p></div>
         <div><b>Alergénios com a cozinha</b><p>Cada prato é revisto com os chefs. Na sala, a última palavra continua sendo da cozinha.</p></div>
+        <div><b>Atenção a quem está à mesa</b><p>Com as respostas confirmadas, a equipa para de procurar e volta a olhar para a mesa. Atenção é o que o cliente mais precisa.</p></div>
       </div>
     </div>
   </div>
@@ -1462,12 +1470,12 @@ function Q2(k){return k==="av"?"ok":k==="q"?"no":k;}
 function instr(v,c){ const n=v[1]||""; if(v[0]!=="av") return n; if(/^dá para tirar/.test(n)) return "pedir sem "+c.t.toLowerCase(); if(/^sem |ao lado$/.test(n)) return "pedir "+n; return n; }
 function calc(ids){
   const idx=ids.map(id=>QUADRO.cols.findIndex(c=>c.id===id)).filter(i=>i>=0);
-  const oI=QUADRO.cols.findIndex(c=>c.id==="oleag");
-  const G={ok:[],no:[]};
+    const G={ok:[],no:[]};
   QUADRO.pratos.forEach(p=>{
     let no=false; const av=[];
     idx.forEach(i=>{ const v=p.v[i]; if(Q2(v[0])==="no") no=true; else if(v[0]==="av") av.push([QUADRO.cols[i],v]); });
-    if(no){ const nut=idx.includes(oI)&&Q2(p.v[oI][0])==="no"&&p.v[oI][1]?p.v[oI][1]:""; G.no.push([p,nut]); }
+    /* 11 dez (Pri): cada "Não pode" diz porquê, com a nota do quadro da cozinha (ex.: Moluscos → "no molho de ostras do XO") */
+    if(no){ const why=[]; idx.forEach(i=>{ const v=p.v[i]; if(Q2(v[0])==="no"&&v[1]) why.push([QUADRO.cols[i],v[1]]); }); G.no.push([p,why]); }
     else G.ok.push([p,av]);
   });
   G.ok=G.ok.filter(x=>!x[1].length).concat(G.ok.filter(x=>x[1].length));
@@ -1494,7 +1502,7 @@ function calc(ids){
       <div class="r-sum"><div class="k-ok"><b>${G.ok.length}</b><span>✓ pode</span></div><div class="k-no"><b>${G.no.length}</b><span>✕ não pode</span></div></div>
       <div class="r-g ok"><h4>✓ Pode</h4>${G.ok.length?`<ul>${G.ok.map(([p,av])=>`<li>${esc(p.n)}${av.length?tag(av):""}</li>`).join("")}</ul>`:`<p class="empty" style="margin:0;text-align:left">Nenhum prato.</p>`}
       ${taxi?`<p class="r-taxi"><span aria-hidden="true">🚕 🚖 ‼️</span> Antes de pedir um táxi para o cliente, converse com a cozinha!</p>`:""}</div>
-      <div class="r-g no"><h4>✕ Não pode</h4><ul>${G.no.map(([p,n])=>`<li>${esc(p.n)}${n?`<small>(${esc(n)})</small>`:""}</li>`).join("")}</ul></div>
+      <div class="r-g no"><h4>✕ Não pode</h4><ul>${G.no.map(([p,why])=>`<li>${esc(p.n)}${why.map(([c,n])=>`<span class="r-ins"><span class="r-sep" aria-hidden="true">·</span> ${many?c.e+" ":""}${esc(n)}</span>`).join("")}</li>`).join("")}</ul></div>
       <p class="r-say"><b>Diga ao cliente:</b> “Trabalhamos com vários alergénios na mesma cozinha: pode haver contaminação cruzada.” Avise e confirme sempre com a cozinha.</p>`;
   }
   function toggle(b){ const id=b.dataset.id; if(sel.has(id)) sel.delete(id); else sel.add(id); b.setAttribute("aria-pressed",String(sel.has(id))); render(); }
