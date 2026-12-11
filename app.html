@@ -1081,6 +1081,7 @@ body.scrolled .topbar{box-shadow:0 1px 0 var(--line)}
 .lp-mais-b{all:unset;cursor:pointer;align-self:flex-start;font-weight:600;color:var(--accent);padding:6px 0;min-height:32px}
 .lp-more{margin-top:12px}.lp-more>summary{cursor:pointer;font-size:14px;color:var(--muted);padding:8px 0;list-style:none}.lp-more>summary::-webkit-details-marker{display:none}
 .lp-more[open]>summary{margin-bottom:6px}.lp-more .hgroup{margin-top:10px}
+.lp-hl{font-weight:700;color:var(--ink)}
 .lp-flash{animation:lpFlash 2.6s ease-out;border-radius:6px}
 @keyframes lpFlash{0%,40%{background:var(--chip);box-shadow:0 0 0 6px var(--chip)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
 .chips.fold1.finding .wchip.hid{display:inline-flex}
@@ -2386,7 +2387,7 @@ const SALA = [
    Tudo o que é específico do Mito: identidade da edição, a casa, fontes, guia de alergénios,
    guiões de venda e propostas de gestos. Para outra casa: copiar este arquivo e trocar o conteúdo.
    Os vinhos e as produtoras desta edição estão em data.json (+ en.json). */
-const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito · Porto · Inverno 2027","Mito edition · Porto · Winter 2027"), versao: "v225", data:"2026-12-10"};
+const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito · Porto · Inverno 2027","Mito edition · Porto · Winter 2027"), versao: "v226", data:"2026-12-11"};
 /* 🔒 Próxima carta (Pri, 9 nov 2026): produtoras que só entram na carta de inverno.
    Ficam escondidas enquanto houver carta atual (data.json → atual). Desbloqueiam sozinhas quando se tira "atual" em dezembro;
    para desbloquear antes, apagar o id daqui. */
@@ -5934,7 +5935,8 @@ function styleFind(raw,curto,sem){
   if(curto) return body;
   return body+`<p class="wres-n">${L("Só com o que está nas fichas. Se a ficha não tem o dado, o vinho não entra.","Only what’s on the sheets. If a sheet lacks it, the wine is left out.")}${ign.length?` ${L("Não usei","Not used")}: ${esc(ign.join(", "))}.`:""}</p>`;
 }
-function wfilter(row,q){ const box=row.querySelector(".chips.fold1"), more=box.querySelector(".wmore"), nz=x=>" "+String(x).replace(/[^a-z0-9]+/g," ").trim(), k=nz(fold(q)).trim(); let n=0;
+function wfilter(row,q){ wfilter0(row,q); const lp=row.querySelector(".lpres"); if(lp&&!lp.hidden) lpMark(lp,q); }
+function wfilter0(row,q){ const box=row.querySelector(".chips.fold1"), more=box.querySelector(".wmore"), nz=x=>" "+String(x).replace(/[^a-z0-9]+/g," ").trim(), k=nz(fold(q)).trim(); let n=0;
   const res=row.querySelector(".wres:not(.lpres)"), lp=row.querySelector(".lpres"), st=k?styleFind(q):null;
   /* v191: depois dos vinhos, o que a Salva tem sobre a palavra (Aprender, Pratos, Cocktails…) */
   const lpShow=(skip,max,sv)=>{ if(!lp) return false; const h=k.length>=3?lpFind(q,skip,max,sv):""; lp.hidden=!h; lp.innerHTML=h; return !!h; };
@@ -6128,6 +6130,34 @@ function prAbrir(n,rep){ prV="carta"; go("comida",rep);
   let k=0; const t=()=>{ const d=[...document.querySelectorAll(".prp details.pr-it")].find(d=>d.querySelector("summary b")&&d.querySelector("summary b").textContent.startsWith(n)); if(!d){ if(k++<20) setTimeout(t,60); return; } d.open=true; const tb=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tbh"))||64; scrollTo({top:d.getBoundingClientRect().top+scrollY-tb-12}); }; t(); }
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-lpprato]"); if(b) prAbrir(b.dataset.lpprato); });
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-wprato]"); if(!b) return; const rep=sheetPushed; navClose=dlg.open; dlg.close(); prAbrir(b.dataset.wprato,rep); });
+/* v226 (11 dez, Pri): na resposta da lupa, a palavra que a pessoa procurou aparece em negrito ("o que é cherovia" → Cherovia).
+   Usa as mesmas palavras da procura (sem palavras vazias, sem acentos, maiúsculas tanto faz, plural/feminino) e as expressões dos sinónimos.
+   Só no texto: títulos, botões e a lista de vinhos ficam como estão. Sem lookbehind (iPad Air 2, Safari 15). */
+function lpMark(root,raw){
+  /* só o que a pessoa escreveu (sem sinónimos), para não encher o texto de negritos */
+  const tk=lpN(raw).trim().split(" ").filter(Boolean), ok=t=>t.length>2&&!/^\d+$/.test(t)&&!LP_STOP.has(t);
+  const one=new Set(tk.filter(ok)), many=[]; if(!one.size) return;
+  let i0=0,i1=tk.length; while(i0<i1&&!ok(tk[i0])) i0++; while(i1>i0&&!ok(tk[i1-1])) i1--; if(i1-i0>1) many.push(tk.slice(i0,i1));
+  /* só plural e feminino (natural/naturais, barrica/barricas, branco/branca); "Nature" de Brut Nature não conta como "natural" */
+  const st=w=>w.length<4?w:w.replace(/ais$/,"al").replace(/[oa]es$/,"ao").replace(/es$/,"").replace(/s$/,"").replace(/[aoe]$/,"");
+  const oneS=[...one].map(st), isW=w=>oneS.includes(st(w)), eqW=(a,w)=>st(a)===st(w);
+  /* "natural": a resposta explica sem repetir a palavra; contam também as expressões que a lupa já trata como "vinho natural" (mínima intervenção…) */
+  LP_SYN.forEach(g=>{ if(g[0][0]==="="&&oneS.includes(st(g[0].slice(1)))) g.slice(1).forEach(a=>{ if(a.includes(" ")) many.push(a.split(" ")); }); });
+  const RE=/[A-Za-z0-9À-ɏ]+/g;
+  const els=[...root.querySelectorAll(".lp-ans p, .lp-ans>span, .lp-ask span, .hit span")].filter(e=>!e.closest(".wres:not(.lpres)"));
+  els.forEach(el=>{ const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null,false), nodes=[]; while(tw.nextNode()) nodes.push(tw.currentNode);
+    nodes.forEach(t=>{ const pb=t.parentNode.closest("b,strong"); if(pb&&el.contains(pb)) return;
+      const s=t.nodeValue, ws=[]; let m; RE.lastIndex=0; while((m=RE.exec(s))) ws.push({a:m.index,b:m.index+m[0].length,f:fold(m[0]).replace(/[^a-z0-9]/g,"")});
+      const on=ws.map(w=>isW(w.f));
+      many.forEach(ph=>{ for(let i=0;i+ph.length<=ws.length;i++){ let ok=true; for(let j=0;j<ph.length&&ok;j++) ok=eqW(ph[j],ws[i+j].f); if(ok) for(let j=0;j<ph.length;j++) on[i+j]=true; } });
+      if(!on.some(Boolean)) return;
+      /* palavras marcadas seguidas (só espaço entre elas) ficam num só negrito: "vinho natural" */
+      const rg=[]; ws.forEach((w,i)=>{ if(!on[i]) return; const l=rg[rg.length-1]; if(l&&on[i-1]&&/^[\s-]+$/.test(s.slice(l.b,w.a))) l.b=w.b; else rg.push({a:w.a,b:w.b}); });
+      const fr=document.createDocumentFragment(); let p=0;
+      rg.forEach(r=>{ if(r.a>p) fr.appendChild(document.createTextNode(s.slice(p,r.a))); const b=document.createElement("b"); b.className="lp-hl"; b.textContent=s.slice(r.a,r.b); fr.appendChild(b); p=r.b; });
+      if(p<s.length) fr.appendChild(document.createTextNode(s.slice(p)));
+      t.parentNode.replaceChild(fr,t); }); });
+}
 function lpFind(raw,skipIds,max,semVinhos){
   const dir=lpDireto(raw); if(dir){ lpLast=[]; return dir; }
   const Q=lpQuery(raw); if(!Q.length) return "";
