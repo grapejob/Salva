@@ -56,6 +56,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .dot.folga{border:0;font-size:11px;line-height:26px;width:auto;color:var(--mu)}
 .com li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
 .com li:last-child{border:0}
+.com li.pago span:last-child{font-weight:500}
 .com ul{list-style:none;margin:0;padding:0}
 .chk{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ln2);display:grid;place-items:center;font-size:14px;color:var(--sf)}
 .chk.on{background:var(--acc);border-color:var(--acc)}
@@ -360,7 +361,11 @@ function home(){
   $("dias").textContent=s?(s===1?"1 dia de vindima":s+" dias de vindima")+". A terça não conta.":"Um quiz hoje e o dia entra na vindima.";
   const C=S.com;
   const ped=[[C.prova>0,"Pop quiz"],[C.quatro>0,"Acerte 4 ou 5 questões"],[C.ale>0,"Teste seu conhecimento sobre as alergias"]];
-  $("com").innerHTML=ped.map(([ok,t])=>`<li><span class="chk ${ok?"on":""}">${ok?"✓":""}</span><span>${t}</span></li>`).join("");
+  /* 11 dez (Pri): to-do list toda feita = a lista vira uma linha, a Rolha salta e o botão pede mais um */
+  const feito=ped.every(([ok])=>ok);
+  $("com").innerHTML=feito?`<li class="pago"><span class="chk on">✓</span><span>De hoje tá pago!!! Bom serviço, Time!</span></li>`:ped.map(([ok,t])=>`<li><span class="chk ${ok?"on":""}">${ok?"✓":""}</span><span>${t}</span></li>`).join("");
+  $("go").textContent=feito?"Mais um, se faz favor":"Pop Quiz";
+  if(feito&&!terca){pose($("mHome"),"viva");setTimeout(()=>anim($("mHome"),"jump"),350);}
   const nd=S.dec.filter(id=>BANK.some(q=>q.id===id)||(S.decq&&S.decq[id])).length;
   $("dec").hidden=!nd;$("dec").textContent=nd===1?"Rever a 1 em decantação":"Rever as "+nd+" em decantação";
   $("cats").innerHTML=CATS.map(([k,t])=>`<button class="cat ${k}" data-c="${k}"><span>${t}</span><span class="lead"></span><span class="sm">${k==="ale"?CD.ale.length:k==="mu"?CD.mu.length:k==="har"?CD.har.pratos.length:CD.w.filter(w=>w.cat===k).length}</span></button>`).join("");
