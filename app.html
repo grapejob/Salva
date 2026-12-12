@@ -2274,7 +2274,7 @@ const SALA = [
    src:[{t:"Wine with Seth, Portuguese wine classification",u:"https://www.winewithseth.com/winewiki/portuguese-wine-classification/"},{t:"Wines of Portugal, Glossário",u:"https://winesofportugal.com/en/portuguese-wines/glossary"}]},
   {e:"🍷", m:/ (o que e|que e|significa|quer dizer) (um |o )?reserva |garrafeira| (vinho|tinto|branco) reserva |reserva (no rotulo|na garrafa)/,
    q:P("O que quer dizer Reserva no rótulo?","What does Reserva mean on the label?"),
-   a:P("No rótulo português, Reserva é termo oficial: vinho de qualidade superior, com pelo menos 0,5% de álcool acima do mínimo legal da região. Garrafeira pede mais estágio: tintos 30 meses, 12 deles em garrafa; brancos e rosés 12 meses, 6 deles em garrafa.",
+   a:P("No rótulo português, Reserva é termo oficial: vinho de qualidade superior, com pelo menos 0,5% de álcool acima do mínimo legal da região. Garrafeira pede mais estágio. Tintos: 30 meses, 12 deles em garrafa. Brancos e rosés: um ano, com metade do tempo já engarrafado.",
        "On a Portuguese label, Reserva is an official term: a wine of superior quality, with at least 0.5% more alcohol than the region’s legal minimum. Garrafeira requires longer ageing: reds 30 months, 12 of them in bottle; whites and rosés 12 months, 6 of them in bottle."),
    src:[{t:"Wine with Seth, Portuguese wine classification",u:"https://www.winewithseth.com/winewiki/portuguese-wine-classification/"},{t:"GOV.UK, Protected food and drink names: Reserva (Portuguese)",u:"https://www.gov.uk/protected-food-drink-names/reserva-portuguese"},{t:"Wines of Portugal, Glossário",u:"https://winesofportugal.com/en/portuguese-wines/glossary"}]},
   {e:"🥂", m:/prosecco/,
@@ -2284,27 +2284,27 @@ const SALA = [
    src:[{t:"Wine Enthusiast, Everything you need to know about Prosecco",u:"https://www.wineenthusiast.com/basics/everything-about-prosecco/"},{t:"Club Oenologique, How the Martinotti method took Prosecco to the next level",u:"https://cluboenologique.com/story/how-the-martinotti-method-took-prosecco-to-the-next-level/"}]},
   {e:"🍯", m:/colheita tardia|late harvest|(porto|port) colheita|colheita (port|porto)/,
    q:P("Colheita tardia ou Porto Colheita?","Late harvest or Colheita Port?"),
-   a:P("São coisas diferentes. Colheita tardia é um vinho doce de uvas sobreamadurecidas, com muito açúcar; às vezes a podridão nobre (Botrytis) ajuda a concentrar. Porto Colheita é um Porto Tawny de um só ano, com a colheita no rótulo, que envelhece pelo menos 7 anos em madeira.",
+   a:P("São coisas diferentes. Colheita tardia é um vinho doce de uvas sobreamadurecidas, com muito açúcar; às vezes a podridão nobre (Botrytis) ajuda a concentrar. O Porto Colheita é um Tawny de um só ano, com a data da vindima no rótulo, que envelhece pelo menos 7 anos em madeira.",
        "They are different things. Late harvest is a sweet wine from overripe grapes, high in sugar; sometimes noble rot (Botrytis) helps concentrate it. Colheita Port is a Tawny Port from a single year, with the vintage on the label, aged at least 7 years in wood."),
    src:[{t:"IVDP, Caracterização química dos vinhos Colheita Tardia",u:"https://www.ivdp.pt/media/4mzndwlo/caracteriza%C3%A7%C3%A3o-qu%C3%ADmica-dos-vinhos-colheita-tardia.pdf"},{t:"Guia Michelin, Os Colheita: um excelente Porto de que raramente se fala",u:"https://guide.michelin.com/pt/pt_PT/article/wine/segredos-da-cave-os-colheita-um-excelente-porto-de-que-raramente-se-fala"},{t:"Real Companhia Velha, Colheita",u:"https://realcompanhiavelha.pt/en/?p=3419"}]},
   {e:"🍾", m:/(abr\w*|abertura) .*(espumante|champanhe|champagne|bolha)|(espumante|champanhe|champagne) .*abr\w*/,
    q:P("Como abro um espumante sem susto?","How do I open a sparkling wine safely?"),
-   a:P("Seque a garrafa e ponha um pano por cima. Segure a rolha com o polegar o tempo todo, até enquanto solta a gaiola. Incline a garrafa a uns 45° e aponte para longe das pessoas. Gire a garrafa, não a rolha, e deixe a pressão empurrar a rolha devagar. Tenha um copo à mão, caso a espuma suba.",
+   a:P("Seque a garrafa e ponha um pano por cima. Segure a rolha com o polegar o tempo todo, até enquanto solta a gaiola. Incline a garrafa a uns 45° e aponte para longe das pessoas. Gire a garrafa, não a rolha, e deixe a pressão fazer o resto, devagar. Tenha um copo à mão, caso a espuma suba.",
        "Dry the bottle and drape a cloth over it. Keep your thumb on the cork the whole time, even while you loosen the cage. Tilt the bottle to about 45° and point it away from people. Turn the bottle, not the cork, and let the pressure ease the cork out. Keep a glass at hand in case it foams."),
    src:[{t:"Wine Enthusiast, How to open a Champagne bottle",u:"https://www.wineenthusiast.com/2022/07/26/how-to-open-a-champagne-bottle/"},{t:"The Irish Times, John Wilson: pop a cork like a pro",u:"https://www.irishtimes.com/food/drink/2023/04/09/john-wilson-pop-a-cork-like-a-pro-with-these-tips"}]},
   {e:"🍷", m:/(apresent\w*|abr\w*|servir|sirvo|serve) .*garrafa|servico do vinho|como (sirvo|servir) o vinho|quem prova/,
    q:P("Como apresento e sirvo a garrafa?","How do I present and pour the bottle?"),
-   a:P("Mostre a garrafa a quem pediu, com o rótulo virado para a pessoa, e diga o nome e a colheita. Corte a cápsula abaixo do gargalo, abra e limpe o gargalo. Sirva uma pequena prova a quem pediu e espere o OK. Só depois sirva a mesa.",
+   a:P("Mostre a garrafa a quem pediu, com o rótulo virado para a pessoa, e diga o nome e a colheita. Corte a cápsula logo abaixo do gargalo, abra e limpe bem a boca da garrafa. Sirva uma pequena prova a quem pediu e espere o OK. Só depois sirva a mesa.",
        "Show the bottle to whoever ordered it, label facing them, and say the name and vintage. Cut the foil below the lip, open it and wipe the neck. Pour a small taste for the person who ordered and wait for the nod. Only then pour for the table."),
    src:[{t:"Court of Master Sommeliers, Service Standards",u:"https://www.mastersommeliers.org/sites/default/files/course-materials/CMS%20Service%20Standards.pdf"},{t:"Culinary Agents, Wine service 101: presenting and pouring",u:"https://culinaryagents.com/resources/wine-service-101-presenting-and-pouring"}]},
   {e:"👃", m:/defeito|bouchon\w*|\btca\b|cheir\w* (a|de) (mofo|cartao|humid\w*)|cartao molhado|vinho (estragado|com problema)|rolhad\w*/,
    q:P("Como sei se o vinho tem defeito de rolha?","How do I tell if a wine is corked?"),
-   a:P("Cheira a cartão molhado, a mofo, a cão molhado, e a fruta quase desaparece. Chama-se TCA. Não faz mal à saúde, mas o vinho não está como devia, e nos tintos é mais difícil de notar. Agradeça ao cliente por avisar e troque a garrafa.",
+   a:P("Cheira a mofo, a cartão ou a cão molhados, e a fruta quase desaparece. Chama-se TCA. Não faz mal à saúde, mas o vinho não está como devia, e nos tintos é mais difícil de notar. Agradeça ao cliente por avisar e troque a garrafa.",
        "It smells of wet cardboard, mould or wet dog, and the fruit all but disappears. It’s called TCA. It isn’t harmful, but the wine isn’t as it should be, and it’s harder to spot in reds. Thank the guest for flagging it and replace the bottle."),
    src:[{t:"Decanter, How to spot a corked wine",u:"https://www.decanter.com/learn/corked-corky-44649/"},{t:"Wine Folly, How to tell if wine is corked",u:"https://winefolly.com/tutorial/how-to-tell-corked-wine/"}]},
   {e:"🥂", m:/(ench\w*|servir|sirvo|quanto vinho|ate onde|medida) .*copo|copo .*(cheio|ench\w*)/,
    q:P("Até onde encho o copo?","How full should the glass be?"),
-   a:P("Nunca até a borda: o vinho precisa de espaço. Tinto, mais ou menos um terço do copo. Branco e rosé, entre um terço e metade. Espumante, cerca de metade, em duas vezes, esperando a espuma baixar. Se a casa tem uma medida para o copo, vale a da casa.",
+   a:P("Nunca até a borda: o vinho precisa de espaço. Tinto, mais ou menos um terço do copo. Branco e rosé, entre um terço e metade. Espumante, cerca de metade, em duas vezes, esperando a espuma baixar. Se a casa tem uma medida para o copo, é essa que vale.",
        "Never to the rim: the wine needs room. Red, about a third of the glass. White and rosé, between a third and a half. Sparkling, about half, in two goes, letting the foam settle. If the house has a set measure, the house measure wins."),
    src:[{t:"Riedel, The art of wine pouring",u:"https://www.riedel.com/en/blog/professional/The-art-of-Wine-Pouring"},{t:"Zwiesel Glas, How full should you fill a wine glass?",u:"https://www.zwiesel-glas.com/en/brand/blog/knowledge-trends-tips/how-full-should-you-fill-a-wine-glass/"}]},
   {e:"🪵", m:/rolha .*(parti\w*|quebr\w*|esfarel\w*|caiu|dentro)|(parti\w*|quebr\w*) .*rolha/,
@@ -2314,12 +2314,12 @@ const SALA = [
    src:[{t:"Decanter, What to do if your wine cork breaks or crumbles",u:"https://www.decanter.com/learn/advice/what-to-do-if-your-wine-cork-breaks-or-crumbles-ask-decanter-385980/"},{t:"VinePair, Ask a somm: removing broken corks",u:"https://vinepair.com/articles/ask-a-somm-removing-broken-corks/"}]},
   {e:"🫗", m:/decant\w*|deposito|borra/,
    q:P("Quando e como decantar?","When and how do I decant?"),
-   a:P("Por dois motivos: separar o depósito de vinhos com idade, como tintos velhos e Porto Vintage, e dar ar a tintos jovens que estão fechados. Deixe a garrafa em pé antes, verta devagar com uma luz por baixo do gargalo e pare quando o depósito chegar ao gargalo.",
+   a:P("Por dois motivos: separar o depósito de vinhos com idade, como tintos velhos e Porto Vintage, e dar ar aos jovens que estão fechados. Deixe a garrafa em pé antes, verta devagar com uma luz por baixo do gargalo e pare quando o depósito chegar lá.",
        "For two reasons: to leave the sediment behind in older wines, such as aged reds and Vintage Port, and to give air to young reds that are closed. Stand the bottle upright beforehand, pour slowly with a light under the neck, and stop when the sediment reaches the neck."),
    src:[{t:"Wine Spectator, Decanting 101",u:"https://www.winespectator.com/articles/how-to-serve-wine-decanting"},{t:"Decanter, How to decant (Steven Spurrier)",u:"https://www.decanter.com/learn/how-to-decant-53904/"}]},
   {e:"⚠️", casa:true, m:/(cliente|mesa|pessoa) .*(alergi\w*|intoleran\w*|restric\w*)|(alergi\w*|intoleran\w*) .*(fa[cz]o|fazer|como)|tem (uma )?alergia/,
    q:P("O cliente tem uma alergia. O que faço?","The guest has an allergy. What do I do?"),
-   a:P("Pergunte qual é a restrição e anote no pedido. Veja no quadro de Alergénios o que pode e o que não pode. Confirme sempre com a cozinha antes de responder ao cliente, e avise de novo quando levar o pedido. Na dúvida, não arrisque.",
+   a:P("Pergunte qual é a restrição e anote no pedido. Veja no quadro de Alergénios o que pode ir para a mesa. Confirme sempre com a cozinha antes de responder ao cliente, e avise de novo quando levar o pedido. Na dúvida, não arrisque.",
        "Ask what the restriction is and write it on the order. Check the Allergens chart for what is and isn’t suitable. Always check with the kitchen before you answer the guest, and flag it again when you put the order through. When in doubt, don’t risk it.")},
   {e:"🍃", casa:true, m:/(acabou|esgot\w*|nao (temos|ha) mais|sem stock|faltou) .*(vinho|garrafa|prato)?|(vinho|garrafa) .*(acabou|esgot\w*)/,
    q:P("O vinho que o cliente pediu acabou.","The wine the guest ordered has run out."),
@@ -2351,7 +2351,7 @@ const SALA = [
        "Short sentences, no rush. At the top of the app there’s the EN button: dish and wine descriptions switch to English, and you can show the screen. With allergens, don’t guess: check with the kitchen.")},
   {e:"🍷", g:"vinho", casa:true, m:/(ofere\w*|servir|sirvo) mais vinho|copo vazio|garrafa (acabou|no fim)|outra garrafa|repor? o vinho/,
    q:P("Quando ofereço mais vinho?","When do I offer more wine?"),
-   a:P("Quando o copo estiver quase no fim, pergunte antes de servir. Se a garrafa acabar e o prato ainda estiver a meio, pergunte se querem outra garrafa ou um copo para acompanhar até ao fim.",
+   a:P("Quando o copo estiver quase no fim, pergunte antes de servir. Se a garrafa acabar e o prato ainda estiver a meio, pergunte se querem outra ou um copo para acompanhar até ao fim.",
        "When the glass is nearly empty, ask before you pour. If the bottle runs out and the dish is only half eaten, ask whether they’d like another bottle or a glass to see them through.")},
   {e:"🚪", g:"sala", casa:true, m:/despedi\w*|(cliente|mesa) (vai embora|saiu|a sair)|pediu a conta|\bconta\b/,
    q:P("A mesa pediu a conta.","The table asked for the bill."),
@@ -2369,17 +2369,17 @@ const SALA = [
    src:[{t:"Regulamento (UE) 1169/2011, Anexo II (alergénios)",u:"https://www.legislation.gov.uk/eur/2011/1169/annex/II"},{t:"Allergy UK, Tree nut allergy",u:"https://www.allergyuk.org/resources/tree-nut-allergy-factsheet/"}]},
   {e:"🥥", g:"vinho", m:/\bcoco\b .*(alergi\w*|alergen\w*|alergen\w*|oleagin\w*|fruto|noz|casca rija)|(alergi\w*|alergen\w*|oleagin\w*|casca rija) .*\bcoco\b/,
    q:P("Coco é fruto de casca rija?","Is coconut a tree nut?"),
-   a:P("Não está na lista oficial de frutos de casca rija: é a semente de uma palmeira, de outra família. Quem é alérgico a nozes normalmente não precisa evitar coco, mas, se o cliente fala em coco, confirme com a cozinha.",
+   a:P("Não está na lista oficial de frutos de casca rija: é a semente de uma palmeira, de outra família. Quem é alérgico a nozes normalmente não precisa evitá-lo, mas, se o cliente fala em coco, confirme com a cozinha.",
        "It isn’t on the official tree-nut list: it’s the seed of a palm, from another family. People with a tree-nut allergy usually don’t need to avoid coconut, but if the guest mentions coconut, check with the kitchen."),
    src:[{t:"Allergy UK, Tree nut allergy",u:"https://www.allergyuk.org/resources/tree-nut-allergy-factsheet/"},{t:"Anaphylaxis UK, Seeds and foods with nuts in the name",u:"https://anaphylaxis.org.uk/factsheets/seeds-and-foods-with-nuts-in-the-name/"}]},
   {e:"🌾", g:"vinho", m:/sarraceno|trigo mourisco|buckwheat/,
    q:P("Trigo-sarraceno tem glúten?","Does buckwheat contain gluten?"),
-   a:P("Apesar do nome, não é trigo nem sequer um cereal: é uma semente da família do ruibarbo, e é naturalmente sem glúten. O cuidado é a contaminação na cozinha, por isso, com celíacos, confirme sempre com a cozinha.",
+   a:P("Apesar do nome, não é trigo nem sequer um cereal: é uma semente da família do ruibarbo, e é naturalmente sem glúten. O cuidado é a contaminação cruzada: com celíacos, confirme sempre com a cozinha.",
        "Despite the name, it isn’t wheat or even a cereal: it’s a seed from the rhubarb family, and naturally gluten-free. The risk is cross-contact in the kitchen, so with coeliac guests always check with the kitchen."),
    src:[{t:"Beyond Celiac, Is buckwheat gluten-free?",u:"https://www.beyondceliac.org/gluten-free-diet/is-it-gluten-free/buckwheat/"},{t:"Schär, Is buckwheat gluten free?",u:"https://www.schaer.com/en-int/a/is-buckwheat-gluten-free"}]},
   {e:"🍫", g:"vinho", m:/alfarroba .*(chocolate|cacau|cafeina|o que e)|(chocolate|cacau|cafeina) .*alfarroba|o que e (a )?alfarroba|carob/,
    q:P("Alfarroba é chocolate?","Is carob chocolate?"),
-   a:P("Não. Vem da vagem da alfarrobeira, muito comum no Algarve, e lembra o cacau no sabor, mas não tem cacau nem cafeína.",
+   a:P("Não. Vem da vagem da alfarrobeira, muito comum no Algarve, e lembra o chocolate no sabor, mas não tem cacau nem cafeína.",
        "No. It comes from the pod of the carob tree, very common in the Algarve, and tastes a little like cocoa, but it has no cocoa and no caffeine."),
    src:[{t:"Scientific American (Nutrition Diva), Carob versus chocolate",u:"https://www.scientificamerican.com/article/carob-versus-chocolate/"},{t:"MedicineNet, What is carob powder?",u:"https://www.medicinenet.com/carob_powder_good_is_it_healthier_than_cacao/article.htm"}]},
   {e:"🧈", g:"vinho", m:/beurre|manteiga branca/,
@@ -2393,7 +2393,7 @@ const SALA = [
    Tudo o que é específico do Mito: identidade da edição, a casa, fontes, guia de alergénios,
    guiões de venda e propostas de gestos. Para outra casa: copiar este arquivo e trocar o conteúdo.
    Os vinhos e as produtoras desta edição estão em data.json (+ en.json). */
-const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito · Porto · Inverno 2027","Mito edition · Porto · Winter 2027"), versao: "v232", data:"2026-12-11"};
+const EDICAO = {id:"mito", nome:"Mito", ed:P("Edição Mito · Porto · Inverno 2027","Mito edition · Porto · Winter 2027"), versao: "v233", data:"2026-12-12"};
 /* 🔒 Próxima carta (Pri, 9 nov 2026): produtoras que só entram na carta de inverno.
    Ficam escondidas enquanto houver carta atual (data.json → atual). Desbloqueiam sozinhas quando se tira "atual" em dezembro;
    para desbloquear antes, apagar o id daqui. */
@@ -5151,7 +5151,8 @@ function pFontes(){
     <div class="flist">${ws.map(w=>item(wf(w,"nome")+(w.ano?" "+w.ano:""),ss(w.sec),w.estado,wf(w,"obs"),w.fontes||[],` id="f-${w.id}"`)).join("")}</div>
     <div class="eyebrow">${L("Produtoras e enólogas","Producers and winemakers")} · ${M.length}</div>
     <div class="flist">${M.map(m=>item(m.nome,m.casa,m.estado,mf(m,"obs"),m.fontes||[])).join("")}</div>
-    ${typeof SALA!=="undefined"?`<div class="eyebrow">${L("Dúvidas da sala","Floor questions")}</div>
+    ${typeof SALA!=="undefined"?`<div class="eyebrow">${L("Fontes das dúvidas da sala","Sources for the floor questions")}</div>
+    <p class="obs" style="margin:-4px 0 12px">${L("As respostas estão na lupa e também em flash cards.","The answers are in the search, and as flash cards too.")} <a href="vindima.html#sala" style="color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap">${L("Treinar no Salva Pop","Practise in Salva Pop")} ›</a></p>
     <div class="flist">${SALA.filter(x=>x.src).map(x=>item(tx(x.q),"",x.src.length>1?"2":"1","",x.src)).join("")}</div>`:""}
   </section>`;
 }
